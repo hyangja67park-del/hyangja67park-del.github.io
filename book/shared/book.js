@@ -214,7 +214,10 @@
   }
   current = isNaN(start) ? 0 : Math.max(0, Math.min(last, start));
   render();
-  if (current > 0) window.scrollTo(0, 0);
+  if (current > 0) {
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
+  }
 
   /* 다른 스크립트(기록 저장 등)가 쓸 수 있게 */
   window.SUPERAGER_BOOK_UI = {
