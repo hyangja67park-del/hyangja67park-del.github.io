@@ -1225,8 +1225,8 @@ blockquote.quote p { margin: 0; }
   :root { --bar-h: 58px; --nav-h: 82px; }
   .wb-back-long { display: none; }
   .wb-fonts button { padding: 7px 8px; }
-  .wb-toc { padding: 7px 10px; }
-  .wb-toc-text { display: none; }
+  .wb-toc { padding: 7px 10px; gap: .35em; }
+  .wb-toc-text { font-size: .95em; }
   .wb-btn { min-width: 82px; padding: 10px 14px; font-size: .8em; }
   .wb-count { font-size: .64em; }
   .sheet { padding-left: 18px; padding-right: 18px; }
