@@ -198,7 +198,7 @@
     }
     var tag = (e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
-    if (drawerOpen()) return;
+    if (drawerOpen() || body.style.overflow === "hidden") return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
   });

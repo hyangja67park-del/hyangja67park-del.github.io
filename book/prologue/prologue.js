@@ -309,4 +309,7 @@
       closeView();
     }
   });
+
+  /* 확인용 창구 : 인쇄 종이만 만들고 인쇄 창은 열지 않는다 */
+  window.SUPERAGER_PROLOGUE = { buildPrint: buildPrint };
 })();

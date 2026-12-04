@@ -800,18 +800,19 @@ blockquote.quote p { margin: 0; }
   width: 100%;
   min-width: 0;
   font: inherit;
-  font-size: .86em;
+  font-size: .84em;
   color: var(--ivory);
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 0;
-  padding: 5px 2px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 8px;
+  padding: 7px 11px;
+  transition: border-color .2s var(--ease), background .2s var(--ease);
 }
 .day input[type="text"]::placeholder { color: rgba(243, 239, 230, .26); }
 .day input[type="text"]:focus {
   outline: 0;
-  border-bottom-color: var(--gold);
+  border-color: rgba(226, 184, 87, .65);
+  background: rgba(13, 22, 40, .9);
 }
 
 @media (max-width: 560px) {
