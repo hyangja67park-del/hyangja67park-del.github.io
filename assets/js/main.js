@@ -42,7 +42,14 @@
     var countEl = document.getElementById("chapCount");
     var filter = document.getElementById("chapFilter");
     var book = window.SUPERAGER_BOOK;
-    if (!list || !book || !book.parts) return;
+    if (!list) return;
+    if (!book || !book.parts) {
+      var err = document.createElement("p");
+      err.className = "part-empty";
+      err.textContent = "장 목록을 불러오지 못했습니다. chapters.js 파일을 확인해 주세요.";
+      list.appendChild(err);
+      return;
+    }
 
     var TONES = [
       [/완성/, "gold"],
@@ -124,6 +131,7 @@
 
     /* 파트별 보기 */
     if (filter) {
+      filter.innerHTML = "";
       var groups = [["all", "전체", totalChapters]];
       book.parts.forEach(function (p) {
         groups.push([p.id, p.label, (p.chapters || []).length]);
@@ -134,8 +142,10 @@
         b.type = "button";
         b.setAttribute("data-part", g[0]);
         b.setAttribute("aria-pressed", g[0] === "all" ? "true" : "false");
+        b.setAttribute("aria-label", g[1] + " " + g[2] + "장");
         b.appendChild(document.createTextNode(g[1]));
         var c = el("span", "cnt", String(g[2]));
+        c.setAttribute("aria-hidden", "true");
         b.appendChild(c);
         filter.appendChild(b);
       });
@@ -200,23 +210,33 @@
       });
     }
 
-    /* 현재 섹션 표시 */
+    /* 현재 섹션 표시 (스크롤 위치 기준) */
     var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
-    var sections = links
-      .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-      .filter(Boolean);
+    var targets = links
+      .map(function (a) {
+        var id = a.getAttribute("href");
+        return id && id.charAt(0) === "#" ? { link: a, el: document.querySelector(id) } : null;
+      })
+      .filter(function (t) { return t && t.el; });
 
-    if ("IntersectionObserver" in window && sections.length) {
-      var navObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          links.forEach(function (a) {
-            a.classList.toggle("is-active",
-              a.getAttribute("href") === "#" + entry.target.id);
-          });
+    if (targets.length) {
+      var ticking = false;
+      var mark = function () {
+        ticking = false;
+        var line = window.scrollY + window.innerHeight * 0.35;
+        /* 마지막으로 화면 위쪽을 지난 섹션을 현재 섹션으로 */
+        var current = null;
+        targets.forEach(function (t) {
+          if (t.el.offsetTop <= line) current = t;
         });
-      }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-      sections.forEach(function (s) { navObs.observe(s); });
+        links.forEach(function (a) {
+          a.classList.toggle("is-active", !!current && a === current.link);
+        });
+      };
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(mark); }
+      }, { passive: true });
+      mark();
     }
   })();
 
