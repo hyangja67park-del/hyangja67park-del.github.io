@@ -11,6 +11,7 @@
      <body data-book="prologue" data-home="../../">
      안에 <section class="step" data-title="표지"> … </section> 을 9개 두고
      이 파일과 book.css 만 불러오면 됩니다.
+     (두 파일을 고친 뒤에는 book.js?v=2 의 숫자를 올려 주세요. 캐시를 건너뜁니다.)
    ========================================================================== */
 (function () {
   "use strict";
@@ -221,6 +222,17 @@
   render();
   toTop();
   window.requestAnimationFrame(toTop);
+
+  /* 주소만 바꿔 들어온 경우(같은 탭에서 #step-4 로 이동 등)도 따라간다 */
+  window.addEventListener("hashchange", function () {
+    var h = (window.location.hash || "").match(/^#step-(\d+)$/);
+    if (!h) return;
+    var target = Math.max(0, Math.min(last, Number(h[1]) - 1));
+    if (target === current) return;
+    current = target;
+    render();
+    toTop();
+  });
 
   /* 다른 스크립트(기록 저장 등)가 쓸 수 있게 */
   window.SUPERAGER_BOOK_UI = {
