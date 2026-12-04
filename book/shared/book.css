@@ -816,8 +816,8 @@ blockquote.quote p { margin: 0; }
 }
 
 @media (max-width: 560px) {
-  .day { grid-template-columns: auto 1fr; }
-  .day input[type="text"] { grid-column: 1 / -1; }
+  .day { grid-template-columns: auto 1fr; gap: 6px 10px; padding: 10px 12px; }
+  .day input[type="text"] { grid-column: 1 / -1; font-size: .82em; padding: 7px 10px; }
 }
 
 /* ── 변화 기록 ─────────────────────────────────────────────────────────── */
