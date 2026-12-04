@@ -1,0 +1,89 @@
+/* ==========================================================================
+   『80세 슈퍼에이저 프로젝트』 — 지금 쓰고 있는 장 (목차 데이터)
+
+   ▶ 새 장이 완성되면 이 파일만 고치면 됩니다. (index.html 은 건드리지 않음)
+   ▶ 넣는 방법
+       parts 안에서 해당 파트의 chapters 배열에 한 줄을 추가하세요.
+
+       {
+         title : "장 제목",                       ← 필수
+         status: "다듬는 중",                     ← 필수 (아래에 쓰인 말 아무거나)
+         url   : "https://claude.ai/artifact/…",  ← 새 창으로 열릴 주소 (없으면 비워두세요)
+         note  : "한 줄 소개 (선택)"
+       },
+
+   ▶ status 색은 글자에 따라 자동으로 정해집니다.
+       "…완성"            → 금색   (견본 완성)
+       "다듬…" "고치는…"   → 남색   (다듬는 중)
+       "쓰는…" "집필…"     → 청록   (쓰는 중)
+       "…예정" "…채움" "준비" → 회색 (12월에 채움)
+     다른 색을 원하면 tone: "gold" | "ink" | "sea" | "muted" 를 함께 적으면 됩니다.
+   ▶ 새 파트를 만들려면 parts 배열에 { id, label, line, chapters: [] } 를 추가하세요.
+     chapters 가 비어 있으면 "아직 공개 전" 안내가 자동으로 표시됩니다.
+   ========================================================================== */
+
+window.SUPERAGER_BOOK = {
+  // 화면에 표시할 파트 순서 (그대로 노출됩니다)
+  parts: [
+    {
+      id: "prologue",
+      label: "프롤로그",
+      line: "80세의 나를 먼저 만나는 자리",
+      chapters: [
+        {
+          title: "2046년, 80세의 나를 먼저 만나다",
+          status: "다듬는 중",
+          url: "https://claude.ai/artifact/Gu8gCxjoBcPivCu4DnUS8m"
+        }
+      ]
+    },
+    {
+      id: "brain",
+      label: "1부 뇌",
+      line: "배우고, 기억하고, 호기심을 잃지 않는 삶",
+      chapters: []
+    },
+    {
+      id: "body",
+      label: "2부 몸",
+      line: "움직이고, 먹고, 회복하며 혼자 설 수 있는 삶",
+      chapters: [
+        {
+          title: "일주일, 숫자는 거의 그대로였습니다",
+          status: "다듬는 중",
+          url: "https://claude.ai/artifact/HNeAoBymUsSgAZ1X4xbAea"
+        }
+      ]
+    },
+    {
+      id: "people",
+      label: "3부 관계",
+      line: "친구, 가족, 새로운 만남과 함께 늙어 가는 삶",
+      chapters: [
+        {
+          title: "일곱 명이면 충분합니다",
+          status: "12월에 채움",
+          url: "https://claude.ai/artifact/ED5tb2JvTj9cMfP7xwccue"
+        }
+      ]
+    },
+    {
+      id: "work",
+      label: "4부 삶과 일",
+      line: "일, 돈, AI, 창작으로 다시 현역이 되는 삶",
+      chapters: [
+        {
+          title: "음치에 박치인 내가, 노래를 만듭니다",
+          status: "견본 완성",
+          url: "https://claude.ai/artifact/SKhHB3hxpBDVHBoTvgFN8i"
+        }
+      ]
+    },
+    {
+      id: "meaning",
+      label: "5부 의미",
+      line: "누군가에게 필요한 사람으로 남는 삶",
+      chapters: []
+    }
+  ]
+};
