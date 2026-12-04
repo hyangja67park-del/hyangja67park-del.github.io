@@ -33,6 +33,11 @@
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
+  function toTop() {
+    try { window.scrollTo({ top: 0, behavior: "instant" }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
   /* ── 글자 크기 ──────────────────────────────────────────────────────── */
   var fsButtons = Array.prototype.slice.call(document.querySelectorAll("[data-size]"));
   function setFont(size, remember) {
@@ -131,12 +136,12 @@
   function go(i) {
     i = Math.max(0, Math.min(last, Number(i) || 0));
     if (i === current) {
-      window.scrollTo(0, 0);
+      toTop();
       return;
     }
     current = i;
     render();
-    window.scrollTo(0, 0);
+    toTop();
   }
 
   /* 목차 서랍 */
@@ -214,10 +219,8 @@
   }
   current = isNaN(start) ? 0 : Math.max(0, Math.min(last, start));
   render();
-  if (current > 0) {
-    window.scrollTo(0, 0);
-    window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
-  }
+  toTop();
+  window.requestAnimationFrame(toTop);
 
   /* 다른 스크립트(기록 저장 등)가 쓸 수 있게 */
   window.SUPERAGER_BOOK_UI = {
