@@ -33,7 +33,8 @@ window.SUPERAGER_BOOK = {
         {
           title: "2046년, 80세의 나를 먼저 만나다",
           status: "다듬는 중",
-          url: "https://claude.ai/artifact/Gu8gCxjoBcPivCu4DnUS8m"
+          url: "./book/prologue/",
+          note: "2046년의 나와 나의 기록 ①~④ 수록 · 빈칸 채우는 중"
         }
       ]
     },
