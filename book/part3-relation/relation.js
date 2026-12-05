@@ -378,10 +378,8 @@
   var domainsEl = document.getElementById("domains");
 
   function scoreRow(p, d) {
-    var val = scoreOf(p.id, d.key);
-
     var row = document.createElement("div");
-    row.className = "score-row" + (val ? " is-set" : "");
+    row.className = "score-row";
     row.setAttribute("data-pid", p.id);
     row.setAttribute("data-key", d.key);
 
@@ -391,22 +389,7 @@
     row.appendChild(name);
 
     var word = document.createElement("span");
-    word.className = "score-word" + (val ? "" : " is-empty");
-    if (val) {
-      word.appendChild(document.createTextNode(val + " · " + WORDS[val]));
-      var clr = document.createElement("button");
-      clr.type = "button";
-      clr.className = "score-clr";
-      clr.textContent = "지우기";
-      clr.setAttribute("aria-label", String(p.name).trim() + " · " + d.name + " 점수 지우기");
-      clr.addEventListener("click", function () {
-        setScore(p.id, d.key, 0);
-        touch();
-      });
-      word.appendChild(clr);
-    } else {
-      word.textContent = "아직";
-    }
+    word.className = "score-word";
     row.appendChild(word);
 
     var btns = document.createElement("div");
@@ -418,21 +401,69 @@
       (function (n) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "score-btn" + (val === n ? " is-on" : "");
+        b.className = "score-btn";
         b.setAttribute("data-score", String(n));
-        b.setAttribute("aria-pressed", val === n ? "true" : "false");
         b.textContent = String(n);
         b.setAttribute("aria-label", n + " " + WORDS[n]);
         b.addEventListener("click", function () {
-          setScore(p.id, d.key, val === n ? 0 : n);
-          touch();
+          var cur = scoreOf(p.id, d.key);
+          setScore(p.id, d.key, cur === n ? 0 : n);
+          afterScore(p.id, d.key);
         });
         btns.appendChild(b);
       })(i);
     }
     row.appendChild(btns);
 
+    paintScoreRow(row, scoreOf(p.id, d.key));
     return row;
+  }
+
+  /* 한 줄만 다시 칠합니다 — 카드 전체를 다시 그리지 않아 손가락이 튀지 않습니다 */
+  function paintScoreRow(row, val) {
+    row.classList.toggle("is-set", !!val);
+
+    Array.prototype.forEach.call(row.querySelectorAll(".score-btn"), function (b) {
+      var n = Number(b.getAttribute("data-score"));
+      b.classList.toggle("is-on", n === val);
+      b.setAttribute("aria-pressed", n === val ? "true" : "false");
+    });
+
+    var word = row.querySelector(".score-word");
+    if (!word) return;
+    word.innerHTML = "";
+    word.classList.toggle("is-empty", !val);
+
+    if (!val) {
+      word.textContent = "아직";
+      return;
+    }
+
+    word.appendChild(document.createTextNode(val + " · " + WORDS[val]));
+
+    var clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "score-clr";
+    clr.textContent = "지우기";
+    clr.setAttribute("aria-label", "이 점수 지우기");
+    clr.addEventListener("click", function () {
+      var pid = row.getAttribute("data-pid");
+      var key = row.getAttribute("data-key");
+      setScore(pid, key, 0);
+      afterScore(pid, key);
+    });
+    word.appendChild(clr);
+  }
+
+  /* 점수 하나가 바뀔 때 — 그 줄, 표, 요약만 새로 고칩니다 */
+  function afterScore(pid, key) {
+    scheduleSave();
+    var row = domainsEl
+      ? domainsEl.querySelector('.score-row[data-pid="' + pid + '"][data-key="' + key + '"]')
+      : null;
+    if (row) paintScoreRow(row, scoreOf(pid, key));
+    renderMatrix();
+    renderSummary();
   }
 
   function renderDomains() {
@@ -645,7 +676,7 @@
       var v = Number(b.getAttribute("data-pick"));
       setScore(pid, key, v);
       closePicker();
-      touch();
+      afterScore(pid, key);
       var cell = matrixEl ? matrixEl.querySelector('.cell[data-pid="' + pid + '"][data-key="' + key + '"]') : null;
       if (cell) {
         try { cell.focus({ preventScroll: true }); } catch (err) { cell.focus(); }
