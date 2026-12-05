@@ -861,8 +861,8 @@
   #printSheet .p3-meta {
     font-size: 8.6pt;
     color: #555f73;
-    margin: 0 0 4mm;
-    padding-bottom: 3mm;
+    margin: 0 0 3mm;
+    padding-bottom: 2.4mm;
     border-bottom: .8pt solid #c9a44a;
     white-space: normal;
   }
@@ -874,7 +874,7 @@
     font-weight: 700;
     letter-spacing: .01em;
     color: #6d5216;
-    margin: 6mm 0 2.5mm;
+    margin: 5mm 0 2mm;
     padding-bottom: 1mm;
     border-bottom: .5pt solid #dcc48c;
   }
@@ -888,8 +888,8 @@
 
   /* 일곱 영역 */
   #printSheet .p3-dom {
-    margin: 0 0 3mm;
-    padding: 2.2mm 3mm;
+    margin: 0 0 2.2mm;
+    padding: 1.7mm 2.8mm;
     border: .4pt solid #e0cfa3;
     border-left: 1.6pt solid #c9a44a;
     border-radius: 0 1.2mm 1.2mm 0;
@@ -898,10 +898,10 @@
   }
   #printSheet .p3-dom-h {
     font-family: var(--serif);
-    font-size: 10pt;
+    font-size: 9.8pt;
     font-weight: 700;
     color: var(--ink);
-    margin: 0 0 1mm;
+    margin: 0 0 .6mm;
     white-space: normal;
   }
   #printSheet .p3-dom-h i {
@@ -911,10 +911,10 @@
   }
   #printSheet .p3-q {
     font-family: var(--serif);
-    font-size: 8.8pt;
-    line-height: 1.6;
+    font-size: 8.6pt;
+    line-height: 1.5;
     color: #4b5468;
-    margin: 0 0 1mm;
+    margin: 0 0 .8mm;
     white-space: normal;
   }
   #printSheet .p3-a {
@@ -1003,8 +1003,8 @@
   #printSheet .p3-blank-line {
     display: block;
     border-bottom: .4pt solid #b9a274;
-    height: 6.5mm;
-    margin: 1mm 0;
+    height: 5.4mm;
+    margin: .6mm 0 0;
   }
   #printSheet .p3-legend {
     font-size: 7.6pt;
