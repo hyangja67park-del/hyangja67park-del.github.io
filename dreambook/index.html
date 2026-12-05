@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b1120">
 <title>2027 드림북 빌더 · 두 번째 인생을 여는 나침반</title>
 <meta name="description" content="하이리빙 우리 그룹 2026년 12월 5일 포커스데이 특별 워크숍 — 2027년 연간 목표 설계 워크시트를 스마트폰에서 채우고, 인쇄용 드림북으로 만드는 도구.">
-<link rel="stylesheet" href="dreambook.css?v=1">
+<link rel="stylesheet" href="dreambook.css?v=2">
 </head>
 <body>
 
@@ -117,12 +117,12 @@
         <h3 class="h3">목표 그룹 매출(HP)</h3>
         <div class="row2">
           <label class="f"><span class="fl">현재 월 HP</span>
-            <span class="numwrap"><input class="input" data-k="s2_hp_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 HP</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s2_hp_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 HP</span></span></label>
           <label class="f"><span class="fl">목표 월 HP <span class="fl-note">(2027년 12월)</span></span>
-            <span class="numwrap"><input class="input" data-k="s2_hp_target" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 HP</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s2_hp_target" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 HP</span></span></label>
         </div>
-        <p class="suggest-line" id="hpSuggest">현재 월 HP를 적으면 120% 목표를 계산해 드립니다.
-          <button type="button" class="chip" data-fill120="s2_hp_target" hidden>120% 값 넣기</button></p>
+        <p class="suggest-line" id="hpSuggest"><span id="hpSugText">현재 월 HP를 적으면 120% 목표를 계산해 드립니다.</span>
+          <button type="button" class="chip" data-fill120="s2_hp_target" hidden>이 값 넣기</button></p>
         <p class="badge-line" id="hpBadge" aria-live="polite">현재와 목표를 적으면 성장률을 계산해 드립니다.</p>
       </div>
 
@@ -130,12 +130,12 @@
         <h3 class="h3">목표 수입 및 보상</h3>
         <div class="row2">
           <label class="f"><span class="fl">현재 월 시스템 수입 <span class="fl-note">(선택)</span></span>
-            <span class="numwrap"><input class="input" data-k="s2_income_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 원</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s2_income_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 원</span></span></label>
           <label class="f"><span class="fl">목표 월 시스템 수입</span>
-            <span class="numwrap"><input class="input" data-k="s2_income" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 원</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s2_income" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 원</span></span></label>
         </div>
-        <p class="suggest-line" id="incomeSuggest">현재 수입을 적으면 120% 목표를 함께 계산해 드립니다.
-          <button type="button" class="chip" data-fill120="s2_income" hidden>120% 값 넣기</button></p>
+        <p class="suggest-line" id="incomeSuggest"><span id="incomeSugText">현재 수입을 적으면 120% 목표를 함께 계산해 드립니다.</span>
+          <button type="button" class="chip" data-fill120="s2_income" hidden>이 값 넣기</button></p>
         <p class="badge-line" id="incomeBadge" aria-live="polite">현재와 목표를 적으면 성장률을 계산해 드립니다.</p>
         <label class="check"><input type="checkbox" data-k="s2_seminar"><span>2028년 비전 세미나(가족여행) 달성</span></label>
       </div>
@@ -173,9 +173,9 @@
         <h3 class="h3">8-코어(8-Core) 실천</h3>
         <div class="row2">
           <label class="f"><span class="fl">책 읽기 · 매일</span>
-            <span class="numwrap"><input class="input" data-k="s5_book_min" type="number" inputmode="numeric" min="0" step="5" placeholder="0"><span class="unit">분</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_book_min" type="number" inputmode="numeric" min="0" step="5" placeholder="0"><span class="unit" aria-hidden="true">분</span></span></label>
           <label class="f"><span class="fl">미디어 듣기 · 매일</span>
-            <span class="numwrap"><input class="input" data-k="s5_media" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">편</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_media" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">편</span></span></label>
         </div>
         <p class="sumline" id="sumLine">숫자를 적으면 주간·월간 합계가 나옵니다.</p>
         <label class="check"><input type="checkbox" data-k="s5_allproduct"><span>전체품 100% 애용</span></label>
@@ -185,9 +185,9 @@
         <h3 class="h3">비즈니스 행동 수치</h3>
         <div class="row2">
           <label class="f"><span class="fl">쇼더플랜(STP) &amp; 제품 데모 · 주</span>
-            <span class="numwrap"><input class="input" data-k="s5_stp" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">회</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_stp" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">회</span></span></label>
           <label class="f"><span class="fl">신규 멤버 소개 받기 · 주</span>
-            <span class="numwrap"><input class="input" data-k="s5_new" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_new" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">명</span></span></label>
         </div>
       </div>
 
@@ -196,7 +196,7 @@
         <p class="card-guide">금요미팅 · 포커스데이 · 세미나 랠리</p>
         <label class="check"><input type="checkbox" data-k="s5_attend"><span>100% 참석</span></label>
         <label class="f"><span class="fl">파트너 동반 · 주</span>
-          <span class="numwrap"><input class="input" data-k="s5_partners" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+          <span class="numwrap"><input class="input" data-k="s5_partners" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">명</span></span></label>
       </div>
 
       <div class="card">
@@ -214,9 +214,9 @@
         <h3 class="h3">고객관리</h3>
         <div class="row2">
           <label class="f"><span class="fl">소비자 만나기 · 주</span>
-            <span class="numwrap"><input class="input" data-k="s5_consumers" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_consumers" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">명</span></span></label>
           <label class="f"><span class="fl">명단 관리(신뢰쌓기) · 주</span>
-            <span class="numwrap"><input class="input" data-k="s5_list" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">회</span></span></label>
+            <span class="numwrap"><input class="input" data-k="s5_list" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">회</span></span></label>
         </div>
       </div>
 
@@ -239,7 +239,7 @@
         <label class="f"><span class="fl">스폰서 상담 확인 · 스폰서님 성함</span>
           <input class="input" data-k="s6_sponsor" type="text" placeholder="스폰서 성함" autocomplete="off"></label>
         <label class="f"><span class="fl">결단 날짜 (2026. 12.)</span>
-          <span class="numwrap"><input class="input" data-k="s6_day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="__"><span class="unit">일</span></span></label>
+          <span class="numwrap"><input class="input" data-k="s6_day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="__"><span class="unit" aria-hidden="true">일</span></span></label>
       </div>
     </section>
 
@@ -292,6 +292,6 @@
 
 </div>
 
-<script src="dreambook.js?v=1"></script>
+<script src="dreambook.js?v=2"></script>
 </body>
 </html>

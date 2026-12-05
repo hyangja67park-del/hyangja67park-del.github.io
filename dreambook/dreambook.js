@@ -100,7 +100,8 @@
       card.className = "qcard";
       card.innerHTML =
         '<h3 class="qcard-h"><b>' + q.label + '</b><span class="qcard-period">' + q.period + "</span>" +
-        '<span class="qsug" id="qsug' + q.n + '">제안값 —</span></h3>' +
+        '<span class="qsug" id="qsug' + q.n + '"><span class="qsug-text">제안값 —</span>' +
+        '<button type="button" class="chip" data-fillq="s4_q' + q.n + '_hp" data-pct="' + q.pct + '" hidden>넣기</button></span></h3>' +
         '<label class="f"><span class="fl">목표 핀(Pin) 및 매출(HP)</span>' +
         '<input class="input" type="text" autocomplete="off" data-k="s4_q' + q.n + '_hp" placeholder="예: 2레그 오너 2명 · 월 84만 HP"></label>' +
         '<label class="f"><span class="fl">핵심 실행 전략 <span class="fl-note">(비전파정, 아카데미, 53235 후원 등)</span></span>' +
@@ -227,15 +228,16 @@
   function moneyBlock(cfg) {
     var now = num(data[cfg.nowK]);
     var tgt = num(data[cfg.targetK]);
-    var sugEl = $(cfg.suggestEl);
+    var textEl = $(cfg.textEl);
+    var btn = $(cfg.btnEl);
     var badge = $(cfg.badgeEl);
 
-    if (sugEl) {
+    if (btn) btn.hidden = !(now > 0);
+    if (textEl) {
       if (now > 0) {
-        sugEl.innerHTML = "120% 제안: <b>" + fmtNum(now * 1.2) + cfg.unit + "</b>" +
-          ' <button type="button" class="chip" data-fill120="' + cfg.targetK + '">이 값 넣기</button>';
+        textEl.innerHTML = "120% 제안: <b>" + fmtNum(now * 1.2) + cfg.unit + "</b>";
       } else {
-        sugEl.innerHTML = cfg.emptySuggest;
+        textEl.textContent = cfg.emptySuggest;
       }
     }
 
@@ -270,12 +272,12 @@
   function updateMoney() {
     moneyBlock({
       nowK: "s2_hp_now", targetK: "s2_hp_target", unit: "만 HP",
-      suggestEl: "#hpSuggest", badgeEl: "#hpBadge",
+      textEl: "#hpSugText", btnEl: '[data-fill120="s2_hp_target"]', badgeEl: "#hpBadge",
       emptySuggest: "현재 월 HP를 적으면 120% 목표를 계산해 드립니다."
     });
     moneyBlock({
       nowK: "s2_income_now", targetK: "s2_income", unit: "만 원",
-      suggestEl: "#incomeSuggest", badgeEl: "#incomeBadge",
+      textEl: "#incomeSugText", btnEl: '[data-fill120="s2_income"]', badgeEl: "#incomeBadge",
       emptySuggest: "현재 수입을 적으면 120% 목표를 함께 계산해 드립니다."
     });
   }
@@ -291,11 +293,14 @@
     QUARTERS.forEach(function (q) {
       var box = $("#qsug" + q.n);
       if (!box) return;
+      var textEl = box.querySelector(".qsug-text");
+      var btn = box.querySelector(".chip");
       if (tgt > 0) {
-        box.innerHTML = "제안 <b>" + fmtNum(tgt * q.pct / 100) + "만 HP</b> · 목표의 " + q.pct + "%" +
-          ' <button type="button" class="chip" data-fillq="s4_q' + q.n + '_hp" data-pct="' + q.pct + '">넣기</button>';
+        if (textEl) textEl.innerHTML = "제안 <b>" + fmtNum(tgt * q.pct / 100) + "만 HP</b> · 목표의 " + q.pct + "%";
+        if (btn) btn.hidden = false;
       } else {
-        box.textContent = "제안값 —";
+        if (textEl) textEl.textContent = "제안값 —";
+        if (btn) btn.hidden = true;
       }
     });
   }
