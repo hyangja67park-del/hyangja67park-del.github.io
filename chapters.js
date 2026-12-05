@@ -74,6 +74,12 @@ window.SUPERAGER_BOOK = {
       line: "일, 돈, AI, 창작으로 다시 현역이 되는 삶",
       chapters: [
         {
+          title: "AI로 앱을 만들고 150만 원을 지킨 날",
+          status: "쓰는 중",
+          url: "./book/part4-ai-app/",
+          note: "셀톡스온·노트북 150만 원·하이닥터 30만 원 기록 수록 · 빈칸 채우는 중"
+        },
+        {
           title: "음치에 박치인 내가, 노래를 만듭니다",
           status: "견본 완성",
           url: "https://claude.ai/artifact/SKhHB3hxpBDVHBoTvgFN8i"
