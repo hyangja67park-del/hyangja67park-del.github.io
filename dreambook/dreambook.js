@@ -122,7 +122,7 @@
     head += "</tr></thead><tbody>";
     var rows = "";
     for (var m = 1; m <= 12; m++) {
-      rows += "<tr><th>" + m + "월</th>";
+      rows += '<tr><th scope="row">' + m + "월</th>";
       LEGS.forEach(function (leg) {
         ["grade", "sales", "seminar"].forEach(function (f) {
           var label = m + "월 " + leg.name + " " + (f === "grade" ? "직급" : f === "sales" ? "매출" : "세미나");
@@ -139,7 +139,7 @@
     var mh = '<thead><tr><th>월</th><th>개인매출</th><th>총매출</th><th>직급</th><th>세미나<br>(인원/레그)</th></tr></thead><tbody>';
     var mr = "";
     for (var i = 1; i <= 12; i++) {
-      mr += "<tr><th>" + i + "월</th>";
+      mr += '<tr><th scope="row">' + i + "월</th>";
       [["me", "개인매출"], ["total", "총매출"], ["grade", "직급"], ["seminar", "세미나"]].forEach(function (f) {
         mr += '<td><input class="yk" type="text" autocomplete="off" data-k="n_' + i + "_" + f[0] +
           '" aria-label="' + i + "월 " + f[1] + '"></td>';
@@ -388,8 +388,8 @@
   }
   function vUnit(k, w, unit) {
     var s = raw(k);
-    if (!s) return '<span class="bk-blank" style="min-width:' + (w || 2) + 'em"></span> ' + unit;
-    return '<span class="bk-val">' + esc(s) + "</span> " + unit;
+    if (!s) return '<span class="bk-blank" style="min-width:' + (w || 2) + 'em"></span>' + unit;
+    return '<span class="bk-val">' + esc(s) + "</span>" + unit;
   }
   function mark(k) { return data[k] ? "✓" : "&nbsp;"; }
   function cell(text) {
