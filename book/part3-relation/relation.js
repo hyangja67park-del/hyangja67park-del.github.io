@@ -556,9 +556,9 @@
     var h = "";
 
     h += "<thead><tr>";
-    h += '<th class="m-name" scope="col">나와의<br>관계</th>';
+    h += '<th class="m-name" scope="col" aria-label="나와의 관계">나와의<br>관계</th>';
     DOMAINS.forEach(function (d) {
-      h += '<th scope="col" title="' + esc(d.name) + '">' + d.short + "</th>";
+      h += '<th scope="col" title="' + esc(d.name) + '" aria-label="' + esc(d.name) + '">' + d.short + "</th>";
     });
     h += "</tr></thead>";
 
@@ -762,8 +762,8 @@
     o.stats.forEach(function (x) {
       var st = x.st;
       var cls = st.level === "na" ? "is-na" : (st.level === "empty" ? "is-empty" : (st.level === "weak" ? "is-weak" : ""));
-      var pct = (st.best / 5) * 100;
-      var val = st.level === "na" ? "해당 없음" : (st.count ? st.avg.toFixed(1) + " · " + st.label : "비어 있음");
+      var pct = (st.avg / 5) * 100;
+      var val = st.level === "na" ? "해당 없음" : (st.count ? "평균 " + st.avg.toFixed(1) + " · " + st.label : "비어 있음");
       var who = st.level === "na"
         ? "지금은 이 영역을 세지 않습니다"
         : (st.bestName ? "가장 든든한 사람 · " + esc(st.bestName) + " (" + st.best + ")" : "아직 이 자리에 아무도 없습니다");
@@ -909,7 +909,7 @@
     h += "<li><b>관계의 질</b><span>전체 평균 " + o.avg.toFixed(1) + " / 5.0</span></li>";
     h += "<li><b>영역별 상태</b><span>" +
       o.stats.map(function (x) {
-        return esc(x.d.name) + " " + (x.st.level === "na" ? "해당 없음" : dots(x.st.best) + " " + (x.st.count ? x.st.avg.toFixed(1) : "—"));
+        return esc(x.d.name) + " " + (x.st.level === "na" ? "해당 없음" : dots(Math.round(x.st.avg)) + " " + (x.st.count ? x.st.avg.toFixed(1) : "—"));
       }).join(" · ") + "</span></li>";
     h += "<li><b>한 사람 의존도</b><span>" + dependencyPlain(o) + "</span></li>";
     h += "</ul>";
