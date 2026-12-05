@@ -6,7 +6,7 @@
    · 파일을 고쳐 배포할 때는 아래 VERSION 날짜만 바꾸면 옛 캐시가 지워집니다.
    ========================================================================== */
 
-const VERSION = 'dreambook-2026-12-05-1';
+const VERSION = 'dreambook-2026-12-05-2';
 const CACHE_NAME = VERSION;
 
 const CORE = [
