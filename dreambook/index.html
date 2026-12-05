@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1120">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2027 드림북">
+<meta name="application-name" content="2027 드림북">
 <title>2027 드림북 빌더 · 두 번째 인생을 여는 나침반</title>
 <meta name="description" content="하이리빙 우리 그룹 2026년 12월 5일 포커스데이 특별 워크숍 — 2027년 연간 목표 설계 워크시트를 스마트폰에서 채우고, 인쇄용 드림북으로 만드는 도구.">
 <link rel="stylesheet" href="dreambook.css?v=10">
+<link rel="stylesheet" href="pwa-install.css?v=1">
 </head>
 <body>
 
@@ -32,6 +40,19 @@
   </header>
 
   <main id="main">
+
+    <!-- ── 홈 화면에 앱으로 추가 ───────────────────────────────── -->
+    <div class="install-bar" id="installBar" data-app-name="2027 드림북 빌더" hidden>
+      <button type="button" class="install-main" id="installGo">
+        <span class="install-ico" aria-hidden="true">📲</span>
+        <span class="install-copy">
+          <b>홈 화면에 앱으로 추가</b>
+          <span>링크 없이 아이콘만 눌러 바로 열 수 있어요</span>
+        </span>
+        <span class="install-cta" aria-hidden="true">추가하기</span>
+      </button>
+      <button type="button" class="install-x" id="installClose" aria-label="안내 닫기">✕</button>
+    </div>
 
     <!-- ── 표지 / 시작 ─────────────────────────────────────────── -->
     <section class="screen" id="screen-intro">
@@ -301,5 +322,6 @@
 </div>
 
 <script src="dreambook.js?v=10"></script>
+<script src="pwa-install.js?v=1" defer></script>
 </body>
 </html>
