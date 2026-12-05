@@ -440,6 +440,14 @@
 .lg-dot.v5 { background: rgba(226, 184, 87, .82); }
 .lg-text { color: var(--ivory-72); }
 .lg-empty { color: rgba(243, 239, 230, .38); }
+.lg-scroll {
+  display: none;
+  color: var(--gold-soft);
+}
+@media (max-width: 760px) {
+  .lg-scroll { display: inline; }
+  .lg-empty { display: none; }
+}
 
 .matrix-wrap {
   overflow-x: auto;
