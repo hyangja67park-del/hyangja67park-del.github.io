@@ -1012,6 +1012,17 @@
     margin: 1mm 0 0;
     white-space: normal;
   }
+  #printSheet .p3-tip {
+    margin: 4mm 0 0;
+    padding: 2.6mm 3mm;
+    border: .4pt dashed #c9a44a;
+    border-radius: 1.5mm;
+    background: #fffdf7;
+    font-size: 7.8pt;
+    line-height: 1.7;
+    color: #5b6479;
+    white-space: normal;
+  }
 
   #printSheet .p3-foot {
     margin-top: 6mm;
