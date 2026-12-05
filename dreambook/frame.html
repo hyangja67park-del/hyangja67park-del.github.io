@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>mobile preview</title>
+<style>html,body{margin:0;background:#0b1120}iframe{display:block;width:390px;height:100vh;border:0}</style>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = parseInt(q.get("screen") || "0", 10);
+  var font = q.get("font") || "md";
+  try { localStorage.setItem("dreambook2027_v1.ui", JSON.stringify({ screen: s, font: font })); } catch (e) {}
+  var f = document.createElement("iframe");
+  f.src = "./index.html?m=1";
+  f.title = "mobile preview";
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
