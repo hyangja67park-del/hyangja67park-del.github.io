@@ -523,49 +523,53 @@
       "</section>";
   }
 
-  function bookYear() {
-    var head = '<table class="bk-table"><colgroup><col style="width:4.4%">';
-    LEGS.forEach(function () { head += '<col style="width:19.1%">'; });
+  function yearHead() {
+    var head = '<table class="bk-table"><colgroup><col style="width:5%">';
+    LEGS.forEach(function () { head += '<col style="width:19%">'; });
     head += "</colgroup><thead><tr><th>월</th>";
     LEGS.forEach(function (leg) { head += "<th>" + leg.name + (leg.sub ? " (" + leg.sub + ")" : "") + "</th>"; });
     head += "</tr></thead><tbody>";
+    return head;
+  }
 
+  function bookYear() {
     var rows = "";
     for (var m = 1; m <= 12; m++) {
-      rows += "<tr><th>" + m + "</th>";
+      rows += '<tr><th scope="row">' + m + "</th>";
       LEGS.forEach(function (leg) {
         var g = raw("y_" + m + "_" + leg.n + "_grade");
         var s = raw("y_" + m + "_" + leg.n + "_sales");
         var semi = raw("y_" + m + "_" + leg.n + "_seminar");
-        rows += "<td>" + line(g ? esc(g) : "&nbsp;") + line(s ? esc(s) : "&nbsp;") + line(semi ? esc(semi) : "&nbsp;") + "</td>";
+        rows += "<td>" + line(g ? esc(g) : "&nbsp;") + line(s ? esc(s) : "&nbsp;") +
+          line(semi ? esc(semi) : "&nbsp;") + "</td>";
       });
       rows += "</tr>";
     }
-    head += rows + "</tbody></table>";
-
-    var mh = '<table class="bk-table" style="margin-top:8px"><colgroup><col style="width:7%">' +
-      '<col style="width:24%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>' +
-      "<thead><tr><th>월</th><th>개인매출</th><th>총매출</th><th>직급</th><th>세미나 (인원/레그)</th></tr></thead><tbody>";
-    var mr = "";
-    for (var i = 1; i <= 12; i++) {
-      mr += "<tr><th>" + i + "</th>";
-      [["me"], ["total"], ["grade"], ["seminar"]].forEach(function (f) {
-        var val = raw("n_" + i + "_" + f[0]);
-        mr += "<td>" + (val ? esc(val) : "&nbsp;") + "</td>";
-      });
-      mr += "</tr>";
-    }
-    mh += mr + "</tbody></table>";
-
     var who = (raw("i_name") ? esc(raw("i_name")) : '<span class="bk-blank" style="min-width:5em"></span>') +
       " · " + (raw("i_date") ? esc(raw("i_date")) : "2026.");
-    var kick = function (label) {
-      return '<p class="bk-kicker" style="margin-bottom:8px">' + label + " · " + who + "</p>";
-    };
+    return '<div class="bk-page bk-yearpage">' +
+      '<p class="bk-kicker" style="margin-bottom:8px">2027년 연간목표표 · ' + who + "</p>" +
+      yearHead() + rows + "</tbody></table>" +
+      '<p class="bk-guide" style="margin:6px 0 0">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출 / 세미나</p>' +
+      "</div>";
+  }
 
-    return '<div class="bk-page bk-yearpage">' + kick("2027년 연간목표표") + head +
-      '<p class="bk-guide" style="margin:6px 0 2px">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출 / 세미나</p></div>' +
-      '<div class="bk-page bk-yearpage bk-yearpage--me">' + kick("2027년 연간목표표 · 나 (개인)") + mh + "</div>";
+  function bookMe() {
+    var mh = '<table class="bk-table bk-metable"><colgroup><col style="width:9%">' +
+      '<col style="width:24%"><col style="width:23%"><col style="width:22%"><col style="width:22%"></colgroup>' +
+      "<thead><tr><th>월</th><th>개인매출</th><th>총매출</th><th>직급</th><th>세미나 (인원/레그)</th></tr></thead><tbody>";
+    for (var i = 1; i <= 12; i++) {
+      mh += '<tr><th scope="row">' + i + "</th>";
+      ["me", "total", "grade", "seminar"].forEach(function (f) {
+        var val = raw("n_" + i + "_" + f);
+        mh += "<td>" + (val ? esc(val) : "&nbsp;") + "</td>";
+      });
+      mh += "</tr>";
+    }
+    mh += "</tbody></table>";
+    return '<section class="bk-sec bk-sec--keep">' +
+      '<h2 class="bk-h2">2027년 연간목표표<span>나 (개인) · 월별 개인매출 · 총매출 · 직급 · 세미나</span></h2>' +
+      mh + "</section>";
   }
 
   function renderBook() {
@@ -574,7 +578,7 @@
     sheet.innerHTML = bookCover() +
       '<div class="bk-page">' + bookStep12() + bookStep3() + "</div>" +
       '<div class="bk-page">' + bookStep4() + bookStep5() + "</div>" +
-      '<div class="bk-page">' + bookStep6() + "</div>" +
+      '<div class="bk-page">' + bookStep6() + bookMe() + "</div>" +
       bookYear();
     var done = updateProgress();
     var hint = $("#bookHint");

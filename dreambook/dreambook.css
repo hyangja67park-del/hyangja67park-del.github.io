@@ -992,6 +992,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .bk-yearpage .bk-table tbody th { width: 1.8em; }
 .bk-yearpage .bk-cell-line { display: block; line-height: 1.45; }
 
+.bk-metable th, .bk-metable td { text-align: center; padding: 5px 6px; }
+.bk-metable tbody th { width: 2.6em; }
+
 .bk-foot {
   margin: 18px 0 0;
   text-align: center;
@@ -1035,10 +1038,12 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .bk-vision { font-size: 12pt; }
   .bk-h2 { font-size: 12pt; }
   .bk-guide { font-size: 8.4pt; }
-  .bk-kv { font-size: 9.5pt; }
-  .bk-table { font-size: 8.2pt; }
+  .bk-kv { font-size: 10pt; }
+  .bk-table { font-size: 8.6pt; }
+  .bk-metable { font-size: 9pt; }
   .bk-oath { font-size: 11.5pt; padding: 12px; }
   .bk-sec { margin-bottom: 14px; }
+  .bk-sec + .bk-sec { margin-top: 20px; }
   .bk-sec--keep, .bk-oath, .bk-signs { break-inside: avoid; page-break-inside: avoid; }
   .bk-yearpage { page: year; }
   .bk-yearpage .bk-table { font-size: 7.4pt; }
