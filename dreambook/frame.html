@@ -15,7 +15,7 @@
   var font = q.get("font") || "md";
   try { localStorage.setItem("dreambook2027_v1.ui", JSON.stringify({ screen: s, font: font })); } catch (e) {}
   var f = document.createElement("iframe");
-  f.src = "./index.html?m=1";
+  f.src = "./index.html?m=1&cb=" + Date.now();
   f.title = "mobile preview";
   document.body.appendChild(f);
 })();
