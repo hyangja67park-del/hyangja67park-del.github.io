@@ -709,6 +709,16 @@
     return s;
   }
 
+  /* 요약 카드 둘째 줄 — 보강·비어 있음·해당 없음 */
+  function statusBits(o) {
+    var bits = [];
+    if (o.weak) bits.push("보강 " + o.weak);
+    if (o.empty) bits.push("비어 있음 " + o.empty);
+    if (!o.weak && !o.empty) bits.push("빈 자리 없음");
+    if (o.na) bits.push("해당 없음 " + o.na);
+    return bits.join(" · ");
+  }
+
   function dependencyText(o) {
     if (!o.scoredPeople.length) return "";
     if (o.scoredPeople.length === 1) {
@@ -750,7 +760,7 @@
     h += '<div class="stat"><span class="stat-k">관계의 양</span><b>' + o.scoredPeople.length + "<small>명</small></b>" +
       '<span class="stat-n">지원을 주는 사람</span></div>';
     h += '<div class="stat"><span class="stat-k">채워진 영역</span><b>' + o.filled + "<small> / " + o.denom + "</small></b>" +
-      '<span class="stat-n">' + (o.weak ? "보강 " + o.weak + " · " : "") + (o.empty ? "비어 있음 " + o.empty : "비어 있음 없음") + "</span></div>";
+      '<span class="stat-n">' + statusBits(o) + "</span></div>";
     h += '<div class="stat"><span class="stat-k">전체 평균</span><b>' + o.avg.toFixed(1) + "<small> / 5.0</small></b>" +
       '<span class="stat-n">적은 점수 ' + o.cells + "개</span></div>";
     h += "</div>";
@@ -782,7 +792,9 @@
     h += '<p class="hint" style="margin-top:14px">' +
       (empties.length
         ? "지금 비어 있는 자리 — " + empties.map(esc).join(", ") + ". 부족함이 아니라 아직 연락하지 않은 자리입니다. 오늘 한 곳에만 손을 뻗어 보세요."
-        : "일곱 자리가 모두 누군가로 채워져 있습니다. 이제 그 사람들에게 고마움을 전할 차례입니다.") +
+        : (o.na
+          ? "해당 없음으로 둔 자리를 빼고, 나머지 자리가 모두 누군가로 채워져 있습니다. 이제 그 사람들에게 고마움을 전할 차례입니다."
+          : "일곱 자리가 모두 누군가로 채워져 있습니다. 이제 그 사람들에게 고마움을 전할 차례입니다.")) +
       "</p>";
 
     dashEl.innerHTML = h;
