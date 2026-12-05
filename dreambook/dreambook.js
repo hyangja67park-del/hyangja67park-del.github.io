@@ -423,8 +423,7 @@
     var m = raw("s2_month") || "&nbsp;&nbsp;";
     var g = raw("s2_grade") || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
 
-    return '<div class="bk-page">' +
-      '<section class="bk-sec">' +
+    return '<section class="bk-sec">' +
       '<h2 class="bk-h2">STEP 1. 장기 비전 연결<span>(3~5년 후 나의 ‘두 번째 인생’)</span></h2>' +
       '<p class="bk-guide">2027년의 목표는 내 최종 꿈으로 가는 ‘이정표’입니다. 3~5년 후 반드시 이루고 싶은 삶의 모습을 적으세요.</p>' +
       '<table class="bk-kv"><tbody>' +
@@ -444,8 +443,7 @@
       " (현재 대비 " + (growth ? '<span class="bk-val">' + growth + "</span>" : '<span class="bk-blank" style="min-width:3em"></span>') + " 성장)</td></tr>" +
       "<tr><th>목표 수입 및 보상</th><td>월 시스템 수입 " + vUnit("s2_income", 4, "만 원") +
       " / 2028년 비전 세미나(가족여행) 달성 [ " + mark("s2_seminar") + " ]</td></tr>" +
-      "</tbody></table></section>" +
-      "</div>";
+      "</tbody></table></section>";
   }
 
   function bookStep3() {
@@ -461,10 +459,10 @@
       });
       rows += "</tr>";
     });
-    return '<div class="bk-page"><section class="bk-sec bk-sec--keep">' +
+    return '<section class="bk-sec bk-sec--keep">' +
       '<h2 class="bk-h2">STEP 3. 2027년 목표 달성을 위한 ‘레그(조직) 설계도’</h2>' +
       '<p class="bk-guide">나를 포함해, 각 레그의 리더와 직급·HP가 어디까지 와야 하는지 적습니다.</p>' +
-      head + rows + "</tbody></table></section></div>";
+      head + rows + "</tbody></table></section>";
   }
 
   function bookStep4() {
@@ -474,12 +472,12 @@
         "<td>" + cell(raw("s4_q" + q.n + "_hp")) + "</td>" +
         "<td>" + cell(raw("s4_q" + q.n + "_strategy")) + "</td></tr>";
     });
-    return '<div class="bk-page"><section class="bk-sec bk-sec--keep">' +
+    return '<section class="bk-sec bk-sec--keep">' +
       '<h2 class="bk-h2">STEP 4. 2027년 분기별 로드맵<span>(거꾸로 역산하기)</span></h2>' +
       '<p class="bk-guide">12월의 도착점에서 거꾸로 계산해, 분기마다 어디까지 와 있어야 하는지 적습니다.</p>' +
       '<table class="bk-table"><colgroup><col style="width:13%"><col style="width:12%"><col style="width:38%"><col style="width:37%"></colgroup>' +
       "<thead><tr><th>분기</th><th>기간</th><th>목표 핀(Pin) 및 매출(HP)</th><th>핵심 실행 전략 (비전파정, 아카데미, 53235 후원 등)</th></tr></thead>" +
-      "<tbody>" + rows + "</tbody></table></section></div>";
+      "<tbody>" + rows + "</tbody></table></section>";
   }
 
   function bookStep5() {
@@ -498,11 +496,11 @@
     var body = rows.map(function (r) {
       return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
     }).join("");
-    return '<div class="bk-page"><section class="bk-sec bk-sec--keep">' +
+    return '<section class="bk-sec bk-sec--keep">' +
       '<h2 class="bk-h2">STEP 5. 단기 행동 목표<span>: 120% 성장을 위한 나의 주간·일일 약속</span></h2>' +
       '<p class="bk-guide">큰 목표는 매일의 작은 약속으로만 닿습니다. 지킬 수 있는 숫자로 적었습니다.</p>' +
       '<table class="bk-table"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody>' +
-      body + "</tbody></table></section></div>";
+      body + "</tbody></table></section>";
   }
 
   function bookStep6() {
@@ -511,7 +509,7 @@
     var sign = raw("s6_sign");
     var sponsor = raw("s6_sponsor");
     var day = raw("s6_day");
-    return '<div class="bk-page"><section class="bk-sec--keep">' +
+    return '<section class="bk-sec bk-sec--keep">' +
       '<h2 class="bk-h2">STEP 6. 나의 2027년 결단문 및 스피치 선포</h2>' +
       '<p class="bk-guide">소리 내어 세 번 읽고, 서명합니다.</p>' +
       '<p class="bk-oath">“나는 어떤 대가를 치르더라도, 무슨 일이 있어도 2027년 ' + m +
@@ -522,7 +520,7 @@
       '<div class="bk-signrow"><span>스폰서 상담 확인 :</span><span class="bk-line">' + (sponsor ? esc(sponsor) : "") + "</span><span>스폰서님</span></div>" +
       '<div class="bk-signrow bk-date"><span>(2026. 12. </span><span class="bk-line" style="flex:0 0 3.2em;min-width:3.2em;text-align:center">' +
       (day ? esc(day) : "") + "</span><span> )</span></div>" +
-      "</div></section></div>";
+      "</section>";
   }
 
   function bookYear() {
@@ -559,19 +557,25 @@
     }
     mh += mr + "</tbody></table>";
 
-    return '<div class="bk-page bk-yearpage">' +
-      '<p class="bk-kicker" style="margin-bottom:8px">2027년 연간목표표 · ' +
-      (raw("i_name") ? esc(raw("i_name")) : '<span class="bk-blank" style="min-width:5em"></span>') + " · " +
-      (raw("i_date") ? esc(raw("i_date")) : "2026.") + "</p>" +
-      head + "<p class=\"bk-guide\" style=\"margin:6px 0 2px\">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출 / 세미나</p>" +
-      mh + "</div>";
+    var who = (raw("i_name") ? esc(raw("i_name")) : '<span class="bk-blank" style="min-width:5em"></span>') +
+      " · " + (raw("i_date") ? esc(raw("i_date")) : "2026.");
+    var kick = function (label) {
+      return '<p class="bk-kicker" style="margin-bottom:8px">' + label + " · " + who + "</p>";
+    };
+
+    return '<div class="bk-page bk-yearpage">' + kick("2027년 연간목표표") + head +
+      '<p class="bk-guide" style="margin:6px 0 2px">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출 / 세미나</p></div>' +
+      '<div class="bk-page bk-yearpage bk-yearpage--me">' + kick("2027년 연간목표표 · 나 (개인)") + mh + "</div>";
   }
 
   function renderBook() {
     var sheet = $("#sheet");
     if (!sheet) return;
-    sheet.innerHTML = bookCover() + bookStep12() + bookStep3() + bookStep4() +
-      bookStep5() + bookStep6() + bookYear();
+    sheet.innerHTML = bookCover() +
+      '<div class="bk-page">' + bookStep12() + bookStep3() + "</div>" +
+      '<div class="bk-page">' + bookStep4() + bookStep5() + "</div>" +
+      '<div class="bk-page">' + bookStep6() + "</div>" +
+      bookYear();
     var done = updateProgress();
     var hint = $("#bookHint");
     if (hint) {

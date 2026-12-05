@@ -1002,6 +1002,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 
 .bk-page { break-after: page; page-break-after: always; }
 .bk-page:last-child { break-after: auto; page-break-after: auto; }
+.bk-yearpage--me { break-before: page; page-break-before: always; }
 
 /* ── 인쇄 ─────────────────────────────────────────────────────────────── */
 @page { size: A4; margin: 13mm 13mm 12mm; }
