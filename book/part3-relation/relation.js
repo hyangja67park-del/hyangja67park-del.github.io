@@ -749,9 +749,9 @@
     h += '<div class="stat-row">';
     h += '<div class="stat"><span class="stat-k">관계의 양</span><b>' + o.scoredPeople.length + "<small>명</small></b>" +
       '<span class="stat-n">지원을 주는 사람</span></div>';
-    h += '<div class="stat"><span class="stat-k">채워진 영역</span><b>' + o.filled + "<small>/ " + o.denom + "</small></b>" +
+    h += '<div class="stat"><span class="stat-k">채워진 영역</span><b>' + o.filled + "<small> / " + o.denom + "</small></b>" +
       '<span class="stat-n">' + (o.weak ? "보강 " + o.weak + " · " : "") + (o.empty ? "비어 있음 " + o.empty : "비어 있음 없음") + "</span></div>";
-    h += '<div class="stat"><span class="stat-k">전체 평균</span><b>' + o.avg.toFixed(1) + "<small>/ 5.0</small></b>" +
+    h += '<div class="stat"><span class="stat-k">전체 평균</span><b>' + o.avg.toFixed(1) + "<small> / 5.0</small></b>" +
       '<span class="stat-n">적은 점수 ' + o.cells + "개</span></div>";
     h += "</div>";
 
