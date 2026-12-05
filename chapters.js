@@ -65,6 +65,12 @@ window.SUPERAGER_BOOK = {
           title: "일곱 명이면 충분합니다",
           status: "12월에 채움",
           url: "https://claude.ai/artifact/ED5tb2JvTj9cMfP7xwccue"
+        },
+        {
+          title: "관계의 양과 질 점검표",
+          status: "다듬는 중",
+          url: "./book/part3-relation/",
+          note: "내 삶에 지원을 제공하는 원천 · 일곱 영역 점검, 내 점검표 인쇄·PDF, 강의용 빈 양식"
         }
       ]
     },
