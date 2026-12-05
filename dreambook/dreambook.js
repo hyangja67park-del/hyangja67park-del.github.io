@@ -110,20 +110,28 @@
     });
   }
 
+  var yearLeg = 1;
+  var yearNarrow = null;
+
+  function isNarrow() { return window.innerWidth < 900; }
+
   function buildYear() {
     var table = $("#yearTable");
     if (!table) return;
+    var narrow = isNarrow();
+    var legs = narrow ? LEGS.filter(function (l) { return l.n === yearLeg; }) : LEGS;
+
     var head = '<thead><tr><th rowspan="2">월</th>';
-    LEGS.forEach(function (leg) {
+    legs.forEach(function (leg) {
       head += '<th colspan="3">' + leg.name + (leg.sub ? " · " + leg.sub : "") + "</th>";
     });
     head += "</tr><tr>";
-    LEGS.forEach(function () { head += "<th>직급</th><th>매출</th><th>세미나</th>"; });
+    legs.forEach(function () { head += "<th>직급</th><th>매출</th><th>세미나</th>"; });
     head += "</tr></thead><tbody>";
     var rows = "";
     for (var m = 1; m <= 12; m++) {
       rows += '<tr><th scope="row">' + m + "월</th>";
-      LEGS.forEach(function (leg) {
+      legs.forEach(function (leg) {
         ["grade", "sales", "seminar"].forEach(function (f) {
           var label = m + "월 " + leg.name + " " + (f === "grade" ? "직급" : f === "sales" ? "매출" : "세미나");
           rows += '<td><input class="yk" type="text" autocomplete="off" data-k="y_' + m + "_" + leg.n + "_" + f +
@@ -133,9 +141,17 @@
       rows += "</tr>";
     }
     table.innerHTML = head + rows + "</tbody>";
+    yearNarrow = narrow;
+
+    var pick = $("#legPick");
+    if (pick) {
+      $$("[data-leg]", pick).forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-leg") === String(yearLeg) ? "true" : "false");
+      });
+    }
 
     var me = $("#yearMe");
-    if (!me) return;
+    if (!me || me.getAttribute("data-built") === "1") return;
     var mh = '<thead><tr><th>월</th><th>개인매출</th><th>총매출</th><th>직급</th><th>세미나<br>(인원/레그)</th></tr></thead><tbody>';
     var mr = "";
     for (var i = 1; i <= 12; i++) {
@@ -147,6 +163,7 @@
       mr += "</tr>";
     }
     me.innerHTML = mh + mr + "</tbody>";
+    me.setAttribute("data-built", "1");
   }
 
   /* ── 저장 ──────────────────────────────────────────────────────────── */
@@ -740,8 +757,28 @@
       });
     });
 
-    var resetBtn = $("#resetBtn");
-    if (resetBtn) resetBtn.addEventListener("click", function () {
+    var pick = $("#legPick");
+    if (pick) {
+      pick.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-leg]") : null;
+        if (!b) return;
+        var n = parseInt(b.getAttribute("data-leg"), 10) || 1;
+        if (n === yearLeg) return;
+        yearLeg = n;
+        buildYear();
+        applyToDOM();
+      });
+    }
+
+    var rz = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () {
+        if (isNarrow() !== yearNarrow) { buildYear(); applyToDOM(); }
+      }, 250);
+    });
+
+    var resetBtn = $("#resetBtn");    if (resetBtn) resetBtn.addEventListener("click", function () {
       var ok = window.confirm("이 기기에 저장된 드림북 작성 내용을 모두 지웁니다.\n지우면 되돌릴 수 없습니다. 계속할까요?");
       if (!ok) return;
       try {

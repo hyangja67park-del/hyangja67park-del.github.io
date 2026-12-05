@@ -638,6 +638,34 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .qsug .chip { margin-left: 2px; min-height: 36px; padding: 5px 11px; font-size: .92em; }
 
 /* ── 연간목표표 ──────────────────────────────────────────────────────── */
+.leg-pick {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+@media (max-width: 899px) {
+  .leg-pick { display: flex; }
+}
+.leg-pick button {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line);
+  background: rgba(255, 255, 255, .05);
+  color: var(--ivory-80);
+  font-family: inherit;
+  font-size: .9em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.leg-pick button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f0cb7d, var(--gold));
+  border-color: transparent;
+  color: #1a1305;
+}
+
 .scroller {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -663,9 +691,6 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   vertical-align: middle;
 }
 .year-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
   background: #1b2942;
   color: var(--gold-soft);
   font-size: .92em;
@@ -684,6 +709,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   min-width: 56px;
 }
 .year-table thead th:first-child {
+  position: sticky;
   left: 0;
   z-index: 3;
   min-width: 56px;

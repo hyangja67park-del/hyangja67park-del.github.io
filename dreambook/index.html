@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b1120">
 <title>2027 드림북 빌더 · 두 번째 인생을 여는 나침반</title>
 <meta name="description" content="하이리빙 우리 그룹 2026년 12월 5일 포커스데이 특별 워크숍 — 2027년 연간 목표 설계 워크시트를 스마트폰에서 채우고, 인쇄용 드림북으로 만드는 도구.">
-<link rel="stylesheet" href="dreambook.css?v=7">
+<link rel="stylesheet" href="dreambook.css?v=8">
 </head>
 <body>
 
@@ -249,6 +249,14 @@
       <h2 class="h2">2027년 연간목표표</h2>
       <p class="guide">1월부터 12월까지, 레그별로 <b>직급 · 매출 · 세미나</b>를 적습니다. 표는 <b>옆으로 넘겨서</b> 보세요.</p>
 
+      <div class="leg-pick" id="legPick" role="group" aria-label="레그 선택">
+        <button type="button" data-leg="1" aria-pressed="true">1레그</button>
+        <button type="button" data-leg="2" aria-pressed="false">2레그</button>
+        <button type="button" data-leg="3" aria-pressed="false">3레그</button>
+        <button type="button" data-leg="4" aria-pressed="false">4레그</button>
+        <button type="button" data-leg="5" aria-pressed="false">비독립</button>
+      </div>
+
       <div class="scroller" role="region" aria-label="2027년 연간목표표 (레그별)" tabindex="0">
         <table class="year-table" id="yearTable"></table>
       </div>
@@ -292,6 +300,6 @@
 
 </div>
 
-<script src="dreambook.js?v=7"></script>
+<script src="dreambook.js?v=8"></script>
 </body>
 </html>
