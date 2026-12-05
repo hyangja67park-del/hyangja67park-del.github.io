@@ -133,6 +133,7 @@ h1, h2, h3 { margin: 0; }
 
 .fonts {
   display: flex; gap: 4px;
+  flex: none;
   padding: 3px;
   border: 1px solid var(--gold-line);
   border-radius: 999px;
@@ -148,6 +149,7 @@ h1, h2, h3 { margin: 0; }
   font-family: inherit;
   font-size: .74em;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 .fonts button[aria-pressed="true"] {
