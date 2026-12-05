@@ -120,6 +120,13 @@
     if (!table) return;
     var narrow = isNarrow();
     var legs = narrow ? LEGS.filter(function (l) { return l.n === yearLeg; }) : LEGS;
+    var colW = narrow ? 92 : 108;
+
+    var cg = '<colgroup><col style="width:' + (narrow ? 54 : 60) + 'px">';
+    legs.forEach(function () {
+      for (var k = 0; k < 3; k++) cg += '<col style="width:' + colW + 'px">';
+    });
+    cg += "</colgroup>";
 
     var head = '<thead><tr><th rowspan="2">월</th>';
     legs.forEach(function (leg) {
@@ -140,7 +147,7 @@
       });
       rows += "</tr>";
     }
-    table.innerHTML = head + rows + "</tbody>";
+    table.innerHTML = cg + head + rows + "</tbody>";
     yearNarrow = narrow;
 
     var pick = $("#legPick");
@@ -151,7 +158,10 @@
     }
 
     var me = $("#yearMe");
-    if (!me || me.getAttribute("data-built") === "1") return;
+    if (!me) return;
+    var mcol = narrow
+      ? '<colgroup><col style="width:52px"><col style="width:72px"><col style="width:72px"><col style="width:72px"><col style="width:73px"></colgroup>'
+      : '<colgroup><col style="width:60px"><col style="width:175px"><col style="width:175px"><col style="width:175px"><col style="width:175px"></colgroup>';
     var mh = '<thead><tr><th>월</th><th>개인매출</th><th>총매출</th><th>직급</th><th>세미나<br>(인원/레그)</th></tr></thead><tbody>';
     var mr = "";
     for (var i = 1; i <= 12; i++) {
@@ -162,8 +172,7 @@
       });
       mr += "</tr>";
     }
-    me.innerHTML = mh + mr + "</tbody>";
-    me.setAttribute("data-built", "1");
+    me.innerHTML = mcol + mh + mr + "</tbody>";
   }
 
   /* ── 저장 ──────────────────────────────────────────────────────────── */
