@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko" data-fs="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1120">
+<title>2027 드림북 빌더 · 두 번째 인생을 여는 나침반</title>
+<meta name="description" content="하이리빙 우리 그룹 2026년 12월 5일 포커스데이 특별 워크숍 — 2027년 연간 목표 설계 워크시트를 스마트폰에서 채우고, 인쇄용 드림북으로 만드는 도구.">
+<link rel="stylesheet" href="dreambook.css?v=1">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<div class="app">
+
+  <!-- ── 상단 바 ───────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand"><span class="star" aria-hidden="true">✦</span> 2027 드림북 빌더</div>
+      <div class="fonts" role="group" aria-label="글자 크기">
+        <button type="button" data-size="md" aria-pressed="true">보통</button>
+        <button type="button" data-size="lg" aria-pressed="false">크게</button>
+        <button type="button" data-size="xl" aria-pressed="false">아주 크게</button>
+      </div>
+    </div>
+    <div class="topbar-row topbar-prog">
+      <span class="prog-label">완성도 <b id="progPct">0%</b> <span class="prog-count" id="progCount">0/35칸</span></span>
+      <span class="track" aria-hidden="true"><i id="progFill"></i></span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ── 표지 / 시작 ─────────────────────────────────────────── -->
+    <section class="screen" id="screen-intro">
+      <p class="eyebrow">2026년 12월 5일 포커스데이 특별 워크숍 | 하이리빙 우리 그룹</p>
+      <h1 class="title">2027년 두 번째 인생을 여는 나침반</h1>
+      <p class="subtitle">연간 목표 설계 워크시트</p>
+      <blockquote class="quote">“목표가 없으면 생각이 많아져 주변인이 되고, 목표가 있으면 행동이 많아져 주인공이 된다.”</blockquote>
+
+      <p class="privacy"><span aria-hidden="true">🔒</span> 작성한 내용은 이 기기 브라우저에만 저장됩니다 · 서버로 전송되지 않습니다</p>
+
+      <button type="button" class="btn gold big block" id="startBtn">시작하기 <span aria-hidden="true">→</span></button>
+
+      <div class="card cover-card">
+        <h2 class="h3">표지에 들어갈 내용</h2>
+        <label class="f"><span class="fl">작성일</span>
+          <input class="input" data-k="i_date" type="text" placeholder="2026년 12월 5일 (토)" autocomplete="off"></label>
+        <div class="row2">
+          <label class="f"><span class="fl">소속/팀</span>
+            <input class="input" data-k="i_team" type="text" placeholder="예: 하이리빙 ○○팀" autocomplete="off"></label>
+          <label class="f"><span class="fl">성명</span>
+            <input class="input" data-k="i_name" type="text" placeholder="이름" autocomplete="name"></label>
+        </div>
+        <label class="f"><span class="fl">현재 직급</span>
+          <input class="input" data-k="i_grade_now" type="text" placeholder="예: 오너" autocomplete="off"></label>
+        <label class="f"><span class="fl">한 줄 비전 <span class="fl-note">(표지에 크게 들어갑니다)</span></span>
+          <input class="input" data-k="i_vision" type="text" placeholder="예: 2027년, 나는 우리 가문의 첫 오너가 된다" autocomplete="off"></label>
+      </div>
+
+      <div class="card howto">
+        <h2 class="h3">이렇게 쓰세요</h2>
+        <ol class="howto-list">
+          <li>STEP 1부터 STEP 6까지, 한 화면씩 천천히 채웁니다. <b>적는 즉시 자동 저장</b>됩니다.</li>
+          <li>목표 매출은 <b>120% 자동 계산</b>과 <b>분기별 제안값</b>이 옆에서 도와줍니다. 제안값은 언제든 고칠 수 있습니다.</li>
+          <li>마지막에 <b>[드림북 만들기]</b>를 누르면 표지부터 결단문까지 한 권으로 인쇄·PDF 저장됩니다.</li>
+        </ol>
+        <p class="howto-note">같은 링크를 팀원에게 보내면, 각자 자기 휴대폰에서 자기 드림북을 만듭니다. 서로의 내용은 보이지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- ── STEP 1 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step1" hidden>
+      <p class="eyebrow">STEP 1</p>
+      <h2 class="h2">장기 비전 연결 <span class="h2-sub">(3~5년 후 나의 ‘두 번째 인생’)</span></h2>
+      <p class="guide">2027년의 목표는 내 최종 꿈으로 가는 ‘이정표’입니다. 3~5년 후 반드시 이루고 싶은 삶의 모습을 적으세요.</p>
+
+      <div class="card">
+        <label class="f"><span class="fl">나의 최종 목표 직급 <span class="fl-note">(예: 오너 / 로열 오너)</span></span>
+          <input class="input" data-k="s1_grade" type="text" placeholder="예: 로열 오너" autocomplete="off"></label>
+        <label class="f"><span class="fl">드림북 ① 경제/자산</span>
+          <textarea class="input ta" data-k="s1_economy" rows="2" placeholder="예: 빚 없이, 통장에 1억, 아이들 몫까지 마련된 상태"></textarea></label>
+        <label class="f"><span class="fl">드림북 ② 가족/관계</span>
+          <textarea class="input ta" data-k="s1_family" rows="2" placeholder="예: 가족이 내 일을 자랑스러워하고, 함께 여행 가는 사이"></textarea></label>
+        <label class="f"><span class="fl">드림북 ③ 여행/자유</span>
+          <textarea class="input ta" data-k="s1_travel" rows="2" placeholder="예: 1년에 두 번, 가고 싶은 곳을 마음껏 다니는 삶"></textarea></label>
+      </div>
+      <p class="step-note">3~5년 뒤의 모습은 <b>한 문장</b>이면 충분합니다. 지금 떠오르는 그대로 적어 두세요.</p>
+    </section>
+
+    <!-- ── STEP 2 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step2" hidden>
+      <p class="eyebrow">STEP 2</p>
+      <h2 class="h2">2027년 12월 최종 도착점 <span class="h2-sub">(내 현재 능력의 120% 설정)</span></h2>
+      <p class="guide">‘유지’가 아닌 ‘성장’을 적으십시오. 내가 평소 하던 것보다 20% 더 뛰어야 닿을 수 있는 목표를 적습니다.</p>
+
+      <div class="card">
+        <div class="row2">
+          <label class="f"><span class="fl">목표 달성 월</span>
+            <select class="input" data-k="s2_month">
+              <option value="">월 선택</option>
+              <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+              <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
+              <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+            </select>
+          </label>
+          <label class="f"><span class="fl">목표 직급</span>
+            <input class="input" data-k="s2_grade" type="text" placeholder="예: 오너" autocomplete="off"></label>
+        </div>
+        <p class="readback" id="rbGrade">2027년 <b>__</b>월 [ <b>______</b> ] 직급 달성 및 안정적 유지</p>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">목표 그룹 매출(HP)</h3>
+        <div class="row2">
+          <label class="f"><span class="fl">현재 월 HP</span>
+            <span class="numwrap"><input class="input" data-k="s2_hp_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 HP</span></span></label>
+          <label class="f"><span class="fl">목표 월 HP <span class="fl-note">(2027년 12월)</span></span>
+            <span class="numwrap"><input class="input" data-k="s2_hp_target" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 HP</span></span></label>
+        </div>
+        <p class="suggest-line" id="hpSuggest">현재 월 HP를 적으면 120% 목표를 계산해 드립니다.
+          <button type="button" class="chip" data-fill120="s2_hp_target" hidden>120% 값 넣기</button></p>
+        <p class="badge-line" id="hpBadge" aria-live="polite">현재와 목표를 적으면 성장률을 계산해 드립니다.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">목표 수입 및 보상</h3>
+        <div class="row2">
+          <label class="f"><span class="fl">현재 월 시스템 수입 <span class="fl-note">(선택)</span></span>
+            <span class="numwrap"><input class="input" data-k="s2_income_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 원</span></span></label>
+          <label class="f"><span class="fl">목표 월 시스템 수입</span>
+            <span class="numwrap"><input class="input" data-k="s2_income" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">만 원</span></span></label>
+        </div>
+        <p class="suggest-line" id="incomeSuggest">현재 수입을 적으면 120% 목표를 함께 계산해 드립니다.
+          <button type="button" class="chip" data-fill120="s2_income" hidden>120% 값 넣기</button></p>
+        <p class="badge-line" id="incomeBadge" aria-live="polite">현재와 목표를 적으면 성장률을 계산해 드립니다.</p>
+        <label class="check"><input type="checkbox" data-k="s2_seminar"><span>2028년 비전 세미나(가족여행) 달성</span></label>
+      </div>
+    </section>
+
+    <!-- ── STEP 3 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step3" hidden>
+      <p class="eyebrow">STEP 3</p>
+      <h2 class="h2">2027년 목표 달성을 위한 ‘레그(조직) 설계도’</h2>
+      <p class="guide">누가 어디까지 올라와야 내 목표가 되는지, 사람과 숫자로 적습니다. 지금은 비어 있어도 괜찮습니다.</p>
+      <div class="leg-grid" id="legGrid"></div>
+      <p class="step-note">1레그는 <b>주력</b>, 4레그는 <b>육성</b>, 비독립(사이드)은 <b>신규 소비자·사업자</b> 자리입니다.</p>
+    </section>
+
+    <!-- ── STEP 4 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step4" hidden>
+      <p class="eyebrow">STEP 4</p>
+      <h2 class="h2">2027년 분기별 로드맵 <span class="h2-sub">(거꾸로 역산하기)</span></h2>
+      <p class="guide">12월의 도착점에서 거꾸로 계산해, 분기마다 어디까지 와 있어야 하는지 적습니다.</p>
+      <div class="target-recap" id="targetRecap" hidden>
+        <span class="recap-label">목표 월 HP</span>
+        <span class="recap-value" id="recapHp">—</span>
+        <span class="recap-note">이 도착점에서 거꾸로 내려온 제안값입니다 · 제안값(수정 가능)</span>
+      </div>
+      <div class="quarter-list" id="quarterList"></div>
+    </section>
+
+    <!-- ── STEP 5 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step5" hidden>
+      <p class="eyebrow">STEP 5</p>
+      <h2 class="h2">단기 행동 목표 <span class="h2-sub">: 120% 성장을 위한 나의 주간·일일 약속</span></h2>
+      <p class="guide">큰 목표는 매일의 작은 약속으로만 닿습니다. 오늘부터 지킬 수 있는 숫자로 적으세요.</p>
+
+      <div class="card">
+        <h3 class="h3">8-코어(8-Core) 실천</h3>
+        <div class="row2">
+          <label class="f"><span class="fl">책 읽기 · 매일</span>
+            <span class="numwrap"><input class="input" data-k="s5_book_min" type="number" inputmode="numeric" min="0" step="5" placeholder="0"><span class="unit">분</span></span></label>
+          <label class="f"><span class="fl">미디어 듣기 · 매일</span>
+            <span class="numwrap"><input class="input" data-k="s5_media" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">편</span></span></label>
+        </div>
+        <p class="sumline" id="sumLine">숫자를 적으면 주간·월간 합계가 나옵니다.</p>
+        <label class="check"><input type="checkbox" data-k="s5_allproduct"><span>전체품 100% 애용</span></label>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">비즈니스 행동 수치</h3>
+        <div class="row2">
+          <label class="f"><span class="fl">쇼더플랜(STP) &amp; 제품 데모 · 주</span>
+            <span class="numwrap"><input class="input" data-k="s5_stp" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">회</span></span></label>
+          <label class="f"><span class="fl">신규 멤버 소개 받기 · 주</span>
+            <span class="numwrap"><input class="input" data-k="s5_new" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">시스템 플러그인</h3>
+        <p class="card-guide">금요미팅 · 포커스데이 · 세미나 랠리</p>
+        <label class="check"><input type="checkbox" data-k="s5_attend"><span>100% 참석</span></label>
+        <label class="f"><span class="fl">파트너 동반 · 주</span>
+          <span class="numwrap"><input class="input" data-k="s5_partners" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">스폰서 상담 약속</h3>
+        <label class="check"><input type="checkbox" data-k="s5_call"><span>매일 전화 상담 1통</span></label>
+        <label class="f"><span class="fl">주 1회 대면 로드맵 점검 · 매주</span>
+          <select class="input" data-k="s5_face_day">
+            <option value="">요일 선택</option>
+            <option>월요일</option><option>화요일</option><option>수요일</option><option>목요일</option>
+            <option>금요일</option><option>토요일</option><option>일요일</option>
+          </select></label>
+      </div>
+
+      <div class="card">
+        <h3 class="h3">고객관리</h3>
+        <div class="row2">
+          <label class="f"><span class="fl">소비자 만나기 · 주</span>
+            <span class="numwrap"><input class="input" data-k="s5_consumers" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">명</span></span></label>
+          <label class="f"><span class="fl">명단 관리(신뢰쌓기) · 주</span>
+            <span class="numwrap"><input class="input" data-k="s5_list" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit">회</span></span></label>
+        </div>
+      </div>
+
+      <p class="check-count" id="s5Count" aria-live="polite">약속 11개 중 0개 정함</p>
+    </section>
+
+    <!-- ── STEP 6 ──────────────────────────────────────────────── -->
+    <section class="screen" id="screen-step6" hidden>
+      <p class="eyebrow">STEP 6</p>
+      <h2 class="h2">나의 2027년 결단문 및 스피치 선포</h2>
+      <p class="guide">STEP 2에 적은 목표가 그대로 들어갑니다. 소리 내어 세 번 읽고, 서명하세요.</p>
+
+      <div class="oath" id="oathText">“나는 어떤 대가를 치르더라도, 무슨 일이 있어도 2027년 <b>__</b>월 반드시 [ <b>______</b> ] 직급을 달성하여, 내 인생과 우리 가문의 역사를 바꾸고 그룹의 주인공으로 우뚝 설 것을 엄숙히 결단합니다!”</div>
+      <p class="oath-links">STEP 2에서 <button type="button" class="linkish" data-goto="2">목표 월·직급 고치기</button></p>
+      <button type="button" class="btn ghost block" id="copyOath">결단문 복사</button>
+
+      <div class="card">
+        <label class="f"><span class="fl">작성자 결단 서명</span>
+          <input class="input" data-k="s6_sign" type="text" placeholder="이름을 적고, 종이에 서명하세요" autocomplete="off"></label>
+        <label class="f"><span class="fl">스폰서 상담 확인 · 스폰서님 성함</span>
+          <input class="input" data-k="s6_sponsor" type="text" placeholder="스폰서 성함" autocomplete="off"></label>
+        <label class="f"><span class="fl">결단 날짜 (2026. 12.)</span>
+          <span class="numwrap"><input class="input" data-k="s6_day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="__"><span class="unit">일</span></span></label>
+      </div>
+    </section>
+
+    <!-- ── 2027년 연간목표표 ──────────────────────────────────── -->
+    <section class="screen" id="screen-year" hidden>
+      <p class="eyebrow">ANNUAL</p>
+      <h2 class="h2">2027년 연간목표표</h2>
+      <p class="guide">1월부터 12월까지, 레그별로 <b>직급 · 매출 · 세미나</b>를 적습니다. 표는 <b>옆으로 넘겨서</b> 보세요.</p>
+
+      <div class="scroller" role="region" aria-label="2027년 연간목표표 (레그별)" tabindex="0">
+        <table class="year-table" id="yearTable"></table>
+      </div>
+
+      <h3 class="h3 h3-gap">나 (개인)</h3>
+      <div class="scroller" role="region" aria-label="2027년 연간목표표 (나)" tabindex="0">
+        <table class="year-table year-table--me" id="yearMe"></table>
+      </div>
+      <p class="step-note">이 표는 드림북 뒤에 그대로 인쇄됩니다. 비워 두면 밑줄로 나갑니다.</p>
+    </section>
+
+    <!-- ── 드림북 미리보기 / 인쇄 ─────────────────────────────── -->
+    <section class="screen screen-book" id="screen-book" hidden>
+      <div class="book-toolbar">
+        <p class="eyebrow">DREAMBOOK</p>
+        <h2 class="h2">드림북 미리보기</h2>
+        <p class="guide" id="bookHint">빈칸은 밑줄로 인쇄됩니다.</p>
+        <button type="button" class="btn gold big block" id="printBtn">인쇄 · PDF로 저장</button>
+        <p class="fine">휴대폰에서는 인쇄 화면에서 프린터 대신 <b>‘PDF로 저장’</b>을 고르세요. A4로 깔끔하게 나옵니다.</p>
+      </div>
+
+      <div class="paper" id="sheet"></div>
+
+      <div class="book-toolbar book-toolbar--foot">
+        <button type="button" class="linkish" data-goto="0">처음(표지)으로</button>
+        <button type="button" class="linkish danger" id="resetBtn">이 기기의 작성 내용 모두 지우기</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── 하단 고정 바 ─────────────────────────────────────────── -->
+  <nav class="bottombar" aria-label="단계 이동과 저장">
+    <p class="save" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="saveText">자동 저장 켜짐</span></p>
+    <div class="controls">
+      <button type="button" class="btn ghost" id="prevBtn">‹ 이전</button>
+      <button type="button" class="btn ghost" id="nextBtn">다음 ›</button>
+      <button type="button" class="btn gold" id="bookBtn">드림북 만들기</button>
+    </div>
+  </nav>
+
+</div>
+
+<script src="dreambook.js?v=1"></script>
+</body>
+</html>
