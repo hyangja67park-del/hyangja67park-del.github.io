@@ -136,7 +136,9 @@
       }
       var inp = monthInput(c.m, "t");
       if (inp && document.activeElement !== inp && !c.over) {
+        inp.dataset.auto = c.auto > 0 ? fmtNum(c.auto) : "";
         inp.value = c.auto > 0 ? fmtNum(c.auto) : "";
+        inp.placeholder = "";
       }
     });
     if (now > 0) {
@@ -280,6 +282,7 @@
   function applyToDOM() {
     $$("[data-k]").forEach(function (el) {
       var k = el.getAttribute("data-k");
+      if (el.classList && el.classList.contains("mt-in--t")) return;
       if (!(k in data)) return;
       if (el.type === "checkbox") el.checked = !!data[k];
       else el.value = data[k];
@@ -480,8 +483,10 @@
       if (!tr) return;
       var tInp = tr.querySelector(".mt-in--t");
       if (tInp) {
+        tInp.dataset.auto = c.auto > 0 ? fmtNum(c.auto) : "";
         if (document.activeElement !== tInp && !c.over) {
           tInp.value = c.auto > 0 ? fmtNum(c.auto) : "";
+          tInp.placeholder = "";
         }
         tInp.classList.toggle("is-over", !!c.over);
       }
@@ -937,7 +942,13 @@
       var el = e.target;
       if (!el || !el.classList || !el.classList.contains("mt-in")) return;
       el.dataset.fresh = "1";
-      setTimeout(function () { try { el.select(); } catch (err) { /* 무시 */ } }, 0);
+      /* 자동으로 계산된 목표는 칸을 누를 때 비우고, 계산값을 회색 안내로 보여 줍니다. */
+      if (el.classList.contains("mt-in--t") && !el.classList.contains("is-over") && el.dataset.auto) {
+        el.placeholder = el.dataset.auto;
+        el.value = "";
+      } else {
+        setTimeout(function () { try { el.select(); } catch (err) { /* 무시 */ } }, 0);
+      }
     });
 
     /* 칸을 막 누르고 첫 글자를 칠 때는 기존 숫자를 밀어내고 새로 씁니다. */

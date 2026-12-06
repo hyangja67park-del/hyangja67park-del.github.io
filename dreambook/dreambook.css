@@ -684,6 +684,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .month-table .mt-rate.is-over { color: var(--ok); }
 .month-table .mt-in.is-over { border-color: rgba(226, 184, 87, .6); color: var(--gold-soft); }
 .month-table .mt-in::placeholder { color: rgba(243, 239, 230, .32); }
+.month-table .mt-in--t::placeholder { color: rgba(243, 239, 230, .6); }
 .month-table .mt-in {
   width: 100%;
   min-width: 0;
