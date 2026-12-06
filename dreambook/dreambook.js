@@ -491,6 +491,9 @@
             tInp.value = c.auto > 0 ? fmtNum(c.auto) : "";
             tInp.placeholder = "";
           }
+        } else if (c.over && tInp.value === "") {
+          /* 새로 열었을 때 직접 고쳤던 목표가 비어 보이지 않게 */
+          tInp.value = c.t > 0 ? fmtNum(c.t) : "";
         }
         tInp.classList.toggle("is-over", !!c.over);
       }
