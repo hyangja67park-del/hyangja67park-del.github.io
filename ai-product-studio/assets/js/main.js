@@ -517,7 +517,7 @@ async function runAnalysis() {
       if (err && err.code === 'aborted') break;
       const message = err instanceof ApiError ? err.message : (err.message || '알 수 없는 오류');
       failures.push({ label, message });
-      if (err && ['invalid_key', 'no_key', 'quota', 'forbidden', 'model_not_found'].includes(err.code)) {
+      if (err && ['invalid_key', 'no_key', 'quota', 'forbidden', 'model_not_found', 'refused'].includes(err.code)) {
         fatal = err;
         break;
       }

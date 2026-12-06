@@ -100,11 +100,37 @@ function describeNetworkError(err) {
   const msg = String((err && err.message) || err || '');
   if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
     return new ApiError(
-      'OpenAI에 연결하지 못했습니다. (Failed to fetch)\n인터넷 연결을 확인하고 다시 시도해 주세요. 이 앱은 로컬 서버 없이 브라우저에서 바로 동작합니다.',
+      'OpenAI에 연결하지 못했습니다. (Failed to fetch)',
       { code: 'network' }
     );
   }
   return new ApiError('분석 중 문제가 생겼습니다: ' + msg, { code: 'unknown' });
+}
+
+/**
+ * OpenAI's chat/completions 4xx responses often come without CORS headers,
+ * so the browser reports them as "Failed to fetch". GET /v1/models does send
+ * them, so a quick probe tells us whether the key or a limit is the real cause.
+ */
+async function explainNetworkFailure(key, original, signal) {
+  if (signal && signal.aborted) return new ApiError('분석을 멈췄습니다.', { code: 'aborted' });
+  try {
+    await requestJSON('/models', { key, signal, timeout: 20000 });
+    return new ApiError(
+      '키는 정상이지만 이 요청이 거절되었습니다. OpenAI 사용 한도(결제)나 요청량을 확인한 뒤 잠시 후 다시 시도해 주세요.',
+      { code: 'refused' }
+    );
+  } catch (probeErr) {
+    if (probeErr && probeErr.code === 'invalid_key') return probeErr;
+    if (probeErr && (probeErr.code === 'quota' || probeErr.code === 'rate_limit')) return probeErr;
+    if (probeErr && probeErr.code === 'network') {
+      return new ApiError(
+        'OpenAI에 연결하지 못했습니다. (Failed to fetch)\n인터넷 연결을 확인하고 다시 시도해 주세요. 이 앱은 로컬 서버 없이 브라우저에서 바로 동작합니다.',
+        { code: 'network' }
+      );
+    }
+    return original;
+  }
 }
 
 function apiError(status, payload) {
@@ -219,6 +245,9 @@ export async function analyzePage({ dataUrl, key, model = 'gpt-4o-mini', signal,
       ],
       response_format: { type: 'json_schema', json_schema: SCHEMA }
     }
+  }).catch(async (err) => {
+    if (err && err.code === 'network') throw await explainNetworkFailure(key, err, signal);
+    throw err;
   });
 
   const choice = payload && payload.choices && payload.choices[0];
