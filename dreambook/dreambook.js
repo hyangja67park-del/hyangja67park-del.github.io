@@ -933,6 +933,12 @@
       updateAll();
     });
 
+    document.addEventListener("focusin", function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains("mt-in")) return;
+      setTimeout(function () { try { el.select(); } catch (err) { /* 무시 */ } }, 0);
+    });
+
     document.addEventListener("focusout", function (e) {
       var el = e.target;
       if (!el || !el.hasAttribute || !el.hasAttribute("data-numfmt")) return;
