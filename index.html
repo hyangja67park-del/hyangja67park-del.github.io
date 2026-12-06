@@ -107,6 +107,55 @@
       </figure>
     </div>
 
+    <!-- 인트로 영상 : 무음 자동재생 · 8초 -->
+    <div class="intro">
+      <div class="wrap">
+        <figure class="intro-card">
+          <div class="intro-media">
+            <video class="intro-video" id="introVideo"
+                   src="assets/intro.mp4"
+                   poster="assets/img/intro-poster.jpg"
+                   width="1280" height="720"
+                   autoplay muted loop playsinline preload="auto"
+                   aria-label="슈퍼에이저 연구소 인트로 영상, 8초"></video>
+
+            <button class="intro-play" id="introPlay" type="button" aria-label="인트로 영상 재생" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.4 12z" fill="currentColor"/></svg>
+            </button>
+
+            <span class="intro-bar" aria-hidden="true"><i id="introBar"></i></span>
+          </div>
+
+          <figcaption class="intro-cap">
+            <span class="intro-text">
+              <span class="intro-kicker">인트로 · 8초</span>
+              <span class="intro-line">지금, 오늘의 작은 습관에서 — 슈퍼에이저 연구소</span>
+            </span>
+
+            <span class="intro-tools">
+              <button class="intro-toggle" id="introPlayBtn" type="button" aria-label="인트로 영상 일시정지">
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></svg>
+                <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 4.8v14.4L19.4 12z" fill="currentColor"/></svg>
+                <span id="introPlayLabel">일시정지</span>
+              </button>
+
+              <button class="intro-toggle intro-toggle--sound" id="introSound" type="button" aria-pressed="false" aria-label="영상 소리 켜기">
+                <svg class="ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.2h3.1L12 5.4v13.2L7.1 14.8H4z" fill="currentColor"/>
+                  <path d="M15.4 9.3l4.6 5.4M20 9.3l-4.6 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <svg class="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                  <path d="M4 9.2h3.1L12 5.4v13.2L7.1 14.8H4z" fill="currentColor"/>
+                  <path d="M15.2 9.4a3.6 3.6 0 0 1 0 5.2M17.8 6.9a7.2 7.2 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span id="introSoundLabel">소리 켜기</span>
+              </button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
     <!-- 1년의 여정 : 오늘 날짜로 자동 계산 -->
     <div class="journey">
       <div class="wrap journey-inner">

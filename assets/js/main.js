@@ -240,12 +240,112 @@
     }
   })();
 
-  /* ── 4. 스크롤 등장 ───────────────────────────────────────────────── */
+  /* ── 4. 인트로 영상 : 무음 자동재생 · 소리 켜기 · 진행률 ───────────── */
+  (function intro() {
+    var video = document.getElementById("introVideo");
+    if (!video || !video.play) return;
+
+    var playBtn = document.getElementById("introPlay");
+    var playTool = document.getElementById("introPlayBtn");
+    var playLabel = document.getElementById("introPlayLabel");
+    var soundBtn = document.getElementById("introSound");
+    var soundLabel = document.getElementById("introSoundLabel");
+    var bar = document.getElementById("introBar");
+    var hasPlayed = false;   /* 한 번이라도 재생했는지 (자동재생 차단 판단용) */
+    var blocked = false;
+
+    function icon(el, name, on) {
+      var svg = el ? el.querySelector("." + name) : null;
+      if (svg) svg.hidden = !on;
+    }
+
+    function sync() {
+      var playing = !video.paused && !video.ended;
+      if (playBtn) playBtn.hidden = playing || !(hasPlayed || blocked);
+      if (playLabel) playLabel.textContent = playing ? "일시정지" : "재생";
+      icon(playTool, "ico-pause", playing);
+      icon(playTool, "ico-play", !playing);
+      if (playTool) {
+        var label = playing ? "인트로 영상 일시정지" : "인트로 영상 재생";
+        playTool.setAttribute("aria-label", label);
+      }
+    }
+
+    function toggle() {
+      if (video.paused) {
+        var p = video.play();
+        if (p && p.catch) {
+          p.catch(function () {
+            video.muted = true;
+            var q = video.play();
+            if (q && q.catch) q.catch(function () {});
+          });
+        }
+      } else {
+        video.pause();
+      }
+    }
+
+    function syncSound() {
+      var on = !video.muted;
+      if (soundBtn) {
+        soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        soundBtn.setAttribute("aria-label", on ? "영상 소리 끄기" : "영상 소리 켜기");
+      }
+      if (soundLabel) soundLabel.textContent = on ? "소리 끄기" : "소리 켜기";
+      icon(soundBtn, "ico-sound-on", on);
+      icon(soundBtn, "ico-sound-off", !on);
+    }
+
+    video.addEventListener("play", function () { hasPlayed = true; sync(); });
+    video.addEventListener("pause", sync);
+    video.addEventListener("ended", sync);
+    video.addEventListener("click", toggle);
+    if (playBtn) playBtn.addEventListener("click", toggle);
+    if (playTool) playTool.addEventListener("click", toggle);
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        video.muted = !video.muted;
+        if (!video.muted) {
+          video.volume = 1;
+          if (video.paused) toggle();
+        }
+        syncSound();
+      });
+    }
+
+    video.addEventListener("timeupdate", function () {
+      if (!bar) return;
+      var d = video.duration || 8;
+      bar.style.width = Math.min(100, (video.currentTime / d) * 100) + "%";
+    });
+
+    video.addEventListener("loadedmetadata", sync);
+
+    /* 움직임 줄이기를 켠 분에게는 자동재생하지 않습니다 */
+    if (reduceMotion) {
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      video.pause();
+      blocked = true;
+    } else {
+      var attempt = video.play();
+      if (attempt && attempt.catch) {
+        attempt.catch(function () { blocked = true; sync(); });
+      }
+    }
+
+    sync();
+    syncSound();
+  })();
+
+  /* ── 5. 스크롤 등장 ───────────────────────────────────────────────── */
   (function reveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
 
     var targets = document.querySelectorAll([
-      ".section-head", ".journey-days", ".sky", ".pillar",
+      ".section-head", ".intro-card", ".journey-days", ".sky", ".pillar",
       ".book-card", ".chapters-head", ".part",
       ".studio-grid > *", ".project",
       ".song", ".episodes li", ".split-media", ".split-copy > *",
