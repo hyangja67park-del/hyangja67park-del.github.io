@@ -6,14 +6,14 @@
    · 파일을 고쳐 배포할 때는 아래 VERSION 날짜만 바꾸면 옛 캐시가 지워집니다.
    ========================================================================== */
 
-const VERSION = 'dreambook-2026-12-06-3';
+const VERSION = 'dreambook-2026-12-06-4';
 const CACHE_NAME = VERSION;
 
 const CORE = [
   './',
   './index.html',
-  './dreambook.css?v=14',
-  './dreambook.js?v=14',
+  './dreambook.css?v=15',
+  './dreambook.js?v=15',
   './pwa-install.css?v=3',
   './pwa-install.js?v=2',
   './manifest.webmanifest',

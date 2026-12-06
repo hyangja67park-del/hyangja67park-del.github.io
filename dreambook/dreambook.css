@@ -199,6 +199,15 @@ main {
   padding: 22px 16px calc(var(--bar) + 26px);
 }
 
+/* 연간목표표은 넓은 화면에서 표를 한눈에 볼 수 있게 넓게 씁니다. */
+@media (min-width: 1100px) {
+  main:has(#screen-year:not([hidden])) {
+    max-width: none;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
 .screen[hidden] { display: none; }
 
 .eyebrow {

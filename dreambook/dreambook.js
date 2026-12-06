@@ -252,7 +252,7 @@
     if (!table) return;
     var narrow = isNarrow();
     var legs = narrow ? LEGS.filter(function (l) { return l.n === yearLeg; }) : LEGS;
-    var colW = narrow ? 92 : 96;
+    var colW = narrow ? 92 : 72;
 
     var cg = '<colgroup><col style="width:' + (narrow ? 54 : 58) + 'px">';
     legs.forEach(function () {
@@ -472,7 +472,11 @@
 
   function saveUI() {
     try {
-      localStorage.setItem(KEY_UI, JSON.stringify({ screen: cur, font: document.documentElement.getAttribute("data-fs") }));
+      localStorage.setItem(KEY_UI, JSON.stringify({
+        screen: cur,
+        name: SCREENS[cur] || "",
+        font: document.documentElement.getAttribute("data-fs")
+      }));
     } catch (e) { /* 무시 */ }
   }
 
@@ -1378,7 +1382,16 @@
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY_UI) || "null"); } catch (e) { s = null; }
     setFont((s && s.font) || "md", false);
-    var screen = s && typeof s.screen === "number" ? s.screen : 0;
+    var screen = 0;
+    if (s && typeof s.name === "string" && s.name) {
+      var idx = SCREENS.indexOf(s.name);
+      screen = idx >= 0 ? idx : 0;
+    } else if (s && typeof s.screen === "number") {
+      /* 가상 레그도 화면이 STEP 3 뒤에 들어오면서 뒤 화면 번호가 하나씩 밀렸습니다. */
+      screen = s.screen;
+      if (!data.uiLegmap && screen >= 4) screen += 1;
+    }
+    if (!data.uiLegmap) { data.uiLegmap = 1; saveNow(); }
     go(screen, false);
   }
 
