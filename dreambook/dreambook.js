@@ -484,9 +484,13 @@
       var tInp = tr.querySelector(".mt-in--t");
       if (tInp) {
         tInp.dataset.auto = c.auto > 0 ? fmtNum(c.auto) : "";
-        if (document.activeElement !== tInp && !c.over) {
-          tInp.value = c.auto > 0 ? fmtNum(c.auto) : "";
-          tInp.placeholder = "";
+        if (document.activeElement !== tInp) {
+          if (c.over) {
+            tInp.value = c.t > 0 ? fmtNum(c.t) : "";
+          } else {
+            tInp.value = c.auto > 0 ? fmtNum(c.auto) : "";
+            tInp.placeholder = "";
+          }
         }
         tInp.classList.toggle("is-over", !!c.over);
       }
