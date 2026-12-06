@@ -97,6 +97,9 @@ async function boot() {
 
   await loadSnapshot();
   initStore();
+  if (!currentStore().rows.length) {
+    toast('상품 DB를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.', 'error', 7000);
+  }
 
   bindChrome();
   bindUpload();

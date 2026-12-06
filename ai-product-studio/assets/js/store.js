@@ -65,13 +65,21 @@ function writeLocal() {
 }
 
 export async function loadSnapshot() {
-  try {
-    const res = await fetch('assets/db-snapshot.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('snapshot ' + res.status);
-    const data = await res.json();
-    app.snapshot = { meta: data.meta || null, rows: Array.isArray(data.rows) ? data.rows : [] };
-  } catch {
-    app.snapshot = { meta: null, rows: [] };
+  app.snapshot = { meta: null, rows: [] };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch('assets/db-snapshot.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('snapshot ' + res.status);
+      const data = await res.json();
+      const rows = Array.isArray(data.rows) ? data.rows : [];
+      if (rows.length) {
+        app.snapshot = { meta: data.meta || null, rows };
+        break;
+      }
+    } catch {
+      /* retry */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
   }
   return app.snapshot;
 }
