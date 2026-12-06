@@ -23,8 +23,12 @@
     { n: 2, name: "2레그", sub: "", leaderPh: "리더 이름", curPh: "예: 오너 · 40만 HP", goalPh: "예: 오너 · 60만 HP" },
     { n: 3, name: "3레그", sub: "", leaderPh: "리더 이름", curPh: "직급 / HP", goalPh: "직급 / HP" },
     { n: 4, name: "4레그", sub: "육성", leaderPh: "리더 이름", curPh: "직급 / HP", goalPh: "직급 / HP" },
-    { n: 5, name: "비독립", sub: "사이드", leaderPh: "신규 소비자 / 사업자", curPh: "직급 / HP", goalPh: "예: 20만 HP" }
+    { n: 5, name: "5레그", sub: "", leaderPh: "리더 이름", curPh: "직급 / HP", goalPh: "직급 / HP" },
+    { n: 6, name: "6레그", sub: "", leaderPh: "리더 이름", curPh: "직급 / HP", goalPh: "직급 / HP" },
+    { n: 7, name: "7레그", sub: "", leaderPh: "리더 이름", curPh: "직급 / HP", goalPh: "직급 / HP" },
+    { n: 8, name: "사이드", sub: "비독립", leaderPh: "신규 소비자 / 사업자", curPh: "직급 / HP", goalPh: "예: 20만 HP" }
   ];
+  var SIDE_LEG = 8;   /* 예전에는 비독립이 5번이었습니다. 기존 저장값은 8번으로 옮깁니다. */
 
   var QUARTERS = [
     { n: 1, label: "1분기", period: "1~3월", endMonth: 3 },
@@ -45,7 +49,7 @@
   ];
 
   var SCREENS = [
-    "screen-intro", "screen-step1", "screen-step2", "screen-step3",
+    "screen-intro", "screen-step1", "screen-step2", "screen-step3", "screen-legmap",
     "screen-step4", "screen-step5", "screen-step6", "screen-year", "screen-book"
   ];
 
@@ -169,7 +173,7 @@
     if (!wrap) return;
     LEGS.forEach(function (leg) {
       var card = document.createElement("article");
-      card.className = "legcard" + (leg.n === 5 ? " legcard--side" : "");
+      card.className = "legcard" + (leg.n === SIDE_LEG ? " legcard--side" : "");
       card.innerHTML =
         '<h3 class="legcard-h"><span class="legno">' + leg.name + "</span>" +
         (leg.sub ? '<span class="legsub">' + leg.sub + "</span>" : "") + "</h3>" +
@@ -206,14 +210,51 @@
 
   function isNarrow() { return window.innerWidth < 900; }
 
+  function buildLegPick() {
+    var pick = $("#legPick");
+    if (!pick) return;
+    pick.innerHTML = LEGS.map(function (leg) {
+      return '<button type="button" data-leg="' + leg.n + '" aria-pressed="false">' +
+        esc(leg.name + (leg.sub ? " · " + leg.sub : "")) + "</button>";
+    }).join("");
+  }
+
+  /* 레그 이름(핵심 리더명)을 모바일 탭에도 보여 줍니다. */
+  function updateLegLabels() {
+    var pick = $("#legPick");
+    if (pick) {
+      LEGS.forEach(function (leg) {
+        var b = pick.querySelector('[data-leg="' + leg.n + '"]');
+        if (!b) return;
+        var nm = raw("s3_" + leg.n + "_leader");
+        b.innerHTML = esc(leg.name + (leg.sub ? " · " + leg.sub : "")) +
+          (nm ? '<span class="legp-name">' + esc(nm) + "</span>" : "");
+        b.setAttribute("aria-pressed", leg.n === yearLeg ? "true" : "false");
+      });
+    }
+    $$("[data-vdlegname]").forEach(function (el) {
+      var nm2 = raw("s3_" + el.getAttribute("data-vdlegname") + "_leader");
+      el.textContent = nm2 || "이름 없음";
+    });
+  }
+
+  /* 같은 data-k를 쓰는 칸(STEP 3 리더명 ↔ 연간목표표 레그 이름)을 바로 맞춥니다. */
+  function syncKeyEls(k) {
+    $$('[data-k="' + k + '"]').forEach(function (el) {
+      if (el === document.activeElement) return;
+      if (el.type === "checkbox") el.checked = !!data[k];
+      else el.value = data[k] == null ? "" : data[k];
+    });
+  }
+
   function buildYear() {
     var table = $("#yearTable");
     if (!table) return;
     var narrow = isNarrow();
     var legs = narrow ? LEGS.filter(function (l) { return l.n === yearLeg; }) : LEGS;
-    var colW = narrow ? 92 : 108;
+    var colW = narrow ? 92 : 96;
 
-    var cg = '<colgroup><col style="width:' + (narrow ? 54 : 60) + 'px">';
+    var cg = '<colgroup><col style="width:' + (narrow ? 54 : 58) + 'px">';
     legs.forEach(function () {
       for (var k = 0; k < 3; k++) cg += '<col style="width:' + colW + 'px">';
     });
@@ -221,7 +262,10 @@
 
     var head = '<thead><tr><th rowspan="2">월</th>';
     legs.forEach(function (leg) {
-      head += '<th colspan="3">' + leg.name + (leg.sub ? " · " + leg.sub : "") + "</th>";
+      head += '<th colspan="3" class="yleg">' +
+        '<span class="yleg-no">' + leg.name + (leg.sub ? " · " + leg.sub : "") + "</span>" +
+        '<input class="yleg-name" type="text" autocomplete="off" data-k="s3_' + leg.n + '_leader"' +
+        ' data-legname="' + leg.n + '" placeholder="이름" aria-label="' + leg.name + ' 이름"></th>';
     });
     head += "</tr><tr>";
     legs.forEach(function () { head += "<th>직급</th><th>매출</th><th>세미나</th>"; });
@@ -240,13 +284,7 @@
     }
     table.innerHTML = cg + head + rows + "</tbody>";
     yearNarrow = narrow;
-
-    var pick = $("#legPick");
-    if (pick) {
-      $$("[data-leg]", pick).forEach(function (b) {
-        b.setAttribute("aria-pressed", b.getAttribute("data-leg") === String(yearLeg) ? "true" : "false");
-      });
-    }
+    updateLegLabels();
 
     var me = $("#yearMe");
     if (!me) return;
@@ -264,6 +302,110 @@
       mr += "</tr>";
     }
     me.innerHTML = mcol + mh + mr + "</tbody>";
+  }
+
+  /* ── 가상 레그도 ─────────────────────────────────────────────────── */
+  var VD_MONTHS = ["base", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+
+  function legs7() {
+    return LEGS.filter(function (l) { return l.n !== SIDE_LEG; });
+  }
+  function vdMonth() {
+    var m = String(data.vd_month || "base");
+    return VD_MONTHS.indexOf(m) >= 0 ? m : "base";
+  }
+  function vdLabel(m) {
+    return m === "base" ? "기준" : "2027년 " + m + "월";
+  }
+  function vdKey(m, leg) { return "vd_" + m + "_" + leg; }
+  function vdGet(m, leg) {
+    try {
+      var a = JSON.parse(String(data[vdKey(m, leg)] || "[]"));
+      if (!Array.isArray(a)) return [];
+      return a.map(function (p) {
+        return { n: String((p && p.n) || ""), r: String((p && p.r) || ""), h: String((p && p.h) || "") };
+      });
+    } catch (e) { return []; }
+  }
+  function vdSet(m, leg, arr) {
+    data[vdKey(m, leg)] = JSON.stringify(arr);
+  }
+  function vdHas(m) {
+    return legs7().some(function (leg) { return vdGet(m, leg.n).length > 0; });
+  }
+
+  function renderLegMap() {
+    var box = $("#vdCanvas");
+    if (!box) return;
+    var m = vdMonth();
+
+    var mb = $("#vdMonths");
+    if (mb && !mb.getAttribute("data-built")) {
+      mb.innerHTML = VD_MONTHS.map(function (x) {
+        return '<button type="button" data-vdmonth="' + x + '" aria-pressed="false">' +
+          (x === "base" ? "기준" : x + "월") + "</button>";
+      }).join("");
+      mb.setAttribute("data-built", "1");
+    }
+    if (mb) {
+      $$("[data-vdmonth]", mb).forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-vdmonth") === m ? "true" : "false");
+      });
+    }
+    var lbl = $("#vdMonthLabel");
+    if (lbl) lbl.textContent = vdLabel(m) + " 레그도";
+    var copyBtn = $("#vdCopyPrev");
+    if (copyBtn) copyBtn.disabled = m === "base";
+
+    var myName = raw("i_name");
+    var html = '<div class="vd-root"><small>나 (본인)</small>' +
+      (myName ? "<b>" + esc(myName) + "</b>" : '<b class="vd-root-empty">나</b>') + "</div>" +
+      '<div class="vd-stem" aria-hidden="true"></div>' +
+      '<div class="vd-grid">';
+    legs7().forEach(function (leg) {
+      var mem = vdGet(m, leg.n);
+      var nm = raw("s3_" + leg.n + "_leader");
+      html += '<article class="vd-leg">' +
+        '<h3 class="vd-leg-h"><span class="vd-leg-no">' + leg.name + '</span>' +
+        '<span class="vd-leg-name" data-vdlegname="' + leg.n + '">' + esc(nm || "이름 없음") + "</span>" +
+        '<span class="vd-leg-count">' + mem.length + "명</span></h3>" +
+        '<ul class="vd-members">';
+      if (!mem.length) {
+        html += '<li class="vd-empty">아직 비어 있습니다 · ‘사람 추가’를 누르세요</li>';
+      }
+      mem.forEach(function (p, i) {
+        var base = leg.n + "_" + i;
+        html += '<li class="vd-member">' +
+          '<input class="vd-m-name vd-in" type="text" autocomplete="off" data-vd="' + base + '_n" value="' + esc(p.n) +
+          '" placeholder="성함" aria-label="' + leg.name + " " + (i + 1) + '번째 성함">' +
+          '<input class="vd-m-role vd-in" type="text" autocomplete="off" data-vd="' + base + '_r" value="' + esc(p.r) +
+          '" placeholder="직급 / 메모" aria-label="' + leg.name + " " + (i + 1) + '번째 직급·메모">' +
+          '<input class="vd-m-hp vd-in" type="text" inputmode="numeric" autocomplete="off" data-vd="' + base + '_h" value="' + esc(p.h) +
+          '" placeholder="목표 HP" aria-label="' + leg.name + " " + (i + 1) + '번째 목표 HP">' +
+          '<button type="button" class="vd-del" data-vddel="' + base + '" aria-label="' + leg.name + " " + (i + 1) + '번째 삭제">×</button>' +
+          "</li>";
+      });
+      html += "</ul>" +
+        '<button type="button" class="vd-add" data-vdadd="' + leg.n + '">+ 사람 추가</button>' +
+        "</article>";
+    });
+    html += "</div>";
+    box.innerHTML = html;
+  }
+
+  function legMapCopyPrev() {
+    var m = vdMonth();
+    if (m === "base") return;
+    var prev = m === "1" ? "base" : String(Number(m) - 1);
+    if (vdHas(m)) {
+      var ok = window.confirm("이번 달 레그도에 적어 둔 내용이 있습니다.\n" + vdLabel(prev) + " 레그도로 바꿀까요?");
+      if (!ok) return;
+    }
+    legs7().forEach(function (leg) {
+      data[vdKey(m, leg.n)] = data[vdKey(prev, leg.n)] || "[]";
+    });
+    scheduleSave();
+    renderLegMap();
   }
 
   /* ── 저장 ──────────────────────────────────────────────────────────── */
@@ -573,6 +715,22 @@
     }
   }
 
+  /* 예전 4레그 + 비독립(5번) 저장값을 7레그 + 사이드(8번)로 한 번만 옮깁니다. */
+  function migrateLegs8() {
+    if (data.legs8) return;
+    var moved = 0;
+    Object.keys(data).forEach(function (k) {
+      var m = k.match(/^(s3|y_\d+)_5_(.+)$/);
+      if (!m) return;
+      var nk = m[1] + "_" + SIDE_LEG + "_" + m[2];
+      if (!(nk in data)) data[nk] = data[k];
+      delete data[k];
+      moved++;
+    });
+    data.legs8 = 1;
+    if (moved) saveNow();
+  }
+
   function minLabel(mins) {
     if (mins <= 0) return "0분";
     var h = Math.floor(mins / 60);
@@ -605,7 +763,7 @@
     d[0] = ["i_name", "i_team", "i_date", "i_vision"].filter(isFilled).length;
     d[1] = ["s1_grade", "s1_economy", "s1_family", "s1_travel"].filter(isFilled).length;
     d[2] = ["s2_month", "s2_grade", "s2_hp_target", "s2_income"].filter(isFilled).length;
-    d[3] = [1, 2, 3, 4, 5].filter(function (n) { return isFilled("s3_" + n + "_leader"); }).length;
+    d[3] = LEGS.filter(function (leg) { return isFilled("s3_" + leg.n + "_leader"); }).length;
     d[4] = [1, 2, 3, 4].filter(function (n) {
       return isFilled("s4_q" + n + "_hp") || isFilled("s4_q" + n + "_strategy");
     }).length;
@@ -614,7 +772,7 @@
     return d;
   }
 
-  var TOTAL = 4 + 4 + 4 + 5 + 4 + 11 + 3;
+  var TOTAL = 4 + 4 + 4 + LEGS.length + 4 + 11 + 3;
 
   function updateProgress() {
     var d = stepDone();
@@ -649,6 +807,7 @@
     updateStep5();
     updateOath();
     updateProgress();
+    updateLegLabels();
   }
 
   /* ── 드림북(인쇄용 책) ─────────────────────────────────────────────── */
@@ -723,9 +882,13 @@
   }
 
   function bookStep3() {
-    var head = '<table class="bk-table"><colgroup><col style="width:15%">' +
-      '<col style="width:23%"><col style="width:15%"><col style="width:15%"><col style="width:16%"><col style="width:16%"></colgroup>' +
-      '<thead><tr><th>구분</th><th>1레그 (주력)</th><th>2레그</th><th>3레그</th><th>4레그 (육성)</th><th>비독립 (사이드)</th></tr></thead><tbody>';
+    var head = '<table class="bk-table"><colgroup><col style="width:9%">';
+    LEGS.forEach(function () { head += '<col style="width:11.375%">'; });
+    head += "</colgroup><thead><tr><th>구분</th>";
+    LEGS.forEach(function (leg) {
+      head += "<th>" + leg.name + (leg.sub ? " (" + leg.sub + ")" : "") + "</th>";
+    });
+    head += "</tr></thead><tbody>";
     var rows = "";
     var labels = [["leader", "핵심 리더명"], ["cur", "현재 직급 / HP"], ["goal", "2027 목표 직급/HP"]];
     labels.forEach(function (row) {
@@ -800,10 +963,14 @@
   }
 
   function yearHead() {
-    var head = '<table class="bk-table"><colgroup><col style="width:5%">';
-    LEGS.forEach(function () { head += '<col style="width:19%">'; });
+    var head = '<table class="bk-table"><colgroup><col style="width:4.5%">';
+    LEGS.forEach(function () { head += '<col style="width:11.9375%">'; });
     head += "</colgroup><thead><tr><th>월</th>";
-    LEGS.forEach(function (leg) { head += "<th>" + leg.name + (leg.sub ? " (" + leg.sub + ")" : "") + "</th>"; });
+    LEGS.forEach(function (leg) {
+      var nm = raw("s3_" + leg.n + "_leader");
+      head += "<th>" + leg.name + (leg.sub ? " (" + leg.sub + ")" : "") +
+        (nm ? "<br>" + esc(nm) : "") + "</th>";
+    });
     head += "</tr></thead><tbody>";
     return head;
   }
@@ -848,11 +1015,35 @@
       mh + "</section>";
   }
 
+  function bookLegMap() {
+    var m = vdMonth();
+    var myName = raw("i_name");
+    var rows = "";
+    legs7().forEach(function (leg) {
+      var mem = vdGet(m, leg.n);
+      var nm = raw("s3_" + leg.n + "_leader");
+      var lines = mem.map(function (p) {
+        return [p.n, p.r, p.h].filter(function (x) { return String(x || "").trim() !== ""; })
+          .map(function (x) { return esc(x); }).join(" · ");
+      }).filter(function (x) { return !!x; });
+      var cell = lines.length ? lines.join("<br>") : '<span class="bk-blank" style="min-width:12em"></span>';
+      rows += '<tr><th>' + leg.name + (nm ? "<br>" + esc(nm) : "") + "</th><td>" + cell + "</td></tr>";
+    });
+    return '<section class="bk-sec bk-sec--keep">' +
+      '<h2 class="bk-h2">가상 레그도<span>(' + vdLabel(m) + ')</span></h2>' +
+      '<p class="bk-guide">나를 중심으로 7개 레그에 함께할 사람을 미리 그려 둔 것입니다. 매달 고쳐 씁니다.</p>' +
+      '<p class="bk-vd-root"><b>' + (myName ? esc(myName) : "나") + "</b> (본인) → 1~7레그</p>" +
+      '<table class="bk-table"><colgroup><col style="width:22%"><col style="width:78%"></colgroup>' +
+      "<thead><tr><th>레그</th><th>가상 파트너 (성함 · 직급/메모 · 목표 HP)</th></tr></thead><tbody>" +
+      rows + "</tbody></table></section>";
+  }
+
   function renderBook() {
     var sheet = $("#sheet");
     if (!sheet) return;
     sheet.innerHTML = bookCover() +
       '<div class="bk-page">' + bookStep12() + bookStep3() + "</div>" +
+      '<div class="bk-page">' + bookLegMap() + "</div>" +
       '<div class="bk-page">' + bookStep4() + bookStep5() + "</div>" +
       '<div class="bk-page">' + bookStep6() + bookMe() + "</div>" +
       bookYear();
@@ -887,6 +1078,7 @@
       }
     }
     if (i === SCREENS.length - 1) renderBook();
+    if (SCREENS[i] === "screen-legmap") renderLegMap();
     try { window.scrollTo({ top: 0, behavior: "instant" }); }
     catch (e) { window.scrollTo(0, 0); }
     if (remember !== false) saveUI();
@@ -931,6 +1123,8 @@
       var k = el.getAttribute("data-k");
       data[k] = el.type === "checkbox" ? el.checked : el.value;
       scheduleSave();
+      syncKeyEls(k);
+      if (k.indexOf("s3_") === 0) updateLegLabels();
       /* 월별 표 칸은 입력 중에 다음 달까지 다시 계산하지 않고, 입력을 마칠 때 반영합니다. */
       if (el.classList && el.classList.contains("mt-in")) return;
       updateAll();
@@ -942,6 +1136,8 @@
       var k = el.getAttribute("data-k");
       data[k] = el.type === "checkbox" ? el.checked : el.value;
       scheduleSave();
+      syncKeyEls(k);
+      if (k.indexOf("s3_") === 0) updateLegLabels();
       updateAll();
     });
 
@@ -1064,6 +1260,58 @@
     var fillYearBtn = $("#fillYearTotal");
     if (fillYearBtn) fillYearBtn.addEventListener("click", fillYearTotals);
 
+    var vdBox = $("#vdCanvas");
+    if (vdBox) {
+      vdBox.addEventListener("input", function (e) {
+        var el = e.target;
+        if (!el || !el.getAttribute || !el.getAttribute("data-vd")) return;
+        var p = el.getAttribute("data-vd").split("_");
+        var arr = vdGet(vdMonth(), p[0]);
+        var idx = parseInt(p[1], 10);
+        if (!arr[idx]) return;
+        arr[idx][p[2]] = el.value;
+        vdSet(vdMonth(), p[0], arr);
+        scheduleSave();
+      });
+      vdBox.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest("[data-vdadd],[data-vddel]") : null;
+        if (!t) return;
+        var m = vdMonth();
+        var focusLeg = null, focusIdx = 0;
+        if (t.hasAttribute("data-vdadd")) {
+          var leg = t.getAttribute("data-vdadd");
+          var arr = vdGet(m, leg);
+          arr.push({ n: "", r: "", h: "" });
+          vdSet(m, leg, arr);
+          focusLeg = leg;
+          focusIdx = arr.length - 1;
+        } else {
+          var q = t.getAttribute("data-vddel").split("_");
+          var arr2 = vdGet(m, q[0]);
+          arr2.splice(parseInt(q[1], 10), 1);
+          vdSet(m, q[0], arr2);
+        }
+        scheduleSave();
+        renderLegMap();
+        if (focusLeg) {
+          var inp = vdBox.querySelector('input[data-vd="' + focusLeg + "_" + focusIdx + '_n"]');
+          if (inp) inp.focus();
+        }
+      });
+    }
+
+    var vdMonths = $("#vdMonths");
+    if (vdMonths) vdMonths.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-vdmonth]") : null;
+      if (!b) return;
+      data.vd_month = b.getAttribute("data-vdmonth");
+      scheduleSave();
+      renderLegMap();
+    });
+
+    var vdCopy = $("#vdCopyPrev");
+    if (vdCopy) vdCopy.addEventListener("click", legMapCopyPrev);
+
     var recalcBtn = $("#recalcMonths");
     if (recalcBtn) recalcBtn.addEventListener("click", function () {
       var chain = monthChain();
@@ -1135,15 +1383,18 @@
   }
 
   /* ── 시작 ──────────────────────────────────────────────────────────── */
+  buildLegPick();
   buildLegs();
   buildQuarters();
   buildMonthTable();
   buildYear();
   load();
   migrateOld120();
+  migrateLegs8();
   applyToDOM();
   bind();
   updateAll();
+  renderLegMap();
   setStatus(savedAt ? "saved" : "idle");
   restoreUI();
 })();
