@@ -936,7 +936,19 @@
     document.addEventListener("focusin", function (e) {
       var el = e.target;
       if (!el || !el.classList || !el.classList.contains("mt-in")) return;
+      el.dataset.fresh = "1";
       setTimeout(function () { try { el.select(); } catch (err) { /* 무시 */ } }, 0);
+    });
+
+    /* 칸을 막 누르고 첫 글자를 칠 때는 기존 숫자를 밀어내고 새로 씁니다. */
+    document.addEventListener("keydown", function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains("mt-in")) return;
+      if (el.dataset.fresh !== "1") return;
+      if (e.key === "Tab" || e.key === "Shift" || e.key === "Enter" || e.key === "Escape" ||
+          e.key === "ArrowLeft" || e.key === "ArrowRight") return;
+      try { el.select(); } catch (err) { /* 무시 */ }
+      el.dataset.fresh = "0";
     });
 
     document.addEventListener("focusout", function (e) {
