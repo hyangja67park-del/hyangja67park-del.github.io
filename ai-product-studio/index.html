@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Product Studio · 소상공인 상품 DB 자동 구축</title>
+<meta name="description" content="카탈로그 사진과 PDF를 올리면 AI가 상품명·모델명·규격을 읽어 상품 DB로 정리합니다.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2d'/%3E%3Cpath d='M10 10h12l-3 7h-6z' fill='%23d4b475'/%3E%3Cpath d='M16 17v6' stroke='%23d4b475' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="AI Product Studio 홈">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14l-3.4 8H8.4L5 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 12v7.5M9.4 19.5h5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>AI Product Studio</strong>
+      <span>소상공인을 위한 상품 DB 자동 구축 솔루션</span>
+    </span>
+  </a>
+  <div class="top-actions">
+    <label class="store-pick">
+      <span class="store-label">매장</span>
+      <select id="storeSelect" aria-label="매장 선택"></select>
+    </label>
+    <span class="db-chip" id="dbChip" title="불러온 상품 DB"><i class="dot"></i><span id="dbChipText">상품 DB 0개</span></span>
+    <button class="btn btn-ghost" id="btnSettings" type="button" aria-haspopup="dialog">
+      <span aria-hidden="true">⚙︎</span> 설정
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">CATALOG → PRODUCT DB</p>
+      <h2>카탈로그 사진 한 장이면,<br><em>상품 DB</em>가 됩니다.</h2>
+      <p class="lede">조명·인테리어 카탈로그를 올리면 AI가 상품명·모델명·규격·소비전력을 읽어 정리하고, 기존 상품 DB와 겹치는지 바로 확인해 드립니다. 확인되지 않은 값은 비워 둡니다.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><span class="step-text"><b>카탈로그 올리기</b>사진·PDF·제품 페이지</span></li>
+        <li><span class="num">2</span><span class="step-text"><b>AI가 읽고 자르기</b>상품별 대표 사진까지</span></li>
+        <li><span class="num">3</span><span class="step-text"><b>검토 후 DB 등록</b>중복 확인·백업 포함</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="uploadPanel">
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">STEP 1</p>
+        <h3>카탈로그 올리기</h3>
+      </div>
+      <p class="panel-sub">사진 여러 장, PDF 카탈로그, 제품 사이트 주소 모두 됩니다.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="카탈로그 종류">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="images" type="button">카탈로그 사진</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="pdf" type="button">PDF 카탈로그</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="url" type="button">제품 사이트 URL</button>
+    </div>
+
+    <div class="tab-panel" data-panel="images">
+      <div class="drop" id="dropImages" tabindex="0" role="button" aria-label="카탈로그 사진 고르기">
+        <svg class="drop-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="9" width="36" height="30" rx="4" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 34l9.5-9.5 7 6.5 5-5L42 34" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-title">사진을 끌어다 놓거나 눌러서 고르세요</p>
+        <p class="drop-hint">JPG · PNG · WEBP · 여러 장 선택 가능</p>
+        <input type="file" id="fileImages" accept="image/*" multiple hidden>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="pdf" hidden>
+      <div class="drop" id="dropPdf" tabindex="0" role="button" aria-label="PDF 카탈로그 고르기">
+        <svg class="drop-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M13 5h15l9 9v29H13z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M28 5v9h9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M19 27h12M19 33h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <p class="drop-title">PDF 카탈로그를 끌어다 놓거나 눌러서 고르세요</p>
+        <p class="drop-hint">페이지마다 이미지로 바꿔 미리 보여 드립니다 · 큰 파일은 페이지가 많을수록 오래 걸립니다</p>
+        <input type="file" id="filePdf" accept="application/pdf" multiple hidden>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="url" hidden>
+      <div class="url-row">
+        <label class="field grow">
+          <span class="label">제품 사이트 주소</span>
+          <input type="url" id="urlInput" placeholder="https://example.com/products" inputmode="url" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="btn btn-navy" id="btnUrlFetch" type="button">사이트 열어보기</button>
+      </div>
+      <p class="note" id="urlNote">사이트가 다른 곳에서의 접근을 막으면(CORS) 페이지 내용을 직접 가져오지 못합니다. 그때는 페이지의 HTML을 붙여넣거나 이미지 주소를 넣어 주세요.</p>
+      <details class="details" id="urlPasteBox">
+        <summary>페이지 HTML 붙여넣기</summary>
+        <textarea id="urlHtml" rows="4" placeholder="브라우저에서 페이지를 연 뒤 Ctrl+U(페이지 소스)로 HTML을 복사해 붙여넣으세요." spellcheck="false"></textarea>
+        <button class="btn btn-ghost" id="btnHtmlUse" type="button">이 HTML에서 이미지 찾기</button>
+      </details>
+      <div class="url-row" id="urlImageRow">
+        <label class="field grow">
+          <span class="label">이미지 주소 (한 줄에 하나, 여러 개 가능)</span>
+          <input type="text" id="imageUrlInput" placeholder="https://.../catalog-01.jpg" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="btn btn-ghost" id="btnImageUrlAdd" type="button">이미지 담기</button>
+      </div>
+      <div class="url-results" id="urlResults"></div>
+    </div>
+
+    <p class="upload-status" id="uploadStatus" role="status" hidden></p>
+  </section>
+
+  <section class="panel" id="queuePanel" hidden>
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">STEP 2</p>
+        <h3>올린 카탈로그 <span class="count" id="queueCount">0</span></h3>
+      </div>
+      <button class="btn btn-text" id="btnClearQueue" type="button">전체 지우기</button>
+    </header>
+    <div class="queue" id="queue"></div>
+    <div class="run-bar">
+      <div class="run-info">
+        <strong>AI가 상품을 읽고 대표 사진을 잘라 냅니다</strong>
+        <span>사진 1장당 10~30초 정도 걸립니다 · 값이 확인되지 않으면 빈칸으로 둡니다</span>
+      </div>
+      <div class="run-actions">
+        <button class="btn btn-text" id="btnCancelRun" type="button" hidden>중지</button>
+        <button class="btn btn-gold" id="btnAnalyze" type="button">AI로 상품 추출</button>
+      </div>
+    </div>
+    <div class="progress" id="progress" hidden><span id="progressBar"></span></div>
+    <p class="run-status" id="runStatus" role="status" hidden></p>
+  </section>
+
+  <section class="result" id="resultPanel" hidden>
+    <header class="result-head">
+      <div>
+        <p class="eyebrow">STEP 3</p>
+        <h3>추출 결과 <span class="count" id="resultCount">0</span></h3>
+        <p class="panel-sub" id="resultSub">카드를 눌러 값을 고치면 바로 반영됩니다.</p>
+      </div>
+      <div class="export-bar">
+        <button class="btn btn-ghost btn-sm" data-export="csv" type="button">CSV</button>
+        <button class="btn btn-ghost btn-sm" data-export="xlsx" type="button">Excel</button>
+        <button class="btn btn-ghost btn-sm" data-export="json" type="button">JSON</button>
+        <button class="btn btn-ghost btn-sm" data-export="zip" type="button">이미지 ZIP</button>
+        <button class="btn btn-gold" id="btnRegister" type="button">선택한 상품 DB에 등록</button>
+      </div>
+    </header>
+
+    <div class="split">
+      <aside class="viewer" id="viewer">
+        <div class="viewer-tabs" id="viewerTabs"></div>
+        <div class="viewer-stage" id="viewerStage">
+          <img id="viewerImg" alt="카탈로그 원본">
+        </div>
+        <p class="viewer-note" id="viewerNote">카드의 ‘다시 자르기’를 누르면 이 사진에서 직접 영역을 고를 수 있습니다.</p>
+        <div class="viewer-list" id="viewerList"></div>
+      </aside>
+      <div>
+        <div class="cards" id="cards"></div>
+        <div class="result-foot" id="resultFoot" hidden>
+          <span id="selectedSummary">선택 0개</span>
+          <button class="btn btn-gold" id="btnRegister2" type="button">선택한 상품 등록</button>
+        </div>
+        <div class="empty" id="cardsEmpty" hidden>
+          <p>아직 추출된 상품이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="howto-card">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h3>읽는 것과 남기는 것</h3>
+      <ul class="check-list">
+        <li><b>읽습니다</b> 상품명 · 모델명 · 제조사 · 규격 · 소비전력 · 색온도</li>
+        <li><b>자릅니다</b> 페이지 위 상품 위치를 찾아 대표 사진으로 저장</li>
+        <li><b>비교합니다</b> 상품번호·모델명을 기존 상품 DB와 대조</li>
+        <li><b>비워 둡니다</b> 확인되지 않은 값은 추측하지 않습니다</li>
+      </ul>
+    </div>
+    <div class="howto-card">
+      <p class="eyebrow">PRIVACY</p>
+      <h3>키와 사진은 이 브라우저에서</h3>
+      <p>OpenAI API 키는 이 브라우저(localStorage)에만 저장되고 어디에도 보내지 않습니다. 분석할 때 고른 카탈로그 사진만 OpenAI로 전송되며, 상품 DB 등록은 사장님이 확인한 뒤에만 이루어집니다.</p>
+      <p class="muted">상품 DB 반영 전에는 항상 백업 시트가 먼저 만들어집니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>AI Product Studio <b>v1.1</b></span>
+  <span class="footer-sep" aria-hidden="true">·</span>
+  <span>상품 DB 자동 구축</span>
+  <span class="footer-sep" aria-hidden="true">·</span>
+  <span>© 2026</span>
+</footer>
+
+<!-- 설정 -->
+<dialog class="modal" id="settingsModal" aria-labelledby="settingsTitle">
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">SETTINGS</p>
+        <h3 id="settingsTitle">설정</h3>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="닫기">✕</button>
+    </header>
+    <div class="modal-body">
+
+      <section class="settings-section">
+        <h4>OpenAI API 키 <span class="tag">AI 분석</span></h4>
+        <p class="section-note">카탈로그를 읽고 상품 위치를 찾는 데 씁니다. 키는 이 브라우저에만 저장됩니다.</p>
+        <div class="field">
+          <span class="label">API 키</span>
+          <div class="input-row">
+            <input type="password" id="keyInput" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button class="btn btn-ghost btn-sm" id="btnKeyPaste" type="button">붙여넣기</button>
+            <button class="btn btn-ghost btn-sm" id="btnKeyReveal" type="button" aria-pressed="false">보기</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <button class="btn btn-navy btn-sm" id="btnKeySave" type="button">키 저장</button>
+          <button class="btn btn-ghost btn-sm" id="btnKeyTest" type="button">연결 테스트</button>
+          <button class="btn btn-text btn-sm" id="btnKeyClear" type="button">저장된 키 삭제</button>
+        </div>
+        <div class="field">
+          <span class="label">분석 모델</span>
+          <select id="modelSelect">
+            <option value="gpt-4o-mini">gpt-4o-mini · 빠르고 저렴 (권장)</option>
+            <option value="gpt-4o">gpt-4o · 더 정확, 비용 높음</option>
+          </select>
+        </div>
+        <p class="status-line" id="keyStatus" role="status"></p>
+      </section>
+
+      <section class="settings-section">
+        <h4>상품 DB 연결 <span class="tag">Google Sheets</span></h4>
+        <p class="section-note">비워 두면 앱에 들어 있는 읽기 전용 스냅샷으로 중복만 확인합니다. Apps Script를 연결하면 시트에서 새로 불러오고, 승인한 상품을 시트에 바로 반영할 수 있습니다.</p>
+        <div class="grid-2">
+          <label class="field"><span class="label">매장 이름</span><input type="text" id="storeNameInput" placeholder="샛별조명"></label>
+          <label class="field"><span class="label">시트 탭 이름</span><input type="text" id="storeTabInput" placeholder="상품 DB"></label>
+        </div>
+        <label class="field"><span class="label">스프레드시트 주소 또는 ID</span><input type="text" id="sheetIdInput" placeholder="https://docs.google.com/spreadsheets/d/…" spellcheck="false"></label>
+        <p class="section-note" id="sheetLinkRow" hidden><a id="sheetLink" href="#" target="_blank" rel="noopener">시트 열기 ↗</a></p>
+        <label class="field"><span class="label">Apps Script 웹 앱 URL</span><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label>
+        <label class="field"><span class="label">접근 코드 (선택 · Code.gs의 SECRET과 같게)</span><input type="text" id="scriptCodeInput" placeholder="비워 두어도 됩니다" spellcheck="false"></label>
+        <div class="input-row wrap">
+          <button class="btn btn-navy btn-sm" id="btnScriptTest" type="button">연결 테스트</button>
+          <button class="btn btn-ghost btn-sm" id="btnSheetReload" type="button">시트에서 DB 불러오기</button>
+          <button class="btn btn-ghost btn-sm" id="btnCopyGs" type="button">Code.gs 복사</button>
+          <button class="btn btn-text btn-sm" id="btnDownloadGs" type="button">Code.gs 내려받기</button>
+        </div>
+        <p class="status-line" id="dbStatus" role="status"></p>
+
+        <details class="details" id="gsGuide">
+          <summary>Apps Script 3단계 설정</summary>
+          <ol class="steps-list">
+            <li>스프레드시트에서 <b>확장 프로그램 → Apps Script</b>를 열고, 아래 코드를 <b>모두 지우고 붙여넣기</b> 후 저장하세요.</li>
+            <li><b>배포 → 새 배포 → 유형 ‘웹 앱’</b>에서 실행 ‘나’, 액세스 권한 <b>‘모든 사용자’</b>로 배포합니다.</li>
+            <li>배포 후 나오는 <b>웹 앱 URL(…/exec)</b>을 위 칸에 붙여넣고 <b>연결 테스트</b>를 누르세요.</li>
+          </ol>
+          <div class="code-box"><pre id="gsPreview">Code.gs를 불러오는 중…</pre></div>
+          <p class="section-note">연결하면 등록 전에 <b>‘백업 …’</b> 이름의 시트가 먼저 만들어집니다. 원본 시트는 이 화면에서 직접 고치지 않습니다.</p>
+        </details>
+      </section>
+
+      <section class="settings-section">
+        <h4>데이터</h4>
+        <div class="input-row wrap">
+          <button class="btn btn-ghost btn-sm" id="btnResetSnapshot" type="button">불러온 DB를 스냅샷으로 되돌리기</button>
+          <button class="btn btn-text btn-sm" id="btnClearAll" type="button">이 브라우저의 설정 모두 지우기</button>
+        </div>
+        <p class="section-note">키·매장 설정·불러온 DB가 이 브라우저에서 지워집니다. 시트의 실제 데이터는 그대로입니다.</p>
+      </section>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>닫기</button>
+      <button class="btn btn-navy" id="btnSettingsSave" type="button">설정 저장</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- 등록 검토 -->
+<dialog class="modal" id="reviewModal" aria-labelledby="reviewTitle">
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">REVIEW</p>
+        <h3 id="reviewTitle">상품 DB에 반영</h3>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="닫기">✕</button>
+    </header>
+    <div class="modal-body">
+    <p class="section-note" id="reviewLead"></p>
+      <div class="review-table" id="reviewBody"></div>
+      <p class="status-line" id="reviewStatus" role="status"></p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>취소</button>
+      <button class="btn btn-gold" id="btnReviewConfirm" type="button">이대로 반영</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- 다시 자르기 -->
+<dialog class="modal" id="cropModal" aria-labelledby="cropTitle">
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">CROP</p>
+        <h3 id="cropTitle">대표 사진 영역 고르기</h3>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="닫기">✕</button>
+    </header>
+    <div class="modal-body">
+      <p class="section-note">사진 위에서 상품이 보이는 부분을 드래그하세요. 드래그한 영역이 대표 사진이 됩니다.</p>
+      <label class="field" style="margin-bottom:10px"><span class="label">원본 페이지</span><select id="cropSource"></select></label>
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImg" alt="자를 원본 사진">
+        <div class="crop-rect" id="cropRect" hidden></div>
+      </div>
+      <div class="input-row wrap">
+        <button class="btn btn-ghost btn-sm" id="btnCropFull" type="button">사진 전체 사용</button>
+        <button class="btn btn-text btn-sm" id="btnCropReplace" type="button">다른 사진으로 바꾸기</button>
+        <input type="file" id="cropFile" accept="image/*" hidden>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>취소</button>
+      <button class="btn btn-navy" id="btnCropApply" type="button">이 영역 사용</button>
+    </footer>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

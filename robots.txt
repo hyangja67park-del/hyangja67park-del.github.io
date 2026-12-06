@@ -4,5 +4,6 @@ Disallow: /green-kihoek/receipt/
 Disallow: /receipt/
 Disallow: /book/
 Disallow: /dreambook/
+Disallow: /ai-product-studio/
 
 Sitemap: https://hyangja67park-del.github.io/green-kihoek/sitemap.xml
