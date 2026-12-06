@@ -546,6 +546,32 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .mig-note b { color: #b9f0d2; }
 
+.calc-out {
+  display: grid;
+  gap: 3px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--gold-line);
+  background: rgba(226, 184, 87, .08);
+}
+.calc-label { font-size: .8em; font-weight: 700; color: var(--gold-soft); letter-spacing: .02em; }
+.calc-value { font-family: var(--serif); font-size: 1.55em; color: #fbf8f1; line-height: 1.3; }
+.calc-note { font-size: .8em; color: var(--ivory-64); line-height: 1.6; }
+.calc-link { margin: 8px 0 0; }
+
+.cheer {
+  margin: 12px 0 0;
+  padding: 10px 13px;
+  border-left: 3px solid var(--gold-line);
+  border-radius: 0 8px 8px 0;
+  background: rgba(226, 184, 87, .07);
+  color: var(--ivory-80);
+  font-size: .84em;
+  line-height: 1.65;
+}
+.cheer b { color: var(--gold-soft); }
+
 .sumline {
   margin: 12px 0 0;
   font-size: .9em;
@@ -639,8 +665,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   table-layout: fixed;
   font-size: .88em;
 }
-.month-table th:first-child, .month-table td:first-child { width: 24%; }
-.month-table th:nth-child(2), .month-table td:nth-child(2) { width: 44%; }
+.month-table th:first-child, .month-table td:first-child { width: 15%; }
 .month-table th,
 .month-table td {
   padding: 7px 8px;
@@ -655,7 +680,23 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .month-table tbody th { color: var(--ivory); font-weight: 700; }
 .month-table td { color: var(--ivory-80); }
-.month-table .mt-rate { color: var(--ivory-64); }
+.month-table .mt-rate { color: var(--ivory-64); font-weight: 600; }
+.month-table .mt-rate.is-over { color: var(--ok); }
+.month-table .mt-in.is-over { border-color: rgba(226, 184, 87, .6); color: var(--gold-soft); }
+.month-table .mt-in::placeholder { color: rgba(243, 239, 230, .32); }
+.month-table .mt-in {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 1em;
+  text-align: center;
+}
 .month-table tr.is-dest th,
 .month-table tr.is-dest td {
   background: rgba(226, 184, 87, .1);
@@ -664,6 +705,12 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .month-table tbody tr:last-child th,
 .month-table tbody tr:last-child td { border-bottom: 0; }
+
+.month-actions { display: flex; justify-content: flex-end; margin: 10px 0 0; }
+.month-actions .chip { margin-left: 0; min-height: 40px; font-size: .84em; }
+@media (max-width: 520px) {
+  .month-actions .chip { width: 100%; justify-content: center; }
+}
 
 .qcard {
   background: linear-gradient(180deg, var(--card), var(--card-2));

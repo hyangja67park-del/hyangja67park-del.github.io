@@ -114,9 +114,9 @@
     <!-- ── STEP 2 ──────────────────────────────────────────────── -->
     <section class="screen" id="screen-step2" hidden>
       <p class="eyebrow">STEP 2</p>
-      <h2 class="h2">2027년 12월 최종 도착점 <span class="h2-sub">(매월 20% 성장 · 전월 대비 ×1.2)</span></h2>
-      <p class="guide">‘유지’가 아닌 ‘성장’입니다. 매월 전월보다 20% 더(×1.2) 키우는 목표입니다. 12개월을 이어 가면 12월에는 이번 달의 약 8.9배가 됩니다.</p>
-      <p class="mig-note" id="migNote" hidden>지난번 ‘1년 120%’ 계산으로 저장된 목표값을 <b>매월 20%</b> 기준으로 다시 계산했습니다. 칸에서 직접 고칠 수 있습니다.</p>
+      <h2 class="h2">2027년 12월 최종 도착점 <span class="h2-sub">(내 현재 능력의 120% · 매월 전월 대비 +20%)</span></h2>
+      <p class="guide">‘유지’가 아닌 ‘성장’입니다. 매월 목표는 <b>전월의 120%</b>(+20% 도전 목표)로 잡습니다. 이번 달이 1,000만 HP라면 1월은 1,200만 HP, 2월은 1,440만 HP입니다.</p>
+      <p class="mig-note" id="migNote" hidden>지난번 ‘1년 120%’ 계산으로 저장된 목표값을 <b>매월 120%</b> 기준으로 다시 계산했습니다. 칸에서 직접 고칠 수 있습니다.</p>
 
       <div class="card">
         <div class="row2">
@@ -137,15 +137,16 @@
 
       <div class="card">
         <h3 class="h3">목표 그룹 매출(HP)</h3>
-        <div class="row2">
-          <label class="f"><span class="fl">현재 월 HP</span>
-            <span class="numwrap"><input class="input" data-k="s2_hp_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 HP</span></span></label>
-          <label class="f"><span class="fl">목표 월 HP <span class="fl-note">(2027년 12월 · 매월 20%)</span></span>
-            <span class="numwrap"><input class="input" data-k="s2_hp_target" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 HP</span></span></label>
+        <label class="f"><span class="fl">이번 달(2026년 12월) 그룹 HP</span>
+          <span class="numwrap"><input class="input" data-k="s2_hp_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 HP</span></span></label>
+        <div class="calc-out">
+          <span class="calc-label">2027년 12월 목표 <span class="fl-note">(매월 120% 자동)</span></span>
+          <span class="calc-value" id="hpTargetOut">—</span>
+          <span class="calc-note" id="hpTargetNote">이번 달 HP를 적으면 매월 120%씩 12개월 목표를 계산해 드립니다.</span>
         </div>
-        <p class="suggest-line" id="hpSuggest"><span id="hpSugText">현재 월 HP를 적으면 매월 20%씩 12개월 목표를 계산해 드립니다.</span>
-          <button type="button" class="chip" data-fill120="s2_hp_target" hidden>이 값 넣기</button></p>
-        <p class="badge-line" id="hpBadge" aria-live="polite">현재와 목표를 적으면 매월 성장률을 계산해 드립니다.</p>
+        <p class="badge-line" id="hpBadge" aria-live="polite">이번 달 HP를 적으면 매월 120% 도전 목표를 계산해 드립니다.</p>
+        <p class="cheer">💪 <b>120%는 도전 목표</b>입니다. 다 채우지 못해도 괜찮아요 — 120%를 세우는 것만으로 성장합니다.</p>
+        <p class="calc-link"><button type="button" class="linkish" data-goto="4">월별 목표·실제 고치기 (STEP 4)</button></p>
       </div>
 
       <div class="card">
@@ -153,11 +154,11 @@
         <div class="row2">
           <label class="f"><span class="fl">현재 월 시스템 수입 <span class="fl-note">(선택)</span></span>
             <span class="numwrap"><input class="input" data-k="s2_income_now" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 원</span></span></label>
-          <label class="f"><span class="fl">목표 월 시스템 수입 <span class="fl-note">(2027년 12월 · 매월 20%)</span></span>
+          <label class="f"><span class="fl">목표 월 시스템 수입 <span class="fl-note">(2027년 12월 · 전월의 120%)</span></span>
             <span class="numwrap"><input class="input" data-k="s2_income" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="unit" aria-hidden="true">만 원</span></span></label>
         </div>
         <p class="suggest-line" id="incomeSuggest"><span id="incomeSugText">현재 수입을 적으면 매월 20%씩 12개월 목표를 함께 계산해 드립니다.</span>
-          <button type="button" class="chip" data-fill120="s2_income" hidden>이 값 넣기</button></p>
+          <button type="button" class="chip" data-fill="s2_income" hidden>이 값 넣기</button></p>
         <p class="badge-line" id="incomeBadge" aria-live="polite">현재와 목표를 적으면 매월 성장률을 계산해 드립니다.</p>
         <label class="check"><input type="checkbox" data-k="s2_seminar"><span>2028년 비전 세미나(가족여행) 달성</span></label>
       </div>
@@ -175,17 +176,21 @@
     <!-- ── STEP 4 ──────────────────────────────────────────────── -->
     <section class="screen" id="screen-step4" hidden>
       <p class="eyebrow">STEP 4</p>
-      <h2 class="h2">2027년 분기별 로드맵 <span class="h2-sub">(거꾸로 역산하기)</span></h2>
-      <p class="guide">12월의 도착점에서 매월 20%씩 거꾸로 계산해, 분기 말에 어디까지 와 있어야 하는지 적습니다.</p>
+      <h2 class="h2">2027년 월별·분기 로드맵 <span class="h2-sub">(매월 120% 쌓아 가기)</span></h2>
+      <p class="guide">이번 달에서 <b>매월 전월의 120%(+20%)</b>씩 이어 갑니다. 그 달 <b>실제</b>를 적으면 다음 달 목표가 그 값의 120%로 다시 잡힙니다. 목표도 달마다 고칠 수 있습니다.</p>
       <div class="target-recap" id="targetRecap" hidden>
         <span class="recap-label">목표 월 HP (2027년 12월)</span>
         <span class="recap-value" id="recapHp">—</span>
-        <span class="recap-note" id="recapNote">이 도착점에서 매월 20%씩 거꾸로 내려온 제안값입니다 · 제안값(수정 가능)</span>
+        <span class="recap-note" id="recapNote">이번 달에서 매월 120%씩 이어 온 12월 도착점입니다 · STEP 4에서 달마다 고칠 수 있습니다</span>
       </div>
       <div class="month-block" id="monthBlock" hidden>
-        <h3 class="h3">월별 목표 <span class="fl-note">(매월 전월 대비 +20%)</span></h3>
+        <h3 class="h3">월별 목표 <span class="fl-note">(전월의 120% · 실제도 적어 두세요)</span></h3>
         <p class="month-note" id="monthNote"></p>
         <table class="month-table" id="monthTable"></table>
+        <div class="month-actions">
+          <button type="button" class="chip" id="recalcMonths">실제 값에서 12개월 목표 다시 계산</button>
+        </div>
+        <p class="cheer">🌱 <b>120%에 못 미쳐도 괜찮습니다.</b> 120%를 매달 세우는 것 자체가 다음 달의 성장을 만듭니다. 실제를 적어 두면 다음 달 목표가 그 값의 120%로 따라갑니다.</p>
       </div>
       <div class="quarter-list" id="quarterList"></div>
     </section>
@@ -193,7 +198,7 @@
     <!-- ── STEP 5 ──────────────────────────────────────────────── -->
     <section class="screen" id="screen-step5" hidden>
       <p class="eyebrow">STEP 5</p>
-      <h2 class="h2">단기 행동 목표 <span class="h2-sub">: 매월 20% 성장을 위한 나의 주간·일일 약속</span></h2>
+      <h2 class="h2">단기 행동 목표 <span class="h2-sub">: 매월 120%(전월 대비 +20%) 도전 목표를 위한 나의 주간·일일 약속</span></h2>
       <p class="guide">큰 목표는 매일의 작은 약속으로만 닿습니다. 오늘부터 지킬 수 있는 숫자로 적으세요.</p>
 
       <div class="card">
