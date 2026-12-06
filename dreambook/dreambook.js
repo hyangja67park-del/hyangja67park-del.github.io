@@ -356,10 +356,16 @@
     if (lbl) lbl.textContent = vdLabel(m) + " 레그도";
     var copyBtn = $("#vdCopyPrev");
     if (copyBtn) copyBtn.disabled = m === "base";
+    var hint = $("#vdHint");
+    if (hint) {
+      var empty = m !== "base" && !vdHas(m);
+      hint.hidden = !empty;
+      if (empty) hint.textContent = "아직 이 달 레그도가 비어 있습니다. ‘전월 레그도 복사’를 누르면 지난달 그대로 시작합니다.";
+    }
 
     var myName = raw("i_name");
-    var html = '<div class="vd-root"><small>나 (본인)</small>' +
-      (myName ? "<b>" + esc(myName) + "</b>" : '<b class="vd-root-empty">나</b>') + "</div>" +
+    var html = '<div class="vd-root">' +
+      (myName ? "<small>나 (본인)</small><b>" + esc(myName) + "</b>" : "<b>나 (본인)</b>") + "</div>" +
       '<div class="vd-stem" aria-hidden="true"></div>' +
       '<div class="vd-grid">';
     legs7().forEach(function (leg) {
