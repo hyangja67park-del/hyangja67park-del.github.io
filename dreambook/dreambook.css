@@ -532,6 +532,20 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .badge-line b { font-size: 1.06em; }
 
+.sug-hint { color: var(--ivory-64); font-weight: 400; }
+
+.mig-note {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--ok-bg);
+  border: 1px solid rgba(134, 223, 174, .4);
+  color: var(--ok);
+  font-size: .86em;
+  line-height: 1.65;
+}
+.mig-note b { color: #b9f0d2; }
+
 .sumline {
   margin: 12px 0 0;
   font-size: .9em;
@@ -604,6 +618,53 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 
 .quarter-list { display: grid; gap: 14px; }
 
+/* 월별 목표 표 (매월 20%) */
+.month-block {
+  margin: 0 0 16px;
+  padding: 14px 14px 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r);
+  background: rgba(255, 255, 255, .03);
+}
+.month-block .h3 { margin: 0 0 4px; }
+.month-note {
+  margin: 0 0 10px;
+  font-size: .82em;
+  line-height: 1.6;
+  color: var(--ivory-64);
+}
+.month-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .88em;
+}
+.month-table th:first-child, .month-table td:first-child { width: 24%; }
+.month-table th:nth-child(2), .month-table td:nth-child(2) { width: 44%; }
+.month-table th,
+.month-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.month-table thead th {
+  background: #1b2942;
+  color: var(--gold-soft);
+  font-size: .92em;
+  font-weight: 700;
+}
+.month-table tbody th { color: var(--ivory); font-weight: 700; }
+.month-table td { color: var(--ivory-80); }
+.month-table .mt-rate { color: var(--ivory-64); }
+.month-table tr.is-dest th,
+.month-table tr.is-dest td {
+  background: rgba(226, 184, 87, .1);
+  color: var(--gold);
+  font-weight: 700;
+}
+.month-table tbody tr:last-child th,
+.month-table tbody tr:last-child td { border-bottom: 0; }
+
 .qcard {
   background: linear-gradient(180deg, var(--card), var(--card-2));
   border: 1px solid var(--gold-line);
@@ -629,6 +690,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .qsug {
   margin-left: auto;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: .4em;
   font-size: .8em;
@@ -664,6 +727,22 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   background: linear-gradient(180deg, #f0cb7d, var(--gold));
   border-color: transparent;
   color: #1a1305;
+}
+
+.year-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 12px;
+}
+.year-fill .chip { margin-left: 0; }
+.year-fill-note {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: .8em;
+  line-height: 1.6;
+  color: var(--ivory-64);
 }
 
 .scroller {

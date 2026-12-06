@@ -3,7 +3,7 @@
 
    하는 일
      · 모든 칸을 localStorage(dreambook2027_v1)에 자동 저장 (400ms 뒤)
-     · 120% 목표 계산 · 분기별 제안값 · 주간/월간 합계 · 완성도
+     · 매월 20%(전월 대비 ×1.2) 목표 계산 · 월별/분기별 제안값 · 주간/월간 합계 · 완성도
      · STEP 6 결단문 자동 완성 + 복사
      · 드림북(인쇄용 책) 만들기 — 빈칸은 밑줄로
    서버 없음. 이 브라우저 밖으로 나가는 자료는 없습니다.
@@ -27,11 +27,17 @@
   ];
 
   var QUARTERS = [
-    { n: 1, label: "1분기", period: "1~3월", pct: 70 },
-    { n: 2, label: "2분기", period: "4~6월", pct: 80 },
-    { n: 3, label: "3분기", period: "7~9월", pct: 90 },
-    { n: 4, label: "4분기", period: "10~12월", pct: 100 }
+    { n: 1, label: "1분기", period: "1~3월", endMonth: 3 },
+    { n: 2, label: "2분기", period: "4~6월", endMonth: 6 },
+    { n: 3, label: "3분기", period: "7~9월", endMonth: 9 },
+    { n: 4, label: "4분기", period: "10~12월", endMonth: 12 }
   ];
+
+  /* 목표는 ‘1년에 20%’가 아니라 ‘매월 20%’입니다.
+     2026년 12월이 1,000만 HP라면 → 2027년 1월 1,200만 → 2월 1,440만 … 12월 8,916만.
+     매월 전월 대비 ×1.2 로 12개월을 이어 갑니다. */
+  var GROWTH = 1.2;
+  var GROWTH_MONTHS = 12;
 
   var S5_KEYS = [
     "s5_book_min", "s5_media", "s5_allproduct", "s5_stp", "s5_new", "s5_attend",
@@ -72,6 +78,17 @@
     return (r > 0 ? "+" : "") + s;
   }
 
+  /* 매월 20% 계산 도우미 */
+  function growthPow(steps) { return Math.pow(GROWTH, steps); }
+  function decFromNow(now) { return now * growthPow(GROWTH_MONTHS); }
+  function hpAtMonth(decTarget, m) { return decTarget / growthPow(GROWTH_MONTHS - m); }
+  function chainDec() {
+    var tgt = num(data.s2_hp_target);
+    if (tgt > 0) return tgt;
+    var now = num(data.s2_hp_now);
+    return now > 0 ? decFromNow(now) : 0;
+  }
+
   /* ── 화면 만들기: STEP 3 · STEP 4 · 연간목표표 ─────────────────────── */
   function buildLegs() {
     var wrap = $("#legGrid");
@@ -101,7 +118,7 @@
       card.innerHTML =
         '<h3 class="qcard-h"><b>' + q.label + '</b><span class="qcard-period">' + q.period + "</span>" +
         '<span class="qsug" id="qsug' + q.n + '"><span class="qsug-text">제안값 —</span>' +
-        '<button type="button" class="chip" data-fillq="s4_q' + q.n + '_hp" data-pct="' + q.pct + '" hidden>넣기</button></span></h3>' +
+        '<button type="button" class="chip" data-fillq="s4_q' + q.n + '_hp" data-qend="' + q.endMonth + '" hidden>넣기</button></span></h3>' +
         '<label class="f"><span class="fl">목표 핀(Pin) 및 매출(HP)</span>' +
         '<input class="input" type="text" autocomplete="off" data-k="s4_q' + q.n + '_hp" placeholder="예: 2레그 오너 2명 · 월 84만 HP"></label>' +
         '<label class="f"><span class="fl">핵심 실행 전략 <span class="fl-note">(비전파정, 아카데미, 53235 후원 등)</span></span>' +
@@ -257,11 +274,17 @@
     var textEl = $(cfg.textEl);
     var btn = $(cfg.btnEl);
     var badge = $(cfg.badgeEl);
+    var dec = cfg.compound ? decFromNow(now) : now * GROWTH;
 
     if (btn) btn.hidden = !(now > 0);
     if (textEl) {
       if (now > 0) {
-        textEl.innerHTML = "120% 제안: <b>" + fmtNum(now * 1.2) + cfg.unit + "</b>";
+        if (cfg.compound) {
+          textEl.innerHTML = "매월 20%씩 12개월 → 12월 <b>" + fmtNum(dec) + cfg.unit + "</b>" +
+            " <span class=\"sug-hint\">(1월 " + fmtNum(dec / growthPow(GROWTH_MONTHS - 1)) + cfg.unit + ")</span>";
+        } else {
+          textEl.innerHTML = "120% 제안: <b>" + fmtNum(dec) + cfg.unit + "</b>";
+        }
       } else {
         textEl.textContent = cfg.emptySuggest;
       }
@@ -271,64 +294,162 @@
     badge.classList.remove("is-ok", "is-warn");
 
     if (tgt <= 0 && now <= 0) {
-      badge.textContent = "현재와 목표를 적으면 120% 기준과 비교해 드립니다.";
+      badge.textContent = cfg.emptyBadge;
       return;
     }
     if (tgt > 0 && now <= 0) {
-      badge.innerHTML = "목표는 <b>" + fmtNum(tgt) + cfg.unit + "</b>입니다. 현재 값을 적으면 성장률을 계산해 드립니다.";
+      badge.innerHTML = "12월 목표는 <b>" + fmtNum(tgt) + cfg.unit + "</b>입니다. 현재 값을 적으면 매월 몇 %씩 성장해야 하는지 계산해 드립니다.";
       return;
     }
     if (tgt <= 0 && now > 0) {
-      badge.innerHTML = "120% 제안은 <b>" + fmtNum(now * 1.2) + cfg.unit + "</b>입니다. 목표 칸에 적어 성장률을 확인해 보세요.";
+      badge.innerHTML = cfg.compound
+        ? "매월 20% 기준 12월 목표는 <b>" + fmtNum(dec) + cfg.unit + "</b>입니다. ‘이 값 넣기’를 누르면 채워집니다."
+        : "120% 제안은 <b>" + fmtNum(dec) + cfg.unit + "</b>입니다. 목표 칸에 적어 성장률을 확인해 보세요.";
       return;
     }
 
-    var g = (tgt / now - 1) * 100;
-    if (g >= 19.95) {
+    if (!cfg.compound) {
+      var g1 = (tgt / now - 1) * 100;
+      if (g1 >= 19.95) {
+        badge.classList.add("is-ok");
+        badge.innerHTML = "✓ <b>" + fmtPct(g1) + " 성장</b> — 120% 기준(+20%)을 넘었습니다.";
+      } else {
+        badge.classList.add("is-warn");
+        badge.innerHTML = "▲ <b>" + fmtPct(g1) + " 성장</b> — 120% 기준(+20%)보다 " + fmtNum(20 - g1) + "p 낮습니다.";
+      }
+      return;
+    }
+
+    /* 매월 성장률 = (12월 목표 ÷ 이번 달)^(1/12) − 1 */
+    var gm = (Math.pow(tgt / now, 1 / GROWTH_MONTHS) - 1) * 100;
+    if (gm >= 19.9) {
       badge.classList.add("is-ok");
-      badge.innerHTML = "✓ <b>" + fmtPct(g) + " 성장</b> — 120% 기준(+20%)을 넘었습니다. 이대로면 12월 도착점에 닿습니다.";
+      badge.innerHTML = "✓ <b>매월 " + fmtPct(gm) + " 성장</b> — 매월 20% 기준을 넘었습니다. 이대로면 12월 도착점에 닿습니다.";
     } else {
       badge.classList.add("is-warn");
-      badge.innerHTML = "▲ <b>" + fmtPct(g) + " 성장</b> — 120% 기준(+20%)보다 " +
-        fmtNum(20 - g) + "p 낮습니다. 목표를 <b>" + fmtNum(now * 1.2) + cfg.unit +
-        "</b>로 올려 보세요.";
+      badge.innerHTML = "▲ <b>매월 " + fmtPct(gm) + " 성장</b> — 20%보다 " + fmtNum(20 - gm) +
+        "p 낮습니다. 12월 목표를 <b>" + fmtNum(dec) + cfg.unit + "</b>로 올려 보세요.";
     }
   }
 
   function updateMoney() {
     moneyBlock({
-      nowK: "s2_hp_now", targetK: "s2_hp_target", unit: "만 HP",
+      nowK: "s2_hp_now", targetK: "s2_hp_target", unit: "만 HP", compound: true,
       textEl: "#hpSugText", btnEl: '[data-fill120="s2_hp_target"]', badgeEl: "#hpBadge",
-      emptySuggest: "현재 월 HP를 적으면 120% 목표를 계산해 드립니다."
+      emptySuggest: "현재 월 HP를 적으면 매월 20%씩 12개월 목표를 계산해 드립니다.",
+      emptyBadge: "현재와 목표를 적으면 매월 성장률을 계산해 드립니다."
     });
     moneyBlock({
-      nowK: "s2_income_now", targetK: "s2_income", unit: "만 원",
+      nowK: "s2_income_now", targetK: "s2_income", unit: "만 원", compound: true,
       textEl: "#incomeSugText", btnEl: '[data-fill120="s2_income"]', badgeEl: "#incomeBadge",
-      emptySuggest: "현재 수입을 적으면 120% 목표를 함께 계산해 드립니다."
+      emptySuggest: "현재 수입을 적으면 매월 20%씩 12개월 목표를 함께 계산해 드립니다.",
+      emptyBadge: "현재와 목표를 적으면 매월 성장률을 계산해 드립니다."
     });
   }
 
   function updateQuarters() {
-    var tgt = num(data.s2_hp_target);
+    var dec = chainDec();
+    var fromNow = !(num(data.s2_hp_target) > 0) && dec > 0;
     var recap = $("#targetRecap");
     if (recap) {
-      recap.hidden = tgt <= 0;
+      recap.hidden = dec <= 0;
       var valEl = $("#recapHp");
-      if (valEl) valEl.textContent = tgt > 0 ? fmtNum(tgt) + "만 HP" : "—";
+      if (valEl) valEl.textContent = dec > 0 ? fmtNum(dec) + "만 HP" : "—";
+      var noteEl = $("#recapNote");
+      if (noteEl) {
+        noteEl.textContent = fromNow
+          ? "현재 월 HP에서 매월 20%씩 12개월 계산한 도착점입니다 · 제안값(수정 가능)"
+          : "이 도착점에서 매월 20%씩 거꾸로 내려온 제안값입니다 · 제안값(수정 가능)";
+      }
     }
     QUARTERS.forEach(function (q) {
       var box = $("#qsug" + q.n);
       if (!box) return;
       var textEl = box.querySelector(".qsug-text");
       var btn = box.querySelector(".chip");
-      if (tgt > 0) {
-        if (textEl) textEl.innerHTML = "제안 <b>" + fmtNum(tgt * q.pct / 100) + "만 HP</b> · 목표의 " + q.pct + "%";
+      if (dec > 0) {
+        if (textEl) textEl.innerHTML = "제안 <b>" + fmtNum(hpAtMonth(dec, q.endMonth)) + "만 HP</b> · " + q.endMonth + "월 말";
         if (btn) btn.hidden = false;
       } else {
         if (textEl) textEl.textContent = "제안값 —";
         if (btn) btn.hidden = true;
       }
     });
+  }
+
+  function renderMonthTable() {
+    var table = $("#monthTable");
+    if (!table) return;
+    var dec = chainDec();
+    var now = num(data.s2_hp_now);
+    var block = $("#monthBlock");
+    if (block) block.hidden = dec <= 0;
+    var note = $("#monthNote");
+    if (note) {
+      if (dec <= 0) note.textContent = "";
+      else if (now > 0 && num(data.s2_hp_target) <= 0) {
+        note.innerHTML = "이번 달(2026년 12월) <b>" + fmtNum(now) + "만 HP</b>에서 매월 20%씩 키운 값입니다.";
+      } else {
+        note.innerHTML = "12월 도착점 <b>" + fmtNum(dec) + "만 HP</b>에서 매월 20%씩 거꾸로 내려온 값입니다.";
+      }
+    }
+    if (dec <= 0) { table.innerHTML = ""; return; }
+    var rows = '<thead><tr><th scope="col">월</th><th scope="col">목표 HP</th><th scope="col">전월 대비</th></tr></thead><tbody>';
+    for (var m = 1; m <= 12; m++) {
+      rows += '<tr' + (m === 12 ? ' class="is-dest"' : "") + '><th scope="row">' + m + "월</th><td>" +
+        fmtNum(hpAtMonth(dec, m)) + '만</td><td class="mt-rate">+20%</td></tr>';
+    }
+    rows += "</tbody>";
+    table.innerHTML = rows;
+  }
+
+  /* 연간목표표 ‘나 (개인) > 총매출’을 매월 20% 제안값으로 채웁니다.
+     이미 적어 둔 값이 있으면 먼저 물어보고, 넣은 뒤에도 칸마다 고칠 수 있습니다. */
+  function fillYearTotals() {
+    var dec = chainDec();
+    var note = $("#fillYearNote");
+    if (dec <= 0) {
+      if (note) note.textContent = "STEP 2에 현재 월 HP나 12월 목표를 먼저 적어 주세요.";
+      return;
+    }
+    var pairs = [];
+    for (var m = 1; m <= 12; m++) {
+      pairs.push(["n_" + m + "_total", fmtNum(hpAtMonth(dec, m)) + "만"]);
+    }
+    var hasAny = pairs.some(function (p) { return raw(p[0]) !== ""; });
+    if (hasAny) {
+      var ok = window.confirm("이미 적어 둔 총매출 값이 있습니다.\n매월 20% 제안값으로 바꿀까요?");
+      if (!ok) return;
+    }
+    pairs.forEach(function (p) { data[p[0]] = p[1]; });
+    scheduleSave();
+    applyToDOM();
+    updateAll();
+    if (note) note.textContent = "매월 20% 기준 12개월 값을 총매출에 넣었습니다. 칸에서 직접 고칠 수 있습니다.";
+  }
+
+  /* 예전 ‘1년 120%’ 계산값을 매월 20% 기준으로 한 번만 옮깁니다.
+     예전 자동 계산값(현재 × 1.2)과 같은 때만 바꾸므로, 직접 적은 값은 건드리지 않습니다. */
+  function migrateOld120() {
+    if (data.mig20) return;
+    var changed = false;
+    [["s2_hp_now", "s2_hp_target"], ["s2_income_now", "s2_income"]].forEach(function (p) {
+      var now = num(data[p[0]]);
+      var tgt = num(data[p[1]]);
+      if (now > 0 && tgt > 0 &&
+          Math.abs(tgt - now * GROWTH) <= 0.51 &&
+          Math.abs(tgt - decFromNow(now)) > 0.51) {
+        data[p[1] + "_prev120"] = data[p[1]];
+        data[p[1]] = String(Math.round(decFromNow(now)));
+        changed = true;
+      }
+    });
+    data.mig20 = 1;
+    if (changed) {
+      var n = $("#migNote");
+      if (n) n.hidden = false;
+      saveNow();
+    }
   }
 
   function minLabel(mins) {
@@ -401,6 +522,7 @@
     updateReadback();
     updateMoney();
     updateQuarters();
+    renderMonthTable();
     updateStep5();
     updateOath();
     updateProgress();
@@ -445,7 +567,6 @@
 
   function bookStep12() {
     var hpNow = num(data.s2_hp_now), hpTgt = num(data.s2_hp_target);
-    var growth = (hpNow > 0 && hpTgt > 0) ? fmtPct((hpTgt / hpNow - 1) * 100) : "";
     var m = raw("s2_month") || "&nbsp;&nbsp;";
     var g = raw("s2_grade") || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
 
@@ -460,13 +581,16 @@
       "</tbody></table></section>" +
 
       '<section class="bk-sec">' +
-      '<h2 class="bk-h2">STEP 2. 2027년 12월 최종 도착점<span>(내 현재 능력의 120% 설정)</span></h2>' +
-      '<p class="bk-guide">‘유지’가 아닌 ‘성장’을 적으십시오. 평소보다 20% 더 뛰어야 닿을 수 있는 목표를 적습니다.</p>' +
+      '<h2 class="bk-h2">STEP 2. 2027년 12월 최종 도착점<span>(매월 20% 성장 · 전월 대비 ×1.2)</span></h2>' +
+      '<p class="bk-guide">‘유지’가 아닌 ‘성장’입니다. 매월 전월보다 20% 더(×1.2) 키워 12개월을 이어 가면, 12월에는 이번 달의 약 8.9배가 됩니다.</p>' +
       '<table class="bk-kv"><tbody>' +
       "<tr><th>2027년 목표 직급</th><td>2027년 " + m + "월 [ " + g + " ] 직급 달성 및 안정적 유지</td></tr>" +
       "<tr><th>목표 그룹 매출(HP)</th><td>2027년 12월 기준 월 " +
       (hpTgt > 0 ? '<span class="bk-val">' + fmtNum(hpTgt) + "</span>만 HP" : '<span class="bk-blank" style="min-width:4em"></span> 만 HP') +
-      " (현재 대비 " + (growth ? '<span class="bk-val">' + growth + "</span>" : '<span class="bk-blank" style="min-width:3em"></span>') + " 성장)</td></tr>" +
+      (hpNow > 0
+        ? "<br>이번 달 " + fmtNum(hpNow) + "만 HP에서 매월 +20%씩 12개월 (1월 " + fmtNum(hpNow * GROWTH) + "만 HP)"
+        : "<br>매월 전월 대비 +20%씩 12개월") +
+      "</td></tr>" +
       "<tr><th>목표 수입 및 보상</th><td>월 시스템 수입 " + vUnit("s2_income", 4, "만 원") +
       " / 2028년 비전 세미나(가족여행) 달성 [ " + mark("s2_seminar") + " ]</td></tr>" +
       "</tbody></table></section>";
@@ -499,8 +623,8 @@
         "<td>" + cell(raw("s4_q" + q.n + "_strategy")) + "</td></tr>";
     });
     return '<section class="bk-sec bk-sec--keep">' +
-      '<h2 class="bk-h2">STEP 4. 2027년 분기별 로드맵<span>(거꾸로 역산하기)</span></h2>' +
-      '<p class="bk-guide">12월의 도착점에서 거꾸로 계산해, 분기마다 어디까지 와 있어야 하는지 적습니다.</p>' +
+      '<h2 class="bk-h2">STEP 4. 2027년 분기별 로드맵<span>(12월에서 매월 20%씩 거꾸로 역산)</span></h2>' +
+      '<p class="bk-guide">12월의 도착점에서 매월 20%씩 거꾸로 계산해, 분기 말에 어디까지 와 있어야 하는지 적습니다.</p>' +
       '<table class="bk-table"><colgroup><col style="width:13%"><col style="width:12%"><col style="width:38%"><col style="width:37%"></colgroup>' +
       "<thead><tr><th>분기</th><th>기간</th><th>목표 핀(Pin) 및 매출(HP)</th><th>핵심 실행 전략 (비전파정, 아카데미, 53235 후원 등)</th></tr></thead>" +
       "<tbody>" + rows + "</tbody></table></section>";
@@ -523,7 +647,7 @@
       return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
     }).join("");
     return '<section class="bk-sec bk-sec--keep">' +
-      '<h2 class="bk-h2">STEP 5. 단기 행동 목표<span>: 120% 성장을 위한 나의 주간·일일 약속</span></h2>' +
+      '<h2 class="bk-h2">STEP 5. 단기 행동 목표<span>: 매월 20% 성장을 위한 나의 주간·일일 약속</span></h2>' +
       '<p class="bk-guide">큰 목표는 매일의 작은 약속으로만 닿습니다. 지킬 수 있는 숫자로 적었습니다.</p>' +
       '<table class="bk-table"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody>' +
       body + "</tbody></table></section>";
@@ -576,7 +700,7 @@
     return '<div class="bk-page bk-yearpage">' +
       '<p class="bk-kicker" style="margin-bottom:8px">2027년 연간목표표 · ' + who + "</p>" +
       yearHead() + rows + "</tbody></table>" +
-      '<p class="bk-guide" style="margin:6px 0 0">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출 / 세미나</p>' +
+      '<p class="bk-guide" style="margin:6px 0 0">레그별 월 목표 — 각 칸 위에서부터 직급 / 매출(만 HP) / 세미나 · 목표는 매월 20% 성장 기준</p>' +
       "</div>";
   }
 
@@ -710,7 +834,7 @@
         var now = num(data[nowK]);
         if (now > 0) {
           var tgtK = t.getAttribute("data-fill120");
-          var val = String(Math.round(now * 1.2 * 10) / 10);
+          var val = String(Math.round(decFromNow(now)));
           data[tgtK] = val;
           var input = $('[data-k="' + tgtK + '"]');
           if (input) input.value = val;
@@ -720,11 +844,11 @@
         return;
       }
       if (t.hasAttribute("data-fillq")) {
-        var pct = parseFloat(t.getAttribute("data-pct")) || 0;
-        var tgt = num(data.s2_hp_target);
-        if (tgt > 0) {
+        var endMonth = parseFloat(t.getAttribute("data-qend")) || 0;
+        var dec = chainDec();
+        if (dec > 0) {
           var key = t.getAttribute("data-fillq");
-          var text = "월 " + fmtNum(tgt * pct / 100) + "만 HP";
+          var text = "월 " + fmtNum(hpAtMonth(dec, endMonth)) + "만 HP";
           data[key] = text;
           var inp = $('[data-k="' + key + '"]');
           if (inp) inp.value = text;
@@ -765,6 +889,9 @@
         setTimeout(function () { copyBtn.textContent = "결단문 복사"; }, 2200);
       });
     });
+
+    var fillYearBtn = $("#fillYearTotal");
+    if (fillYearBtn) fillYearBtn.addEventListener("click", fillYearTotals);
 
     var pick = $("#legPick");
     if (pick) {
@@ -826,6 +953,7 @@
   buildQuarters();
   buildYear();
   load();
+  migrateOld120();
   applyToDOM();
   bind();
   updateAll();
