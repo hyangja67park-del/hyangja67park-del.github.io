@@ -6,7 +6,7 @@
 
 - 이름: 박향자
 - 활동명: 슈퍼에이저 지니
-- 홈페이지: https://hyangja67park-del.github.io/
+- [홈페이지](https://hyangja67park-del.github.io/)
 - 표어: 80세의 삶은 80세에 시작되지 않습니다
 - 책: 『80세 슈퍼에이저 프로젝트』 — 80세에도 내 발로 서 있기 위한 1년의 기록
 
@@ -28,9 +28,9 @@
 
 ## 공식 채널
 
-- 유튜브(음악 · 북극성): https://www.youtube.com/channel/UCisz5hIsGj5ruIjsESwlMDA
-- 유튜브(영상): https://www.youtube.com/channel/UCxgC5XxEXJVwaZNehaJbLpw
-- 온기웹 스튜디오: https://hyangja67park-del.github.io/ongi-web/
+- [유튜브 · 음악 채널 북극성](https://www.youtube.com/channel/UCisz5hIsGj5ruIjsESwlMDA)
+- [유튜브 · 영상 채널](https://www.youtube.com/channel/UCxgC5XxEXJVwaZNehaJbLpw)
+- [온기웹 스튜디오](https://hyangja67park-del.github.io/ongi-web/)
 
 ## 주요 페이지
 
