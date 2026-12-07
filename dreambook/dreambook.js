@@ -1318,7 +1318,7 @@
         syncSetState("connected");
         if (!fields) {
           /* 서버가 비어 있으면 이 기기 내용을 처음 한 번 올려 둡니다. */
-          var hasLocal = Object.keys(data).some(function (k) { return isFilled(k); });
+          var hasLocal = fieldKeysOf(data).some(function (k) { return isFilled(k); });
           if (hasLocal) {
             if (!(updatedAt > 0)) updatedAt = Date.now();
             syncBusy = false;
@@ -1436,7 +1436,7 @@
         fileNote("❌ 백업 파일에 담긴 칸이 없습니다.");
         return;
       }
-      var filled = Object.keys(data).filter(function (k) { return isFilled(k); }).length;
+      var filled = fieldKeysOf(data).filter(function (k) { return isFilled(k); }).length;
       if (filled > 0) {
         var ok = window.confirm("이 기기에 작성 중인 내용이 있습니다.\n백업 파일 내용으로 바꿀까요?\n\n(지금 내용은 이 기기 안에 한 벌 남겨 둡니다.)");
         if (!ok) { fileNote("불러오기를 취소했습니다."); return; }
