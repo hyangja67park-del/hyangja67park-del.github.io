@@ -1765,11 +1765,19 @@
     });
 
     var resetBtn = $("#resetBtn");    if (resetBtn) resetBtn.addEventListener("click", function () {
-      var ok = window.confirm("이 기기에 저장된 드림북 작성 내용을 모두 지웁니다.\n지우면 되돌릴 수 없습니다. 계속할까요?");
+      var ask = "이 기기에 저장된 드림북 작성 내용을 모두 지웁니다.\n지우면 되돌릴 수 없습니다. 계속할까요?";
+      if (syncUrl) ask += "\n\n☁️ 기기 연동도 함께 끊깁니다. (구글 시트에 저장된 내용은 그대로 남습니다)";
+      var ok = window.confirm(ask);
       if (!ok) return;
+      clearTimeout(syncTimer);
+      syncTimer = null;
+      syncUrl = "";
       try {
         localStorage.removeItem(KEY);
         localStorage.removeItem(KEY_UI);
+        localStorage.removeItem(KEY_SYNC_URL);
+        localStorage.removeItem(KEY_SYNC_META);
+        localStorage.removeItem(KEY_ROLLBACK);
       } catch (e) { /* 무시 */ }
       window.location.reload();
     });
