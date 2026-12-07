@@ -16,6 +16,7 @@
 
   var data = {};
   var savedAt = 0;
+  var updatedAt = 0;   /* 연동할 때 ‘어느 기기가 더 최근인지’ 가르는 값 */
   var saveTimer = null;
 
   var LEGS = [
@@ -424,6 +425,7 @@
         Object.keys(o.fields).forEach(function (k) { data[k] = o.fields[k]; });
       }
       if (o && o.savedAt) savedAt = o.savedAt;
+      if (o && o.updatedAt) updatedAt = o.updatedAt;
     } catch (e) { /* 저장이 막힌 브라우저 */ }
   }
 
@@ -460,6 +462,7 @@
 
   function scheduleSave() {
     setStatus("saving");
+    updatedAt = Date.now();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveNow, 400);
   }
@@ -469,8 +472,9 @@
     saveTimer = null;
     try {
       savedAt = Date.now();
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, fields: data, savedAt: savedAt }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, fields: data, savedAt: savedAt, updatedAt: updatedAt }));
       setStatus("saved");
+      syncQueue();
     } catch (e) {
       setStatus("error");
     }
@@ -1125,6 +1129,408 @@
     return ok;
   }
 
+  /* ── ☁️ 기기 연동 (파일 백업 · 내 구글 시트 자동 동기화) ─────────────── */
+  var KEY_SYNC_URL = "dreambook_sync_url";
+  var KEY_SYNC_META = "dreambook_sync_meta";
+  var KEY_ROLLBACK = "dreambook2027_v1.before_sync";
+  var SYNC_WAIT = 1500;
+
+  var syncUrl = "";
+  var syncState = "idle";     /* idle · syncing · connected · offline */
+  var syncLastAt = 0;
+  var syncPushedAt = 0;
+  var syncTimer = null;
+  var syncBusy = false;
+  var syncPending = false;
+
+  function timeStamp(ts) {
+    if (!(ts > 0)) return "—";
+    var d = new Date(ts);
+    var n = new Date();
+    var same = d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    return same ? timeLabel(ts) : (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + timeLabel(ts);
+  }
+
+  function syncSaveMeta() {
+    try {
+      localStorage.setItem(KEY_SYNC_META, JSON.stringify({ lastAt: syncLastAt, pushedAt: syncPushedAt }));
+    } catch (e) { /* 무시 */ }
+  }
+
+  function syncSetState(s) {
+    syncState = s;
+    syncPaint();
+  }
+
+  function syncMsg(text) {
+    var el = $("#syncMsg");
+    if (el) el.textContent = text || "";
+  }
+  function fileNote(text) {
+    var el = $("#syncFileNote");
+    if (el) el.textContent = text || "";
+  }
+
+  function syncPaint() {
+    var st = syncUrl ? syncState : "off";
+    var pill = $("#syncPill");
+    var ptext = $("#syncPillText");
+    if (pill) {
+      pill.dataset.state = st;
+      pill.title = syncUrl
+        ? "기기 연동 · " + (syncState === "connected"
+            ? "연결됨 (마지막 동기화 " + timeStamp(syncLastAt) + ")"
+            : syncState === "syncing" ? "동기화 중"
+            : syncState === "offline" ? "오프라인" : "연결됨")
+        : "노트북·모바일 기기 연동";
+    }
+    if (ptext) {
+      if (!syncUrl) ptext.textContent = "기기 연동";
+      else if (syncState === "syncing") ptext.textContent = "동기화 중…";
+      else if (syncState === "offline") ptext.textContent = "오프라인";
+      else if (syncState === "connected") ptext.textContent = "연결됨 · " + timeStamp(syncLastAt);
+      else ptext.textContent = "기기 연동";
+    }
+
+    var line = $("#syncStatus");
+    if (line) {
+      line.dataset.state = st;
+      if (!syncUrl) {
+        line.textContent = "아직 연동하지 않았습니다 · 이 기기에만 저장되고 있습니다.";
+      } else if (syncState === "syncing") {
+        line.textContent = "동기화 중…";
+      } else if (syncState === "offline") {
+        line.textContent = "⚠ 오프라인 · 인터넷이 닿으면 자동으로 다시 저장합니다.";
+      } else {
+        line.innerHTML = "✓ 연결됨 · 마지막 동기화 <b>" + timeStamp(syncLastAt) + "</b>";
+      }
+    }
+
+    var nowBtn = $("#syncNow");
+    if (nowBtn) nowBtn.disabled = !syncUrl;
+    var dis = $("#syncDisconnect");
+    if (dis) dis.hidden = !syncUrl;
+    var urlInp = $("#syncUrl");
+    if (urlInp && document.activeElement !== urlInp) urlInp.value = syncUrl;
+  }
+
+  /* 이 기기의 내용을 구글 시트로 올립니다. */
+  function syncPush(note, keepalive) {
+    if (!syncUrl) return;
+    var at = updatedAt;
+    if (!(at > 0)) return;
+    if (at <= syncPushedAt) return;
+    if (syncBusy) { syncPending = true; return; }
+    clearTimeout(syncTimer);
+    syncTimer = null;
+    syncSetState("syncing");
+    var body = JSON.stringify({ v: 1, updatedAt: at, savedAt: savedAt || at, fields: data });
+    fetch(syncUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body,
+      redirect: "follow",
+      cache: "no-store",
+      keepalive: !!keepalive
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      syncPushedAt = at;
+      syncLastAt = Date.now();
+      syncSaveMeta();
+      syncSetState("connected");
+      if (note) syncMsg(note);
+    }).catch(function () {
+      syncSetState("offline");
+      syncMsg("구글 시트에 저장하지 못했습니다. 인터넷 연결과 배포 상태(액세스: 모든 사용자)를 확인해 주세요.");
+    });
+  }
+
+  /* 입력이 멈추고 1.5초 뒤에 자동 저장합니다. */
+  function syncQueue() {
+    if (!syncUrl) return;
+    if (!(updatedAt > syncPushedAt)) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      syncTimer = null;
+      syncPush();
+    }, SYNC_WAIT);
+  }
+
+  /* 창을 닫을 때 밀린 저장을 보냅니다. */
+  function syncFlush() {
+    if (!syncUrl || !syncTimer) return;
+    syncPush(null, true);
+  }
+
+  function syncFinish() {
+    syncBusy = false;
+    if (syncPending) {
+      syncPending = false;
+      setTimeout(function () { syncPush(); }, 250);
+    }
+  }
+
+  /* 구글 시트의 최신본을 확인해, 더 새로우면 이 기기에 반영합니다. */
+  function syncPull(manual) {
+    if (!syncUrl) {
+      if (manual) syncMsg("웹 앱 URL을 먼저 저장해 주세요.");
+      return;
+    }
+    if (syncBusy) {
+      if (manual) syncMsg("지금 동기화 중입니다…");
+      return;
+    }
+    if (saveTimer) saveNow();
+    syncBusy = true;
+    syncSetState("syncing");
+    if (manual) syncMsg("동기화 중…");
+
+    var url = syncUrl + (syncUrl.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+    fetch(url, { method: "GET", cache: "no-store", redirect: "follow" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var o = null;
+        try { o = JSON.parse(text); } catch (e) { o = null; }
+        if (!o || typeof o !== "object") throw new Error("bad response");
+        var fields = (o.fields && typeof o.fields === "object") ? o.fields : null;
+        var rAt = fields ? num(o.updatedAt) : 0;
+
+        if (fields && rAt > (updatedAt || 0) + 1000) {
+          applyFields(fields, rAt);
+          syncLastAt = Date.now();
+          syncSaveMeta();
+          syncSetState("connected");
+          syncMsg("✓ 다른 기기에서 저장한 최신 내용을 불러왔습니다 · " + timeStamp(rAt));
+          syncFinish();
+          return;
+        }
+        if (updatedAt > rAt) {
+          syncBusy = false;
+          if (manual) syncMsg("이 기기 내용이 더 새롭습니다. 구글 시트로 올리는 중…");
+          syncPush(manual ? "✓ 이 기기 내용을 구글 시트에 올렸습니다 · " + timeStamp(updatedAt) : null);
+          return;
+        }
+        syncLastAt = Date.now();
+        syncSaveMeta();
+        syncSetState("connected");
+        if (!fields) {
+          /* 서버가 비어 있으면 이 기기 내용을 처음 한 번 올려 둡니다. */
+          var hasLocal = Object.keys(data).some(function (k) { return isFilled(k); });
+          if (hasLocal) {
+            if (!(updatedAt > 0)) updatedAt = Date.now();
+            syncBusy = false;
+            syncPush(manual ? "✓ 이 기기 내용을 구글 시트에 올렸습니다 · " + timeStamp(updatedAt) : null);
+            return;
+          }
+        }
+        if (manual) syncMsg(fields ? "✓ 이미 최신 상태입니다 · " + timeStamp(syncLastAt) : "서버가 비어 있습니다. 이 기기에서 칸을 고치면 자동으로 올라갑니다.");
+        syncFinish();
+      })
+      .catch(function () {
+        syncSetState("offline");
+        syncMsg("구글 시트에 연결하지 못했습니다. 인터넷 연결과 웹 앱 URL·배포 상태를 확인해 주세요.");
+        syncFinish();
+      });
+  }
+
+  /* 받은 내용으로 이 기기를 바꿉니다. (바꾸기 전 내용은 한 벌 남겨 둡니다) */
+  function applyFields(fields, at) {
+    try {
+      localStorage.setItem(KEY_ROLLBACK, JSON.stringify({
+        fields: data, savedAt: savedAt, updatedAt: updatedAt, at: Date.now()
+      }));
+    } catch (e) { /* 무시 */ }
+    data = {};
+    Object.keys(fields).forEach(function (k) { data[k] = fields[k]; });
+    updatedAt = at;
+    savedAt = at;
+    syncPushedAt = at;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, fields: data, savedAt: savedAt, updatedAt: updatedAt }));
+    } catch (e) { /* 무시 */ }
+    paintFromData();
+  }
+
+  function paintFromData() {
+    $$("[data-k]").forEach(function (el) {
+      var k = el.getAttribute("data-k");
+      if (el.classList && el.classList.contains("mt-in--t")) return;
+      if (el.type === "checkbox") { el.checked = !!data[k]; return; }
+      el.value = (k in data) ? data[k] : "";
+    });
+    updateAll();
+    renderLegMap();
+    if (cur === SCREENS.length - 1) renderBook();
+    syncPaint();
+  }
+
+  /* ── ① 파일로 백업 / 불러오기 ─────────────────────────────────────── */
+  function stampForFile(ts) {
+    var d = new Date(ts);
+    function p(x) { return ("0" + x).slice(-2); }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function syncExport() {
+    if (saveTimer) saveNow();
+    var nowTs = Date.now();
+    var payload = {
+      app: "2027 드림북 빌더",
+      kind: "dreambook-backup",
+      v: 1,
+      exportedAt: new Date(nowTs).toISOString(),
+      updatedAt: updatedAt || savedAt || nowTs,
+      savedAt: savedAt || nowTs,
+      fields: data
+    };
+    var text = JSON.stringify(payload, null, 2);
+    var name = "dreambook2027-" + stampForFile(nowTs) + ".json";
+    try {
+      var blob = new Blob([text], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(a.href); } catch (e) { /* 무시 */ }
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 2000);
+      fileNote("📤 백업 파일을 내려받았습니다 · " + name + " · 저장된 칸 " + Object.keys(data).length + "개");
+    } catch (e) {
+      fileNote("내려받기가 막혔습니다. 브라우저 설정에서 다운로드를 허용해 주세요.");
+    }
+  }
+
+  function fieldKeysOf(o) {
+    return Object.keys(o).filter(function (k) {
+      return /^(i_|s1_|s2_|s3_|s4_|s5_|s6_|y_\d|n_\d|m_\d|vd_)/.test(k);
+    });
+  }
+
+  function syncImportFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onerror = function () { fileNote("파일을 읽지 못했습니다. 다른 파일로 다시 해 보세요."); };
+    reader.onload = function () {
+      var o = null;
+      try { o = JSON.parse(String(reader.result)); } catch (e) { o = null; }
+      if (!o || typeof o !== "object" || Array.isArray(o)) {
+        fileNote("❌ 드림북 백업 파일이 아닙니다. .json 파일을 골라 주세요.");
+        return;
+      }
+      var fields = null;
+      if (o.fields && typeof o.fields === "object") fields = o.fields;
+      else if (o.dreambook && o.dreambook.fields && typeof o.dreambook.fields === "object") fields = o.dreambook.fields;
+      else if (fieldKeysOf(o).length >= 3) fields = o;
+      if (!fields) {
+        fileNote("❌ 이 파일에서 드림북 칸을 찾지 못했습니다.");
+        return;
+      }
+      var keys = fieldKeysOf(fields);
+      if (!keys.length) {
+        fileNote("❌ 백업 파일에 담긴 칸이 없습니다.");
+        return;
+      }
+      var filled = Object.keys(data).filter(function (k) { return isFilled(k); }).length;
+      if (filled > 0) {
+        var ok = window.confirm("이 기기에 작성 중인 내용이 있습니다.\n백업 파일 내용으로 바꿀까요?\n\n(지금 내용은 이 기기 안에 한 벌 남겨 둡니다.)");
+        if (!ok) { fileNote("불러오기를 취소했습니다."); return; }
+      }
+      applyFields(fields, Date.now());
+      syncPushedAt = 0;           /* 불러온 내용은 다른 기기로도 올립니다 */
+      syncSaveMeta();
+      syncQueue();
+      var vdMonths = 0;
+      ["base", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].forEach(function (m) {
+        for (var n = 1; n <= 7; n++) {
+          var s = fields["vd_" + m + "_" + n];
+          if (s && s !== "[]") { vdMonths++; break; }
+        }
+      });
+      fileNote("✓ 백업 파일을 불러왔습니다 · 칸 " + keys.length + "개" +
+        (vdMonths ? " · 가상 레그도 " + vdMonths + "개월분" : ""));
+    };
+    reader.readAsText(file);
+  }
+
+  /* ── ② 웹 앱 URL 저장 · 동기화 · 해제 ───────────────────────────────── */
+  function syncSaveUrl() {
+    var inp = $("#syncUrl");
+    var v = String(inp ? inp.value : "").trim();
+    if (!v) { syncMsg("웹 앱 URL을 붙여넣어 주세요."); return; }
+    if (!/^https:\/\/\S+\/exec(\?\S*)?$/.test(v)) {
+      syncMsg("https://script.google.com/macros/s/…/exec 형태의 주소를 넣어 주세요.");
+      return;
+    }
+    syncUrl = v;
+    try { localStorage.setItem(KEY_SYNC_URL, v); } catch (e) { /* 무시 */ }
+    syncPushedAt = 0;
+    syncLastAt = 0;
+    syncSaveMeta();
+    syncSetState("syncing");
+    syncMsg("저장했습니다. 구글 시트와 맞춰 보는 중…");
+    syncPull(true);
+  }
+
+  function syncDisconnect() {
+    var ok = window.confirm("기기 연동을 끊을까요?\n이 기기의 작성 내용은 그대로 남고, 더 이상 구글 시트로 자동 저장·불러오기를 하지 않습니다.");
+    if (!ok) return;
+    syncUrl = "";
+    syncLastAt = 0;
+    syncPushedAt = 0;
+    try {
+      localStorage.removeItem(KEY_SYNC_URL);
+      localStorage.removeItem(KEY_SYNC_META);
+    } catch (e) { /* 무시 */ }
+    var inp = $("#syncUrl");
+    if (inp) inp.value = "";
+    clearTimeout(syncTimer);
+    syncTimer = null;
+    syncSetState("idle");
+    syncMsg("연동을 끊었습니다. 이 기기에만 저장합니다.");
+  }
+
+  function syncOpen() {
+    var m = $("#syncModal");
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add("sync-open");
+    syncPaint();
+    var x = m.querySelector(".sync-x");
+    if (x) x.focus();
+  }
+
+  function syncClose() {
+    var m = $("#syncModal");
+    if (!m) return;
+    m.hidden = true;
+    document.body.classList.remove("sync-open");
+    var pill = $("#syncPill");
+    if (pill) pill.focus();
+  }
+
+  function syncInit() {
+    try { syncUrl = String(localStorage.getItem(KEY_SYNC_URL) || "").trim(); } catch (e) { syncUrl = ""; }
+    var meta = null;
+    try { meta = JSON.parse(localStorage.getItem(KEY_SYNC_META) || "null"); } catch (e) { meta = null; }
+    if (meta) {
+      syncLastAt = num(meta.lastAt);
+      syncPushedAt = num(meta.pushedAt);
+    }
+    var inp = $("#syncUrl");
+    if (inp) inp.value = syncUrl;
+    syncPaint();
+    if (syncUrl) {
+      syncSetState("syncing");
+      setTimeout(function () { syncPull(false); }, 700);
+    }
+  }
+
   /* ── 이벤트 ────────────────────────────────────────────────────────── */
   function bind() {
     document.addEventListener("input", function (e) {
@@ -1368,9 +1774,76 @@
       window.location.reload();
     });
 
-    window.addEventListener("pagehide", function () { if (saveTimer) saveNow(); });
+    window.addEventListener("pagehide", function () { if (saveTimer) saveNow(); syncFlush(); });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && saveTimer) saveNow();
+      if (document.hidden) syncFlush();
+    });
+  }
+
+  /* ── 기기 연동 창 이벤트 ─────────────────────────────────────────────── */
+  function syncBind() {
+    var pill = $("#syncPill");
+    if (pill) pill.addEventListener("click", syncOpen);
+
+    $$("[data-sync-close]").forEach(function (el) {
+      el.addEventListener("click", syncClose);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var m = $("#syncModal");
+      if (m && !m.hidden) syncClose();
+    });
+
+    var ex = $("#syncExport");
+    if (ex) ex.addEventListener("click", syncExport);
+
+    var imBtn = $("#syncImportBtn");
+    var imFile = $("#syncImportFile");
+    if (imBtn && imFile) {
+      imBtn.addEventListener("click", function () { fileNote(""); imFile.click(); });
+      imFile.addEventListener("change", function () {
+        var f = imFile.files && imFile.files[0];
+        if (f) syncImportFile(f);
+        imFile.value = "";
+      });
+    }
+
+    var saveBtn = $("#syncSaveUrl");
+    if (saveBtn) saveBtn.addEventListener("click", syncSaveUrl);
+
+    var urlInp = $("#syncUrl");
+    if (urlInp) urlInp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); syncSaveUrl(); }
+    });
+
+    var nowBtn = $("#syncNow");
+    if (nowBtn) nowBtn.addEventListener("click", function () {
+      if (saveTimer) saveNow();
+      syncPull(true);
+    });
+
+    var dis = $("#syncDisconnect");
+    if (dis) dis.addEventListener("click", syncDisconnect);
+
+    var codeEl = $("#syncCode");
+    var copyBtn = $("#syncCopyCode");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      var src = codeEl ? codeEl.value : "";
+      copyText(src).then(function (ok) {
+        copyBtn.textContent = ok ? "복사됨 ✓" : "길게 눌러 전체 선택";
+        if (ok) syncMsg("Code.gs를 복사했습니다. Apps Script 편집기에 붙여넣으세요.");
+        setTimeout(function () { copyBtn.textContent = "복사"; }, 2200);
+      });
+    });
+
+    window.addEventListener("online", function () {
+      if (!syncUrl) return;
+      if (syncState === "offline") syncPull(false);
+    });
+    window.addEventListener("offline", function () {
+      if (syncUrl) syncSetState("offline");
     });
   }
 
@@ -1416,4 +1889,6 @@
   renderLegMap();
   setStatus(savedAt ? "saved" : "idle");
   restoreUI();
+  syncBind();
+  syncInit();
 })();

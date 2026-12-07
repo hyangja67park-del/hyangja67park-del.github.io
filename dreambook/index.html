@@ -14,7 +14,7 @@
 <meta name="application-name" content="2027 드림북">
 <title>2027 드림북 빌더 · 두 번째 인생을 여는 나침반</title>
 <meta name="description" content="하이리빙 우리 그룹 2026년 12월 5일 포커스데이 특별 워크숍 — 2027년 연간 목표 설계 워크시트를 스마트폰에서 채우고, 인쇄용 드림북으로 만드는 도구.">
-<link rel="stylesheet" href="dreambook.css?v=16">
+<link rel="stylesheet" href="dreambook.css?v=17">
 <link rel="stylesheet" href="pwa-install.css?v=3">
 </head>
 <body>
@@ -36,6 +36,7 @@
     <div class="topbar-row topbar-prog">
       <span class="prog-label">완성도 <b id="progPct">0%</b> <span class="prog-count" id="progCount">0/38칸</span></span>
       <span class="track" aria-hidden="true"><i id="progFill"></i></span>
+      <button type="button" class="sync-pill" id="syncPill" data-state="off" aria-haspopup="dialog" aria-controls="syncModal" title="노트북·모바일 기기 연동"><span class="sync-dot" aria-hidden="true"></span><span id="syncPillText">기기 연동</span></button>
     </div>
   </header>
 
@@ -61,7 +62,7 @@
       <p class="subtitle">연간 목표 설계 워크시트</p>
       <blockquote class="quote">“목표가 없으면 생각이 많아져 주변인이 되고, 목표가 있으면 행동이 많아져 주인공이 된다.”</blockquote>
 
-      <p class="privacy"><span aria-hidden="true">🔒</span> 작성한 내용은 이 기기 브라우저에만 저장됩니다 · 서버로 전송되지 않습니다</p>
+      <p class="privacy"><span aria-hidden="true">🔒</span> 작성한 내용은 이 기기 브라우저에만 저장됩니다 · ‘기기 연동’을 켠 사람만 자기 구글 시트로 옮깁니다</p>
 
       <button type="button" class="btn gold big block" id="startBtn">시작하기 <span aria-hidden="true">→</span></button>
 
@@ -90,6 +91,7 @@
           <li>마지막에 <b>[드림북 만들기]</b>를 누르면 표지부터 결단문까지 한 권으로 인쇄·PDF 저장됩니다.</li>
         </ol>
         <p class="howto-note">같은 링크를 팀원에게 보내면, 각자 자기 휴대폰에서 자기 드림북을 만듭니다. 서로의 내용은 보이지 않습니다.</p>
+        <p class="howto-note">노트북과 휴대폰을 함께 쓰려면 위 <b>☁️ 기기 연동</b>을 누르세요. <b>파일로 백업(.json)</b>하거나 <b>내 구글 시트</b>로 자동 연동할 수 있습니다.</p>
       </div>
     </section>
 
@@ -348,7 +350,114 @@
 
 </div>
 
-<script src="dreambook.js?v=16"></script>
+<!-- ── ☁️ 기기 연동 (노트북 ↔ 모바일) ─────────────────────────── -->
+<div class="sync-modal" id="syncModal" hidden>
+  <div class="sync-backdrop" data-sync-close aria-hidden="true"></div>
+  <div class="sync-sheet" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="sync-head">
+      <h2 class="sync-title" id="syncTitle">☁️ 기기 연동</h2>
+      <button type="button" class="sync-x" data-sync-close aria-label="연동 창 닫기">✕</button>
+    </div>
+    <p class="sync-status-line" id="syncStatus" data-state="off" aria-live="polite">아직 연동하지 않았습니다 · 이 기기에만 저장되고 있습니다.</p>
+
+    <section class="sync-block">
+      <h3 class="sync-h3">① 파일로 옮기기 <span class="sync-tag">설정 없이 10초</span></h3>
+      <p class="sync-desc">휴대폰에서 내려받은 파일을 노트북에서 그대로 열 수 있습니다. STEP 1~6, 연간목표표(7레그+사이드), 가상 레그도까지 <b>모든 칸</b>이 담깁니다.</p>
+      <div class="sync-btns">
+        <button type="button" class="btn sync-btn" id="syncExport">📤 파일로 백업(.json)</button>
+        <button type="button" class="btn sync-btn" id="syncImportBtn">📥 백업 파일 불러오기</button>
+      </div>
+      <input type="file" id="syncImportFile" accept=".json,application/json" hidden>
+      <p class="sync-note" id="syncFileNote" aria-live="polite"></p>
+    </section>
+
+    <section class="sync-block">
+      <h3 class="sync-h3">② 내 구글 시트로 자동 연동 <span class="sync-tag">노트북 ↔ 모바일 자동</span></h3>
+      <p class="sync-desc">내 구글 계정의 시트 하나를 ‘서류함’처럼 씁니다. 한 번만 설정하면 칸을 고칠 때마다 자동으로 저장되고, 다른 기기에서 열면 최신 내용을 불러옵니다.</p>
+      <ol class="sync-steps">
+        <li>구글 드라이브에서 <b>새 스프레드시트</b>를 만들고, 위 메뉴 <b>확장 프로그램 → Apps Script</b>를 엽니다.</li>
+        <li>아래 코드를 <b>복사</b>해 편집기 내용을 모두 지우고 붙여넣습니다. 오른쪽 위 <b>배포 → 새 배포</b>에서 유형 <b>웹 앱</b>, 실행 <b>나</b>, 액세스 <b>모든 사용자</b>로 배포합니다.</li>
+        <li>나오는 <b>웹 앱 URL</b>(…/exec)을 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다.</li>
+      </ol>
+      <div class="sync-code">
+        <div class="sync-code-bar"><span>Code.gs <span class="sync-code-hint">(그대로 붙여넣기)</span></span><button type="button" class="chip" id="syncCopyCode">복사</button></div>
+        <textarea class="sync-code-ta" id="syncCode" readonly rows="12" spellcheck="false" aria-label="Apps Script 코드">/* 2027 드림북 — 기기 연동 웹 앱 (Google Apps Script)
+   ① 구글 드라이브에서 새 스프레드시트를 만들고 [확장 프로그램 → Apps Script]를 엽니다.
+   ② 이 코드를 모두 붙여넣고 저장합니다. (편집기의 기존 내용은 지우세요)
+   ③ [배포 → 새 배포] → 유형 '웹 앱' · 실행 '나' · 액세스 '모든 사용자' → [배포]
+   ④ 나오는 웹 앱 URL(.../exec)을 드림북 [☁️ 기기 연동] 칸에 붙여넣습니다.
+   ※ 만들어진 'dreambook' 시트는 지우거나 고치지 마세요. */
+
+var SHEET_NAME = 'dreambook';
+var CHUNK = 40000;
+
+function doGet() {
+  var state = readState_();
+  if (!state) return out_({ ok: true, empty: true });
+  return out_(state);
+}
+
+function doPost(e) {
+  var body = {};
+  try {
+    body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  } catch (err) {
+    return out_({ ok: false, error: 'JSON을 읽지 못했습니다.' });
+  }
+  var fields = body.fields;
+  if (!fields || typeof fields !== 'object') fields = body;
+  if (!fields || typeof fields !== 'object') return out_({ ok: false, error: 'fields 없음' });
+  var at = Number(body.updatedAt) || Date.now();
+  writeState_({ v: 1, updatedAt: at, savedAt: at, fields: fields });
+  return out_({ ok: true, updatedAt: at, savedAt: at });
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function sheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  return sh;
+}
+
+function readState_() {
+  var sh = sheet_();
+  var last = sh.getLastRow();
+  if (last &lt; 1) return null;
+  var vals = sh.getRange(1, 1, last, 1).getValues();
+  var txt = '';
+  for (var i = 0; i &lt; vals.length; i++) txt += String(vals[i][0] || '');
+  if (!txt) return null;
+  try { return JSON.parse(txt); } catch (err) { return null; }
+}
+
+function writeState_(state) {
+  var sh = sheet_();
+  var txt = JSON.stringify(state);
+  var rows = [];
+  for (var i = 0; i &lt; txt.length; i += CHUNK) rows.push([txt.slice(i, i + CHUNK)]);
+  sh.clearContents();
+  sh.getRange(1, 1, rows.length, 1).setValues(rows);
+}</textarea>
+      </div>
+      <label class="f"><span class="fl">내 웹 앱 URL</span>
+        <input class="input" id="syncUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <div class="sync-btns">
+        <button type="button" class="btn gold sync-btn" id="syncSaveUrl">저장</button>
+        <button type="button" class="btn sync-btn" id="syncNow" disabled>지금 동기화</button>
+        <button type="button" class="linkish danger" id="syncDisconnect" hidden>연동 해제</button>
+      </div>
+      <p class="sync-note" id="syncMsg" aria-live="polite"></p>
+      <p class="sync-privacy">🔒 <b>연동 URL을 넣지 않으면</b> 지금처럼 각자 기기에만 저장됩니다. 넣은 사람만 자기 구글 시트로 노트북·모바일을 함께 씁니다 · 팀원끼리 내용이 섞이지 않습니다.</p>
+    </section>
+  </div>
+</div>
+
+<script src="dreambook.js?v=17"></script>
 <script src="pwa-install.js?v=2" defer></script>
 </body>
 </html>
