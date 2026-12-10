@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hyangja67park-del.github.io/ssangsong-strawberry/sitemap.xml

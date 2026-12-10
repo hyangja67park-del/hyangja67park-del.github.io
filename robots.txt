@@ -8,3 +8,4 @@ Disallow: /ai-product-studio/
 
 Sitemap: https://hyangja67park-del.github.io/sitemap.xml
 Sitemap: https://hyangja67park-del.github.io/green-kihoek/sitemap.xml
+Sitemap: https://hyangja67park-del.github.io/ssangsong-strawberry/sitemap.xml
