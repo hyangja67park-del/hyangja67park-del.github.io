@@ -1178,36 +1178,36 @@
   .ev-tag.t-key{color:#0B2A20;background:var(--gold-light);border-color:var(--gold-light);font-weight:800}
 
   /* 줌 세미나 · 해외여행 두 칸 */
-  .duo{display:grid;gap:11px;margin:12px 0 20px}
-  @media (min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:14px}}
-  .duo-col{
+  .cal-split{display:grid;gap:11px;margin:12px 0 20px}
+  @media (min-width:760px){.cal-split{grid-template-columns:1fr 1fr;gap:14px}}
+  .cal-split-col{
     border:1px solid rgba(255,255,255,.16);border-radius:14px;
     background:rgba(255,255,255,.045);padding:14px 15px 13px;min-width:0;
   }
-  .duo-col.is-trip{border-color:rgba(232,93,26,.42);background:rgba(232,93,26,.1)}
-  .duo-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .duo-hd span{font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
-  .duo-hd b{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
-  .duo-hd i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.45);margin-left:auto;white-space:nowrap}
-  .duo-list{margin-top:9px}
-  .duo-list li{
+  .cal-split-col.is-trip{border-color:rgba(232,93,26,.42);background:rgba(232,93,26,.1)}
+  .cal-split-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .cal-split-hd span{font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .cal-split-hd b{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
+  .cal-split-hd i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.45);margin-left:auto;white-space:nowrap}
+  .cal-split-list{margin-top:9px}
+  .cal-split-list li{
     display:grid;grid-template-columns:64px minmax(0,1fr);gap:9px;align-items:baseline;
     padding:7px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;
   }
-  .duo-list li:first-child{border-top:0}
-  .duo-list .dd{font-family:var(--serif);font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
-  .duo-list .dn{color:rgba(255,255,255,.62);line-height:1.6;font-size:11.5px}
-  .duo-list .dn b{color:rgba(255,255,255,.92);font-weight:600}
-  .duo-list .pair{
+  .cal-split-list li:first-child{border-top:0}
+  .cal-split-list .dd{font-family:var(--serif);font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+  .cal-split-list .dn{color:rgba(255,255,255,.62);line-height:1.6;font-size:11.5px}
+  .cal-split-list .dn b{color:rgba(255,255,255,.92);font-weight:600}
+  .cal-split-list .pair{
     display:inline-block;margin-left:5px;font-size:9.5px;font-weight:700;letter-spacing:.02em;
     color:#2A1204;background:rgba(255,255,255,.6);border-radius:999px;padding:1px 6px;
     vertical-align:1px;white-space:nowrap;
   }
-  .duo-note{
+  .cal-split-note{
     margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.14);
     font-size:11px;line-height:1.65;color:rgba(255,255,255,.48);
   }
-  .duo-note b{color:var(--gold-light);font-weight:600}
+  .cal-split-note b{color:var(--gold-light);font-weight:600}
 
   /* ============ 준비 중 ============ */
   .todo{display:grid;gap:10px}
@@ -2622,12 +2622,12 @@
         <button type="button" data-filter="edu" aria-pressed="false">교육·아카데미</button>
       </div>
 
-      <div class="duo reveal" aria-label="줌 세미나 일정과 해외여행 일정 비교">
-        <section class="duo-col" aria-labelledby="duo-zoom">
-          <div class="duo-hd">
+      <div class="cal-split reveal" aria-label="줌 세미나 일정과 해외여행 일정 비교">
+        <section class="cal-split-col" aria-labelledby="duo-zoom">
+          <div class="cal-split-hd">
             <span>Zoom</span><b id="duo-zoom">줌 세미나</b><i>매월 정기 · 8회</i>
           </div>
-          <ul class="duo-list">
+          <ul class="cal-split-list">
             <li><span class="dd">2/20 토</span><span class="dn"><b>줌세미나</b> · 팀장미팅 2/14(일) 오후 6시</span></li>
             <li><span class="dd">3/20 토</span><span class="dn"><b>줌세미나</b><span class="pair">해외 같은 날</span></span></li>
             <li><span class="dd">5/15 토</span><span class="dn"><b>줌세미나</b><span class="pair">해외 같은 날</span></span></li>
@@ -2637,19 +2637,19 @@
             <li><span class="dd">10/16 토</span><span class="dn"><b>줌세미나</b> · 1시~3시<span class="pair">해외 같은 날</span></span></li>
             <li><span class="dd">12/18 토</span><span class="dn"><b>줌세미나</b> · 연말 마지막 정기</span></li>
           </ul>
-          <p class="duo-note">원본 표에서 1·4·8·11월에는 줌세미나 표기가 없고, 각각 <b>HF·천안·안산·대면 세미나</b>가 잡혀 있습니다.</p>
+          <p class="cal-split-note">원본 표에서 1·4·8·11월에는 줌세미나 표기가 없고, 각각 <b>HF·천안·안산·대면 세미나</b>가 잡혀 있습니다.</p>
         </section>
 
-        <section class="duo-col is-trip" aria-labelledby="duo-trip">
-          <div class="duo-hd">
+        <section class="cal-split-col is-trip" aria-labelledby="duo-trip">
+          <div class="cal-split-hd">
             <span>Overseas</span><b id="duo-trip">해외여행</b><i>3대 일정</i>
           </div>
-          <ul class="duo-list">
+          <ul class="cal-split-list">
             <li><span class="dd">3/20 토</span><span class="dn"><b>인비테이션 · 하노이</b><span class="pair">줌 같은 날</span></span></li>
             <li><span class="dd">5/15 토</span><span class="dn"><b>비전세미나 · 태국 방콕</b><span class="pair">줌 같은 날</span></span></li>
             <li><span class="dd">10/16 토</span><span class="dn"><b>10월 · 체코 프라하</b><span class="pair">줌 같은 날</span></span></li>
           </ul>
-          <p class="duo-note">국내 여행 — <b>9/20~22 자이언트캠프</b> (제주 2박 3일)</p>
+          <p class="cal-split-note">국내 여행 — <b>9/20~22 자이언트캠프</b> (제주 2박 3일)</p>
         </section>
       </div>
 
