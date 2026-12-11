@@ -156,6 +156,8 @@
         linear-gradient(90deg, rgba(8,39,29,.3) 0%, rgba(8,39,29,.1) 55%, rgba(8,39,29,.04) 100%);
     }
     .hero-media img.on{opacity:.98}
+    /* 휴대폰은 세로로 길게 잘려 인물·전망이 오른쪽에 모이므로 그쪽을 보여 줍니다 */
+    .hero-media img.is-pierre{object-position:74% 30%!important}
   }
   .hero-inner{
     position:relative;
@@ -1168,7 +1170,7 @@
     <div class="hero-media" id="heroMedia" aria-hidden="true">
       <img src="assets/hero-trip-1.jpg" alt="" class="on" width="1600" height="901" style="object-position:center 55%">
       <img src="assets/hero-trip-2.jpg" alt="" loading="lazy" width="1600" height="898" style="object-position:center 42%">
-      <img src="assets/hero-trip-3.jpg?v=pierre" alt="" loading="lazy" width="1600" height="906" style="object-position:center 45%">
+      <img src="assets/hero-trip-3.jpg?v=pierre" alt="" class="is-pierre" loading="lazy" width="1600" height="906" style="object-position:center 45%">
       <img src="assets/hero-trip-4.jpg" alt="" loading="lazy" width="1593" height="904" style="object-position:center 35%">
       <img src="assets/hero-trip-5.jpg" alt="" loading="lazy" width="1591" height="898" style="object-position:center 42%">
       <img src="assets/hero-trip-6.jpg" alt="" loading="lazy" width="1600" height="880" style="object-position:center 50%">
