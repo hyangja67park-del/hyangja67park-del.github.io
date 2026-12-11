@@ -559,6 +559,14 @@
   tr.mine td.person{color:#7A3F06;font-weight:600}
   tr.off td{color:var(--muted-2)}
   tr.off td.topic b{color:var(--muted)}
+  @media (max-width:560px){
+    table{font-size:12.5px}
+    thead th{padding:9px 8px;font-size:9.5px;letter-spacing:.08em}
+    tbody td{padding:10px 8px}
+    td.wk{width:40px}
+    td.person{font-size:11.5px}
+    td.day{font-size:11.5px;white-space:normal}
+  }
 
   /* ============ 셀톡스온 ============ */
   .appbar{
@@ -874,7 +882,9 @@
   .stand em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.6}
   .sec.dark .stand em b{color:var(--gold-light)}
 
-  .filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:8px;min-width:0}
+  .filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:8px;min-width:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+            mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);}
   .filters::-webkit-scrollbar{display:none}
   .filters button{
     flex:none;white-space:nowrap;font-size:12px;font-weight:600;
@@ -904,6 +914,9 @@
     .ev{grid-template-columns:78px minmax(0,1fr) 146px;gap:18px}
   }
   .ev:first-child{border-top:0}
+  @media (max-width:719px){
+    .ev{grid-template-columns:56px minmax(0,1fr);gap:4px 10px}
+  }
   .ev-d{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
   .ev-d b{font-family:var(--serif);font-size:14px;font-weight:600;color:#fff;letter-spacing:-.01em}
   .ev-d i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.42)}
@@ -915,8 +928,8 @@
     background:rgba(201,154,78,.12);border-radius:5px;padding:2px 7px;line-height:1.6;
   }
   .ev-b .co.warn{color:#F0C7A8;background:rgba(214,138,86,.14)}
-  .ev-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-  @media (min-width:720px){.ev-tags{justify-content:flex-end}}
+  .ev-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;grid-column:2;margin-top:1px}
+  @media (min-width:720px){.ev-tags{grid-column:auto;justify-content:flex-end;margin-top:0}}
   .ev-tag{
     font-size:10px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:2px 8px;
     color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);white-space:nowrap;
