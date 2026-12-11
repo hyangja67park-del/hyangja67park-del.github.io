@@ -20,6 +20,8 @@
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.src = 'index.html?v=' + Date.now();
+  var y = q.get('y');
+  if(y){ f.addEventListener('load', function(){ f.contentWindow.scrollTo(0, parseInt(y,10)||0); }); }
 </script>
 </body>
 </html>
