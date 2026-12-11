@@ -135,22 +135,23 @@
     object-position:center 50%;
     opacity:0;transform:scale(1.04);
     transition:opacity 1.4s ease, transform 12s linear;
-    filter:saturate(1.04) brightness(.92);
+    filter:saturate(1.08) brightness(1) contrast(1.02);
   }
-  .hero-media img.on{opacity:.6;transform:scale(1)}
+  .hero-media img.on{opacity:.86;transform:scale(1)}
   .hero::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:
-      radial-gradient(120% 100% at 96% 6%, rgba(232,93,26,.12) 0%, rgba(232,93,26,0) 58%),
-      linear-gradient(102deg, rgba(8,39,29,.95) 0%, rgba(8,39,29,.87) 26%, rgba(8,39,29,.62) 52%, rgba(8,39,29,.34) 76%, rgba(8,39,29,.46) 100%),
-      linear-gradient(180deg, rgba(8,39,29,.52) 0%, rgba(8,39,29,.16) 34%, rgba(8,39,29,.52) 70%, rgba(8,39,29,.92) 100%);
+      radial-gradient(70% 60% at 90% 14%, rgba(232,93,26,.09) 0%, rgba(232,93,26,0) 62%),
+      linear-gradient(90deg, rgba(8,39,29,.94) 0%, rgba(8,39,29,.9) 36%, rgba(8,39,29,.72) 50%, rgba(8,39,29,.34) 66%, rgba(8,39,29,.18) 82%, rgba(8,39,29,.26) 100%),
+      linear-gradient(180deg, rgba(8,39,29,.42) 0%, rgba(8,39,29,.06) 26%, rgba(8,39,29,.1) 58%, rgba(8,39,29,.9) 100%);
   }
   @media (max-width:760px){
     .hero::before{
       background:
-        linear-gradient(180deg, rgba(8,39,29,.9) 0%, rgba(8,39,29,.76) 38%, rgba(8,39,29,.7) 62%, rgba(8,39,29,.94) 100%),
-        linear-gradient(90deg, rgba(8,39,29,.5) 0%, rgba(8,39,29,.24) 70%, rgba(8,39,29,.4) 100%);
+        linear-gradient(180deg, rgba(8,39,29,.88) 0%, rgba(8,39,29,.8) 34%, rgba(8,39,29,.82) 62%, rgba(8,39,29,.94) 100%),
+        linear-gradient(90deg, rgba(8,39,29,.34) 0%, rgba(8,39,29,.2) 60%, rgba(8,39,29,.34) 100%);
     }
+    .hero-media img.on{opacity:.8}
   }
   .hero-inner{
     position:relative;
