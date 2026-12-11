@@ -1017,6 +1017,52 @@
     border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.5;
   }
 
+  /* ============ 마마르떼 오프라인 쿠킹클래스 ============ */
+  .ck{
+    display:grid;gap:16px;padding:15px 15px 17px;
+    border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:var(--shadow-s);
+  }
+  @media (min-width:780px){
+    .ck{grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:24px;padding:20px 22px 22px;align-items:start}
+  }
+  .ck-shot{
+    position:relative;display:block;width:100%;padding:0;line-height:0;cursor:zoom-in;
+    border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#F7F2EA;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+  }
+  .ck-shot:hover{transform:translateY(-2px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
+  .ck-shot:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+  .ck-shot img{display:block;width:100%;height:auto}
+  .ck-shot .ck-zoom{
+    position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.6;color:#fff;
+    background:rgba(8,39,29,.72);border-radius:999px;padding:4px 10px;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .ck-body{min-width:0}
+  .ck-body .ftag{display:block;margin-bottom:7px}
+  .ck-body h4{font-family:var(--serif);font-size:clamp(17px,3.4vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.4}
+  .ck-desc{margin-top:9px;font-size:13px;color:var(--muted);line-height:1.78}
+  .ck-desc b{color:var(--ink);font-weight:600}
+  .ck-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+  .ck-badge{
+    display:inline-flex;align-items:baseline;gap:7px;font-size:11.5px;line-height:1.5;
+    color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:4px 11px;
+  }
+  .ck-badge i{
+    font-style:normal;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+    color:var(--orange-deep);text-transform:uppercase;
+  }
+  .ck-note{
+    margin-top:13px;display:flex;gap:10px;align-items:flex-start;
+    border-left:2px solid var(--gold);padding:2px 0 2px 12px;
+    font-size:12px;color:var(--muted);line-height:1.72;
+  }
+  .ck-note b{color:var(--ink);font-weight:600}
+  .ck-scene{margin-top:15px}
+  .ck-hint{margin-top:10px;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+
   /* ============ AI 도구함 ============ */
   .tools{display:grid;gap:14px}
   @media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
@@ -2164,6 +2210,38 @@
               <span aria-hidden="true">◇</span>
               <span><b>이 강의에는 설명란과 자막이 없습니다.</b> 그래서 요약은 2026-12-11에 영상 화면(발표 슬라이드)에서 직접 확인한 내용만 담았습니다 — 15:16 소재, 22:55 조리, 30:33 사업 파트.</span>
             </p>
+
+            <h3 class="h3"><small>Offline</small> 오프라인 체험 · 마마르떼 드림데이 쿠킹클래스</h3>
+            <div class="ck">
+              <button class="ck-shot" type="button" data-ck="0" aria-label="마마르떼 드림데이 쿠킹클래스 안내 포스터 크게 보기">
+                <img src="assets/mamarte-cooking-1.jpg" alt="드림스퀘어 마마르떼 드림데이 쿠킹클래스 포스터 — 박진주 강사와 함께하는 쿠킹클래스" width="903" height="1183" loading="lazy">
+                <span class="ck-zoom" aria-hidden="true">＋ 크게</span>
+              </button>
+              <div class="ck-body">
+                <span class="ftag">Offline · Dream Square</span>
+                <h4>마마르떼 드림데이 쿠킹클래스</h4>
+                <p class="ck-desc">
+                  드림스퀘어에서 <b>보통 매월 3주차</b>에 열리는 오프라인 쿠킹클래스입니다.
+                  <b>박진주 강사</b>와 함께 냄비를 직접 쓰며 요리하는 시간 — 포스터의 문구 그대로
+                  <b>“함께 만들어가는 행복한 쿠킹클래스”</b>입니다. 강의 영상으로만 보던 마마르떼 냄비를
+                  현장에서 직접 보는 자리라, 제품을 처음 안내할 때 같이 말씀하시면 좋습니다.
+                </p>
+                <div class="ck-badges">
+                  <span class="ck-badge"><i>언제</i>보통 매월 3주차</span>
+                  <span class="ck-badge"><i>어디서</i>드림스퀘어</span>
+                  <span class="ck-badge"><i>누구와</i>박진주 강사</span>
+                </div>
+                <p class="ck-note">
+                  <span aria-hidden="true">◇</span>
+                  <span><b>사정에 따라 시간 및 일정은 바뀔 수 있습니다.</b> 참석 전에 그 달 시간·일정을 한 번 더 확인해 주세요.</span>
+                </p>
+                <button class="ck-shot ck-scene" type="button" data-ck="1" aria-label="쿠킹클래스 냄비 시연 현장 사진 크게 보기">
+                  <img src="assets/mamarte-cooking-2.jpg" alt="쿠킹클래스 현장 — 인덕션 위에 마마르떼 냄비를 올리고 강사가 조리 시연을 하는 모습" width="903" height="655" loading="lazy">
+                  <span class="ck-zoom" aria-hidden="true">＋ 크게</span>
+                </button>
+                <p class="ck-hint">사진을 누르면 크게 볼 수 있습니다.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2764,6 +2842,23 @@
   </div>
 </div>
 
+<!-- 마마르떼 쿠킹클래스 사진 라이트박스 -->
+<div class="lb" id="ckLb" role="dialog" aria-modal="true" aria-label="마마르떼 쿠킹클래스 사진 크게 보기" hidden>
+  <button class="lb-close" type="button" data-ck-lb="close" aria-label="닫기">✕</button>
+  <div class="lb-stage" id="ckLbStage">
+    <figure class="lb-fig" id="ckLbFig">
+      <img id="ckLbImg" src="" alt="">
+      <figcaption id="ckLbCap"></figcaption>
+    </figure>
+  </div>
+  <div class="lb-bar">
+    <button class="lb-btn" type="button" data-ck-lb="prev">‹ 이전</button>
+    <span class="lb-count" id="ckLbCount">1 / 2</span>
+    <button class="lb-btn" type="button" data-ck-lb="next">다음 ›</button>
+    <button class="lb-btn" type="button" data-ck-lb="zoom" id="ckLbZoom" aria-pressed="false">원본 크기로 보기</button>
+  </div>
+</div>
+
 <script>
 (function(){
   var d = document;
@@ -2980,6 +3075,86 @@
       if(e.key === 'Escape'){ tClose(); }
       else if(e.key === 'ArrowRight'){ e.preventDefault(); tStep(1); }
       else if(e.key === 'ArrowLeft'){ e.preventDefault(); tStep(-1); }
+    });
+  }
+
+  /* ---------- 마마르떼 쿠킹클래스 사진 : 라이트박스 ---------- */
+  var ckShots = Array.prototype.slice.call(d.querySelectorAll('.ck-shot'));
+  var ckLb = d.getElementById('ckLb');
+  if(ckShots.length && ckLb){
+    var ckData = [
+      {
+        src:'assets/mamarte-cooking-1.jpg',
+        alt:'드림스퀘어 마마르떼 드림데이 쿠킹클래스 포스터 — 박진주 강사와 함께하는 쿠킹클래스',
+        cap:'<span class="k">안내 포스터</span><b>마마르떼 드림데이 쿠킹클래스</b><em>드림스퀘어 · 보통 매월 3주차 · 박진주 강사 · 사정에 따라 시간 및 일정은 바뀔 수 있습니다</em>'
+      },
+      {
+        src:'assets/mamarte-cooking-2.jpg',
+        alt:'쿠킹클래스 현장 — 인덕션 위에 마마르떼 냄비를 올리고 강사가 조리 시연을 하는 모습',
+        cap:'<span class="k">현장</span><b>냄비를 직접 쓰는 조리 시연</b><em>인덕션 위에 마마르떼 냄비를 올리고, 참가자들이 둘러서서 지켜보는 시간입니다.</em>'
+      }
+    ];
+    var ckImg = d.getElementById('ckLbImg'),
+        ckCap = d.getElementById('ckLbCap'),
+        ckFig = d.getElementById('ckLbFig'),
+        ckCount = d.getElementById('ckLbCount'),
+        ckZoom = d.getElementById('ckLbZoom'),
+        ckStage = d.getElementById('ckLbStage'),
+        ckClose = ckLb.querySelector('[data-ck-lb="close"]'),
+        cIdx = 0, cFocus = null;
+
+    function ckRender(){
+      var it = ckData[cIdx];
+      ckImg.src = it.src;
+      ckImg.alt = it.alt;
+      ckCap.innerHTML = it.cap;
+      ckCount.textContent = (cIdx + 1) + ' / ' + ckData.length;
+      ckFit();
+      if(ckStage){ ckStage.scrollTop = 0; ckStage.scrollLeft = 0; }
+    }
+    function ckFit(){
+      ckFig.classList.remove('is-zoom');
+      ckZoom.classList.remove('zoom-on');
+      ckZoom.setAttribute('aria-pressed','false');
+      ckZoom.textContent = '원본 크기로 보기';
+    }
+    function ckOpen(i){
+      cIdx = i;
+      cFocus = d.activeElement;
+      ckRender();
+      ckLb.hidden = false;
+      d.body.classList.add('lb-open');
+      ckClose.focus();
+    }
+    function ckCloseLb(){
+      ckLb.hidden = true;
+      d.body.classList.remove('lb-open');
+      if(cFocus && cFocus.focus) cFocus.focus();
+    }
+    function ckStep(n){
+      cIdx = (cIdx + n + ckData.length) % ckData.length;
+      ckRender();
+    }
+    ckShots.forEach(function(shot){
+      shot.addEventListener('click', function(){ ckOpen(parseInt(shot.getAttribute('data-ck'), 10) || 0); });
+    });
+    ckClose.addEventListener('click', ckCloseLb);
+    ckLb.querySelector('[data-ck-lb="prev"]').addEventListener('click', function(){ ckStep(-1); });
+    ckLb.querySelector('[data-ck-lb="next"]').addEventListener('click', function(){ ckStep(1); });
+    ckZoom.addEventListener('click', function(){
+      var on = !ckFig.classList.contains('is-zoom');
+      ckFig.classList.toggle('is-zoom', on);
+      ckZoom.classList.toggle('zoom-on', on);
+      ckZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ckZoom.textContent = on ? '화면에 맞추기' : '원본 크기로 보기';
+      if(ckStage){ ckStage.scrollTop = 0; ckStage.scrollLeft = 0; }
+    });
+    ckLb.addEventListener('click', function(e){ if(e.target === ckLb) ckCloseLb(); });
+    d.addEventListener('keydown', function(e){
+      if(ckLb.hidden) return;
+      if(e.key === 'Escape'){ ckCloseLb(); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); ckStep(1); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); ckStep(-1); }
     });
   }
 })();
