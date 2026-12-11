@@ -348,6 +348,17 @@
   .steps8 li .tt{min-width:0;word-break:keep-all;line-height:1.5}
   .steps8 li .tt b{display:inline;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
   .steps8 li .tt em{display:inline;font-style:normal;font-size:11.5px;color:var(--muted-2);margin-left:6px}
+  .rule3{display:grid;gap:0}
+  .rule3 li{display:flex;gap:10px;padding:9px 0}
+  .rule3 li + li{border-top:1px dashed rgba(19,37,63,.1)}
+  .rule3 .rn{
+    width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);
+    background:rgba(201,154,78,.1);display:grid;place-items:center;
+    font-family:var(--serif);font-size:10px;color:var(--gold);flex:none;margin-top:1px;
+  }
+  .rule3 .tt{min-width:0;word-break:keep-all;line-height:1.55}
+  .rule3 .tt b{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+  .rule3 .tt em{display:block;font-style:normal;font-size:11.5px;color:var(--muted-2);margin-top:3px;line-height:1.62}
   .bp-foot{
     margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all;
@@ -840,6 +851,7 @@
   @media (min-width:720px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (min-width:1020px){.films{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (min-width:1020px){.films.films-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (min-width:1020px){.films.films-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .film{
     display:flex;flex-direction:column;min-width:0;
     background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -1155,8 +1167,8 @@
         <h2 id="h-system">성공 시스템</h2>
         <p class="lede">
           우리그룹의 뼈대입니다. <b>성공의 3원칙 → 8-CORE → 성공의 8단계 → 초기 3개월 → 1년 행사</b> 순서로
-          한 줄씩 채워 갑니다. <b>8-CORE</b>와 <b>성공의 8단계</b>는 대표님 채널의 실제 강의로 확인해 연결했고,
-          <b>성공의 3원칙</b>만 대표님 자료를 기다립니다.
+          한 줄씩 채워 갑니다. <b>성공의 3원칙</b>·<b>8-CORE</b>·<b>성공의 8단계</b> 세 카드 모두
+          대표님 채널의 실제 강의로 확인해 연결했습니다.
         </p>
       </div>
 
@@ -1165,15 +1177,15 @@
           <div class="bp-head">
             <span class="n">01</span>
             <h3>성공의 3원칙</h3>
-            <span class="chip chip-soon">준비 중</span>
+            <span class="chip chip-got">강의 연결됨 · PMP 정지호</span>
           </div>
-          <p class="bp-desc">우리그룹이 말하는 성공의 세 가지 원칙을 대표님 말씀 인용과 함께 세 줄로 정리합니다.</p>
-          <ol class="slots3">
-            <li><b>01</b>첫 번째 원칙</li>
-            <li><b>02</b>두 번째 원칙</li>
-            <li><b>03</b>세 번째 원칙</li>
+          <p class="bp-desc">매일 지키는 세 가지 — <b>제품 애용 · 미팅 참석 · 추천과 후원</b>. 판매 기술이 아니라 습관이고, 원칙은 도전이 아니라 변화입니다.</p>
+          <ol class="rule3">
+            <li><span class="rn">01</span><span class="tt"><b>100% 제품 애용</b><em>내가 사서 써 봐야 본질(판매가 아니라 구매)이 보이고, 설명이 세일즈가 아닌 경험담이 됩니다.</em></span></li>
+            <li><span class="rn">02</span><span class="tt"><b>미팅 참석</b><em>함께 함 · 마케팅 이해 · 동기부여 · 인간관계 연습이 한자리에서 됩니다. 세미나는 절대 원칙.</em></span></li>
+            <li><span class="rn">03</span><span class="tt"><b>추천 및 후원</b><em>열정 · 현실 점검(궁즉통) · 당당함으로 추천하고, 계산 없이 한없이 베푸는 이타이기로 후원합니다.</em></span></li>
           </ol>
-          <p class="bp-foot">원칙 문구와 대표님 말씀을 받으면 이 카드에 바로 채웁니다. 그동안은 <b>8-CORE · 성공의 8단계</b> 강의로 시스템을 먼저 익히세요.</p>
+          <p class="bp-foot">PMP 정지호 성공의 3원칙 강의 · 2024. 12. 6. · 53분<br>“원칙은 도전이 아니라 변화입니다 — 흐르는 물처럼.”<br><a href="https://youtu.be/tJimU67DjWg" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
         </article>
 
         <article class="bp">
@@ -1219,8 +1231,8 @@
 
       <p class="bp-note">
         <span aria-hidden="true">◇</span>
-        <span><b>3원칙만 비워 두었습니다.</b> 확인되지 않은 내용을 추측해 채우지 않습니다.
-        <b>성공의 3원칙</b>은 대표님 자료가 도착하는 대로 그 자리에만 넣으면 됩니다.</span>
+        <span><b>성공 시스템 3대 카드가 모두 강의로 확인됐습니다.</b> 문구는 강의 자막에서 확인된 내용만 옮겼고,
+        현장에서 쓰는 표현은 대표님 확인을 받아 다듬습니다.</span>
       </p>
 
       <!-- 53235 -->
@@ -1892,7 +1904,7 @@
         <p class="kicker">System 04</p>
         <h2 id="h-films">영상 · 강의실</h2>
         <p class="lede">
-          <b>시스템 강의 4편</b> — 초기 3개월 · 8코어 · 성공의 8단계 · 목표설정 — 을 대표님 채널 원본으로 바로 연결했습니다.
+          <b>시스템 강의 5편</b> — 초기 3개월 · 8코어 · 성공의 8단계 · 목표설정 · 성공의 3원칙 — 을 대표님 채널 원본으로 바로 연결했습니다.
           아래에는 하이리빙 공식 행사 영상 세 편과 <b>53235 특강</b>, 상담 현장에서 바로 보여줄 수 있는
           <b>제품·구독 홍보영상 세 편</b>을 함께 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
         </p>
@@ -1970,13 +1982,14 @@
       </div>
 
       <div class="block">
-        <h3 class="h3"><small>Lecture</small> 시스템 강의 4편</h3>
+        <h3 class="h3"><small>Lecture</small> 시스템 강의 5편</h3>
         <p class="lede" style="margin:-4px 0 16px">
           우리그룹 시스템을 설명하는 <b>대표님 채널(이성구의두번째인생)</b> 강의입니다.
-          <b>초기 3개월 → 8코어 → 성공의 8단계</b> 순서로 보고, <b>목표설정</b> 특강으로 이번 달 목표를 잡으세요.
+          <b>초기 3개월 → 8코어 → 성공의 8단계</b> 순서로 기본을 잡고, <b>목표설정</b> 특강으로 이번 달 목표를,
+          <b>성공의 3원칙</b>으로 매일의 습관을 세우세요.
         </p>
 
-        <div class="films films-4 reveal">
+        <div class="films films-5 reveal">
           <a class="film" href="https://youtu.be/BmfNMaCiqRU" target="_blank" rel="noopener">
             <span class="thumb">
               <img src="assets/lec-initial3m.jpg" alt="PMP 정은영 초기 3개월 강의 썸네일" width="1280" height="720" loading="lazy">
@@ -2036,8 +2049,23 @@
               <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2022. 9. 3.</span>
             </span>
           </a>
+
+          <a class="film" href="https://youtu.be/tJimU67DjWg" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/lec-3principles.jpg" alt="PMP 정지호 유연성과 성공의 3원칙 강의 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat">성공의 3원칙</span>
+              <span class="dur">52:56</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">성공의 3원칙 · 정지호 PMP</span>
+              <b>241206 정지호 PMP 유연성과 성공의 3원칙</b>
+              <em>100% 제품 애용 · 미팅 참석 · 추천과 후원. 원칙은 도전이 아니라 변화라는 말로 53분을 풀어 갑니다.</em>
+              <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2024. 12. 15.</span>
+            </span>
+          </a>
         </div>
-        <p class="promo-note">※ 네 편 모두 2026-12-11에 제목·채널·재생시간·설명란을 직접 확인했습니다. 요약은 설명란과 자막(자동 생성)에서 확인된 내용만 담았습니다.</p>
+        <p class="promo-note">※ 다섯 편 모두 2026-12-11에 제목·채널·재생시간·설명란을 직접 확인했습니다. 요약은 설명란과 자막(자동 생성)에서 확인된 내용만 담았습니다.</p>
       </div>
 
       <div class="block">
@@ -2092,7 +2120,7 @@
       </div>
 
       <ul class="todo reveal" style="margin-top:16px">
-        <li><span class="n">+</span><span class="t"><b>추가 시스템 강의</b><span>4편 연결 완료 — 나머지 강의는 확인되는 대로 같은 자리에 붙입니다</span></span></li>
+        <li><span class="n">+</span><span class="t"><b>추가 시스템 강의</b><span>5편 연결 완료 — 나머지 강의는 확인되는 대로 같은 자리에 붙입니다</span></span></li>
         <li><span class="n">+</span><span class="t"><b>강의 태그 분류</b><span>초보 / 제품 / 비즈니스로 나누어 붙입니다 — 추후 정리</span></span></li>
       </ul>
     </div>
@@ -2404,11 +2432,10 @@
       </div>
       <ul class="todo reveal">
         <li><span class="n">01</span><span class="t"><b>대문 여행 사진 5~7장</b><span>가로 16:9 · 도착하면 히어로 슬라이드에 그대로 들어갑니다</span></span></li>
-        <li><span class="n">02</span><span class="t"><b>성공의 3원칙</b><span>대표님 자료와 말씀 인용 — 8-CORE·8단계는 강의로 연결 완료</span></span></li>
-        <li><span class="n">03</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
-        <li><span class="n">04</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
-        <li><span class="n">05</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 제품 사진 15컷은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
-        <li><span class="n">06</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 4편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
+        <li><span class="n">02</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
+        <li><span class="n">03</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
+        <li><span class="n">04</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 제품 사진 15컷은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
+        <li><span class="n">05</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 5편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
       </ul>
     </div>
   </section>
