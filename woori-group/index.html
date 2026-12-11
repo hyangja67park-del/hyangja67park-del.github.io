@@ -411,6 +411,8 @@
   .sys-rows .t em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.66);line-height:1.65;margin-top:1px}
   .sys-rows .t em b{display:inline;color:var(--gold-light);font-weight:600}
   .sys-extra{display:grid;gap:8px;margin-top:14px}
+  .sys-extra-row{position:relative;margin-top:clamp(18px,3vw,24px)}
+  @media (min-width:700px){.sys-extra-row{grid-template-columns:1fr 1fr;gap:10px}}
   .sys-extra .x{
     display:flex;gap:11px;align-items:flex-start;
     background:rgba(255,255,255,.05);border:1px solid rgba(201,154,78,.2);
@@ -1184,16 +1186,6 @@
                 <li><span class="n">3</span><span class="t"><b>나머지 라인 2명</b><em>두 사람에게 <b>30%</b>를 나눠 투자</em></span></li>
                 <li><span class="n">2</span><span class="t"><b>새 소비자 · 신규 소개</b><em>새 사람을 만나고 소개하는 일에 <b>20%</b></em></span></li>
               </ul>
-              <div class="sys-extra">
-                <div class="x">
-                  <span class="n">3</span>
-                  <span class="t"><b>3라인 찾아주기</b><em>주력 파트너에게 <b>3라인(A1·A2·A3)</b>이 서도록 도와줍니다</em></span>
-                </div>
-                <div class="x">
-                  <span class="n">5</span>
-                  <span class="t"><b>5단계 후원</b><em>후원은 <b>5단계까지</b> 내려가 나보다 큰 파트너를 만납니다</em></span>
-                </div>
-              </div>
             </div>
 
             <div class="sys-col">
@@ -1216,6 +1208,17 @@
                   <span class="fb"><b>5단계까지 복제</b><em>2층도 같은 방식으로. <b>6개월~1년</b>이면 그림이 완성되고, 5단계에서 나보다 큰 파트너를 만납니다.</em></span>
                 </li>
               </ol>
+            </div>
+          </div>
+
+          <div class="sys-extra sys-extra-row">
+            <div class="x">
+              <span class="n">3</span>
+              <span class="t"><b>3라인 찾아주기</b><em>주력 파트너에게 <b>3라인(A1·A2·A3)</b>이 서도록 도와줍니다 — 내가 만든 3라인이 다음 사람의 출발점이 됩니다</em></span>
+            </div>
+            <div class="x">
+              <span class="n">5</span>
+              <span class="t"><b>5단계 후원</b><em>후원은 <b>5단계까지</b> 내려가 나보다 큰 파트너를 만납니다 — 위로만 보지 않고 아래로 내려가며 판을 키웁니다</em></span>
             </div>
           </div>
 
