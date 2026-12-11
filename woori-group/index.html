@@ -135,23 +135,27 @@
     object-position:center 50%;
     opacity:0;transform:scale(1.04);
     transition:opacity 1.4s ease, transform 12s linear;
-    filter:saturate(1.02) brightness(.95);
+    filter:saturate(1.04) brightness(1);
   }
   .hero-media img.on{opacity:1;transform:scale(1)}
   .hero::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:
-      radial-gradient(70% 60% at 90% 14%, rgba(232,93,26,.08) 0%, rgba(232,93,26,0) 62%),
-      linear-gradient(90deg, rgba(8,39,29,.94) 0%, rgba(8,39,29,.9) 38%, rgba(8,39,29,.66) 52%, rgba(8,39,29,.32) 68%, rgba(8,39,29,.2) 84%, rgba(8,39,29,.28) 100%),
-      linear-gradient(180deg, rgba(8,39,29,.46) 0%, rgba(8,39,29,.08) 26%, rgba(8,39,29,.12) 58%, rgba(8,39,29,.88) 100%);
+      radial-gradient(70% 60% at 92% 14%, rgba(232,93,26,.07) 0%, rgba(232,93,26,0) 62%),
+      /* 왼쪽 아래 = 사진 라벨 가독성용 그늘 */
+      radial-gradient(56% 44% at 0% 100%, rgba(8,39,29,.84) 0%, rgba(8,39,29,0) 72%),
+      /* 가로: 왼쪽 텍스트는 딥그린 유지, 오른쪽은 거의 투명 */
+      linear-gradient(90deg, rgba(8,39,29,.95) 0%, rgba(8,39,29,.93) 36%, rgba(8,39,29,.84) 46%, rgba(8,39,29,.5) 55%, rgba(8,39,29,.2) 64%, rgba(8,39,29,.07) 74%, rgba(8,39,29,.02) 86%, rgba(8,39,29,.06) 100%),
+      /* 세로: 위아래를 살짝만 눌러 사진 가운데가 환하게 */
+      linear-gradient(180deg, rgba(8,39,29,.4) 0%, rgba(8,39,29,.05) 22%, rgba(8,39,29,0) 58%, rgba(8,39,29,.22) 100%);
   }
   @media (max-width:760px){
     .hero::before{
       background:
-        linear-gradient(180deg, rgba(8,39,29,.84) 0%, rgba(8,39,29,.78) 26%, rgba(8,39,29,.62) 52%, rgba(8,39,29,.72) 66%, rgba(8,39,29,.94) 100%),
-        linear-gradient(90deg, rgba(8,39,29,.3) 0%, rgba(8,39,29,.16) 60%, rgba(8,39,29,.3) 100%);
+        linear-gradient(180deg, rgba(8,39,29,.9) 0%, rgba(8,39,29,.86) 22%, rgba(8,39,29,.8) 40%, rgba(8,39,29,.72) 56%, rgba(8,39,29,.36) 66%, rgba(8,39,29,.2) 78%, rgba(8,39,29,.52) 90%, rgba(8,39,29,.9) 100%),
+        linear-gradient(90deg, rgba(8,39,29,.3) 0%, rgba(8,39,29,.1) 55%, rgba(8,39,29,.04) 100%);
     }
-    .hero-media img.on{opacity:.96}
+    .hero-media img.on{opacity:.98}
   }
   .hero-inner{
     position:relative;
@@ -751,25 +755,20 @@
   .tez-poster img{width:100%;height:auto}
   .tez-poster figcaption{font-size:11px;color:var(--muted);padding:8px 12px 10px;text-align:center;background:var(--white);border-top:1px solid var(--line)}
 
-  /* 구성 제품 카드 — 사진 위 · 이름 아래 */
-  .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  @media (min-width:620px){.kit{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
-  .kit li{
-    display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
-    padding:11px 10px 13px;border:1px solid var(--line);border-radius:16px;background:var(--white);min-width:0;
+  /* 구성 제품 — 사진 없이 한 줄 목록 */
+  .kit-list{display:grid;gap:0;border-top:1px solid var(--line);margin:0}
+  @media (min-width:700px){.kit-list{grid-template-columns:1fr 1fr;column-gap:32px}}
+  .kit-list li{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:2px 9px;
+    padding:10px 2px;border-bottom:1px solid var(--line);min-width:0;
   }
-  .kit .ph{
-    width:100%;aspect-ratio:1/1;flex:none;overflow:hidden;border-radius:12px;
-    display:grid;place-items:center;border:1px solid rgba(230,222,204,.85);
-    background:radial-gradient(circle at 50% 42%,#fff 0%,#fdfbf7 56%,#f3ebde 100%);
-  }
-  .kit .ph img{width:84%;height:84%;object-fit:contain}
-  .kit .b{display:block;min-width:0;width:100%}
-  .kit .b b{display:block;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:-.015em;word-break:keep-all}
-  .kit .b em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55;word-break:keep-all}
-  .kit .b .q{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#A8450C;background:rgba(232,93,26,.16);border-radius:999px;padding:1px 9px;letter-spacing:.01em}
-  .kit li.hl{background:#FFFDF7;border-color:var(--gold-dim)}
-  .kit li.hl .b .q{background:var(--gold);color:#fff}
+  .kit-list .n{font-family:var(--serif);font-size:10.5px;font-weight:700;color:var(--orange-deep);letter-spacing:.04em}
+  .kit-list .b{min-width:0}
+  .kit-list .b b{display:block;font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:-.015em;word-break:keep-all}
+  .kit-list .b em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:1px;word-break:keep-all}
+  .kit-list .q{font-size:10.5px;font-weight:700;color:#A8450C;background:rgba(232,93,26,.14);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .kit-list li.hl .b b{color:#A8400E}
+  .kit-list li.hl .q{background:var(--orange-deep);color:#fff}
 
   details.acc{
     border:1px solid var(--line);border-radius:14px;background:var(--white);
@@ -1069,7 +1068,7 @@
   td.wk span,.h3 small,.meals i,.sup b,.pcard .stage-no,.path-arrow span,
   .ftag,.chan .go,.todo .n,details.acc summary .k{color:var(--orange-deep)}
   .step .n,.steps8 .dot8,.rule3 .rn{border-color:rgba(200,75,16,.42)}
-  .tez-price .badge,.kit li.hl .b .q{background:var(--orange-deep);color:#fff}
+  .tez-price .badge{background:var(--orange-deep);color:#fff}
 
   /* ============ 떼즈블랑 원본 케어 카드 ============ */
   .tez-intro{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.75;max-width:64ch}
@@ -1169,7 +1168,7 @@
     <div class="hero-media" id="heroMedia" aria-hidden="true">
       <img src="assets/hero-trip-1.jpg" alt="" class="on" width="1600" height="901" style="object-position:center 55%">
       <img src="assets/hero-trip-2.jpg" alt="" loading="lazy" width="1600" height="898" style="object-position:center 42%">
-      <img src="assets/hero-trip-3.jpg" alt="" loading="lazy" width="1600" height="901" style="object-position:center 48%">
+      <img src="assets/hero-trip-3.jpg?v=pierre" alt="" loading="lazy" width="1600" height="906" style="object-position:center 45%">
       <img src="assets/hero-trip-4.jpg" alt="" loading="lazy" width="1593" height="904" style="object-position:center 35%">
       <img src="assets/hero-trip-5.jpg" alt="" loading="lazy" width="1591" height="898" style="object-position:center 42%">
       <img src="assets/hero-trip-6.jpg" alt="" loading="lazy" width="1600" height="880" style="object-position:center 50%">
@@ -1194,7 +1193,7 @@
           <div class="dots" id="heroDots" role="tablist" aria-label="이스탄불 여행 사진 선택">
             <button type="button" role="tab" aria-selected="true" aria-label="사진 1 · 이스탄불 라인리더 여행 · 갈라타 타워"></button>
             <button type="button" role="tab" aria-selected="false" aria-label="사진 2 · 예레바탄 사라이"></button>
-            <button type="button" role="tab" aria-selected="false" aria-label="사진 3 · 누스렛 스테이크하우스"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 3 · 피에르로티 언덕"></button>
             <button type="button" role="tab" aria-selected="false" aria-label="사진 4 · 갈라타 다리"></button>
             <button type="button" role="tab" aria-selected="false" aria-label="사진 5 · 아야 소피아 앞 우리그룹"></button>
             <button type="button" role="tab" aria-selected="false" aria-label="사진 6 · 전통 램프·카펫 갤러리"></button>
@@ -1750,7 +1749,7 @@
             <div class="tez-hero">
               <div class="t">
                 <b>떼즈블랑 NEW 풀패키지</b>
-                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 구성 8종은 사진으로, 필링 후 케어는 받은 원본 카드로 그대로 봅니다.</span>
+                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 구성 8종은 이름으로, 필링 후 케어 순서는 받은 원본 카드로 봅니다.</span>
               </div>
               <div class="num" aria-hidden="true"><b>8</b><small>ITEMS</small></div>
             </div>
@@ -1775,41 +1774,49 @@
               </figure>
             </div>
 
-            <h3 class="h3"><small>구성</small> 여덟 가지 — 사진으로 찾기</h3>
-            <ol class="kit">
+            <h3 class="h3"><small>구성</small> 여덟 가지 — 이름과 쓰임</h3>
+            <ul class="kit-list">
               <li class="hl">
-                <span class="ph"><img src="assets/tez-gold-mask.png" alt="미라클 골드 테라피 금색 마스크팩" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>미라클 골드 테라피</b><em>3 STEP 집중 관리 · 금색 마스크 + 시린지 앰플</em><span class="q">×1</span></span>
+                <span class="n">01</span>
+                <span class="b"><b>미라클 골드 테라피</b><em>금색 마스크 + 시린지 앰플 · 3 STEP 집중 관리</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 더 프레스티지S 크림 자" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>타임리셋 더 프레스티지S</b><em>워터·세럼·로션·크림 · 프리미엄 안티에이징</em><span class="q">×1</span></span>
+                <span class="n">02</span>
+                <span class="b"><b>타임리셋 더 프레스티지S</b><em>워터·세럼·로션·크림 · 프리미엄 안티에이징</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-peel-kit.png?v=2" alt="페이스 오프 30데이즈 프로그램 플러스N2 스피큘 필링 구성" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>페이스 오프 30데이즈 플러스 N2</b><em>마린 내추럴 파우더 + 솔루션 · 스피큘 필링</em><span class="q">×1</span></span>
+                <span class="n">03</span>
+                <span class="b"><b>페이스 오프 30데이즈 플러스 N2</b><em>마린 내추럴 파우더 + 솔루션 · 스피큘 필링</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-vitc.png" alt="비타민C20 앰플 병" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>비타민 C 20 앰플</b><em>물 타지 않은 순수 비타민C 20%</em><span class="q">×1</span></span>
+                <span class="n">04</span>
+                <span class="b"><b>비타민 C 20 앰플</b><em>물 타지 않은 순수 비타민C 20%</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림 튜브" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>햄프씨드 판테놀 크림</b><em>민트색 튜브 · 진정 · 보습</em><span class="q">×1</span></span>
+                <span class="n">05</span>
+                <span class="b"><b>햄프씨드 판테놀 크림</b><em>민트색 튜브 · 진정 · 보습</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크 팩" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>햄프씨드 판테놀 마스크</b><em>민트색 마스크 팩 · 진정 · 보습</em><span class="q">×1</span></span>
+                <span class="n">06</span>
+                <span class="b"><b>햄프씨드 판테놀 마스크</b><em>민트색 마스크 팩 · 진정 · 보습</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷 크림 병" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>모드톡샷 크림 (N)</b><em>은색 병 · 탄탄함을 더하는 리프팅 케어</em><span class="q">×1</span></span>
+                <span class="n">07</span>
+                <span class="b"><b>모드톡샷 크림 (N)</b><em>은색 병 · 탄탄함을 더하는 리프팅 케어</em></span>
+                <span class="q">×1</span>
               </li>
               <li>
-                <span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷 병" width="320" height="320" loading="lazy"></span>
-                <span class="b"><b>리쥬톡샷 (N)</b><em>검은 캡 · 로즈빛 병 · 건강한 피부 레시피</em><span class="q">×1</span></span>
+                <span class="n">08</span>
+                <span class="b"><b>리쥬톡샷 (N)</b><em>검은 캡 · 로즈빛 병 · 건강한 피부 레시피</em></span>
+                <span class="q">×1</span>
               </li>
-            </ol>
+            </ul>
 
             <h3 class="h3"><small>원본 카드</small> 필링 후 케어 순서 — 눌러서 크게 보기</h3>
             <p class="tez-intro">
@@ -2537,7 +2544,7 @@
   var caps = [
     '이스탄불 라인리더 여행 · 갈라타 타워',
     '예레바탄 사라이 · 지하궁전의 우리그룹',
-    '누스렛 스테이크하우스 · 이스탄불의 밤',
+    '피에르로티 언덕 · 이스탄불 전망',
     '갈라타 다리 · 이성구 대표님',
     '아야 소피아 앞 · 우리그룹 단체',
     '이스탄불 전통 램프·카펫 갤러리'
