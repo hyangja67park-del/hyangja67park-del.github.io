@@ -982,7 +982,8 @@
 
   /* ============ AI 전문위원회 ============ */
   .ai-sec .films .film{background:var(--white);color:var(--ink)}
-  .ai-sec .film .cat{font-family:var(--serif);font-size:11.5px;letter-spacing:.06em;padding:3px 9px;font-variant-numeric:tabular-nums}
+  .ai-sec .film .ftag{display:flex;align-items:center}
+  .ai-sec .film .ftag .no{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.02em;padding-right:8px;margin-right:8px;border-right:1px solid var(--gold-dim);font-variant-numeric:tabular-nums}
   .ai-sec .promo-note{color:rgba(255,255,255,.55)}
   .ai-sec .promo-note b{color:rgba(255,255,255,.8);font-weight:600}
 
@@ -2263,7 +2264,6 @@
               <a class="film" href="https://youtu.be/U3rGHbepFs4" target="_blank" rel="noopener">
                 <span class="thumb">
                   <img src="assets/promo-mamarte-grand.jpg" alt="매일 쓰는 냄비 왜 마마르떼일까 — 마마르떼 그랜드 영상 썸네일" width="1280" height="720" loading="lazy">
-                  <span class="cat">마마르떼 그랜드</span>
                   <span class="dur">28:58</span>
                   <span class="play" aria-hidden="true"><i></i></span>
                 </span>
@@ -2278,7 +2278,6 @@
               <a class="film" href="https://youtu.be/-3o-I6FUPR4" target="_blank" rel="noopener">
                 <span class="thumb">
                   <img src="assets/promo-mamarte-skillet.jpg" alt="오늘 저녁도 고민? 나의 주방이모 출동 — 마마르떼 오일스킬렛 영상 썸네일" width="1280" height="720" loading="lazy">
-                  <span class="cat">오일스킬렛</span>
                   <span class="dur">7:50</span>
                   <span class="play" aria-hidden="true"><i></i></span>
                 </span>
@@ -2554,7 +2553,7 @@
         <h2 id="h-ai">우리그룹 AI 전문위원회</h2>
         <p class="lede">
           사업 설명부터 제품 시연까지, 상담 자리에서 바로 꺼내 쓰는 <b>영상 네 편</b>입니다.
-          <b>①3만원 정기구독 → ②마마르떼 → ③오일스킬렛 → ④면역엔 키뮨</b> 순서대로 넘기면서 보여 주세요.
+          번호 순서대로 — <b>정기구독 → 마마르떼 → 오일스킬렛 → 면역엔 키뮨</b> — 넘기면서 보여 주세요.
           모두 우리그룹 채널(<b>슈퍼에이저 지니</b>)에 올린 영상 그대로입니다.
         </p>
       </div>
@@ -2563,12 +2562,11 @@
         <a class="film" href="https://youtu.be/G7E-m4IKaL0" target="_blank" rel="noopener">
           <span class="thumb">
             <img src="assets/promo-subscription.jpg" alt="월 3만원 정기구독으로 한 달에 50만원 벌어보기 영상 썸네일" width="1280" height="720" loading="lazy">
-            <span class="cat">01</span>
             <span class="dur">4:19</span>
             <span class="play" aria-hidden="true"><i></i></span>
           </span>
           <span class="film-body">
-            <span class="ftag">정기구독 · 사업</span>
+            <span class="ftag"><span class="no">01</span>정기구독 · 사업</span>
             <b>월 3만원 정기구독으로 한 달에 50만원 벌어보기</b>
             <em>3만원대 정기구독으로 한 달 50만원을 만드는 방법. 사업 설명 도입부에 쓰기 좋습니다.</em>
             <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 2026. 12. 6. · 4:19</span>
@@ -2578,12 +2576,11 @@
         <a class="film" href="https://youtu.be/U3rGHbepFs4" target="_blank" rel="noopener">
           <span class="thumb">
             <img src="assets/promo-mamarte-grand.jpg" alt="매일 쓰는 냄비 왜 마마르떼일까 — 마마르떼 그랜드 영상 썸네일" width="1280" height="720" loading="lazy">
-            <span class="cat">02</span>
             <span class="dur">28:58</span>
             <span class="play" aria-hidden="true"><i></i></span>
           </span>
           <span class="film-body">
-            <span class="ftag">마마르떼 · 조리 안전</span>
+            <span class="ftag"><span class="no">02</span>마마르떼 · 조리 안전</span>
             <b>매일 하는 요리, 혹시 독을 만들고 있지는 않나요?</b>
             <em>프라이팬 120도 고온 조리의 과불화화합물·당독소, 316Ti 냄비로 바꿔야 하는 이유. 제품 설명 전에 보여 주세요.</em>
             <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 2026. 12. 11. · 28:58</span>
@@ -2593,12 +2590,11 @@
         <a class="film" href="https://youtu.be/-3o-I6FUPR4" target="_blank" rel="noopener">
           <span class="thumb">
             <img src="assets/promo-mamarte-skillet.jpg" alt="오늘 저녁도 고민? 나의 주방이모 출동 — 마마르떼 오일스킬렛 영상 썸네일" width="1280" height="720" loading="lazy">
-            <span class="cat">03</span>
             <span class="dur">7:50</span>
             <span class="play" aria-hidden="true"><i></i></span>
           </span>
           <span class="film-body">
-            <span class="ftag">오일스킬렛 · 집밥</span>
+            <span class="ftag"><span class="no">03</span>오일스킬렛 · 집밥</span>
             <b>군고구마부터 잡채까지! 마마르떼 오일스킬렛으로 만드는 간편 집밥</b>
             <em>오일스킬렛 하나로 차리는 간편 집밥. 시연 자리에서 바로 띄워 놓기 좋은 7분입니다.</em>
             <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 2026. 12. 11. · 7:50</span>
@@ -2608,12 +2604,11 @@
         <a class="film" href="https://youtu.be/aB-LpLM6cJw" target="_blank" rel="noopener">
           <span class="thumb">
             <img src="assets/promo-immunity.jpg" alt="면역엔 키뮨 홍보영상 썸네일" width="1280" height="720" loading="lazy">
-            <span class="cat">04</span>
             <span class="dur">7:04</span>
             <span class="play" aria-hidden="true"><i></i></span>
           </span>
           <span class="film-body">
-            <span class="ftag">건강제품 · 면역</span>
+            <span class="ftag"><span class="no">04</span>건강제품 · 면역</span>
             <b>면역엔 키뮨+홍보영상</b>
             <em>호모메타글루칸과 면역엔 키뮨을 소개하는 영상. 면역 관리 상담에 붙이기 좋습니다.</em>
             <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 2026. 12. 6. · 7:04</span>
