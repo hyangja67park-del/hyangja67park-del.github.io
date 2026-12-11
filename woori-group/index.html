@@ -927,6 +927,51 @@
   .chan .tx span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.55}
   .chan .go{flex:none;font-size:11.5px;font-weight:700;color:var(--gold);white-space:nowrap}
 
+  /* ============ STP 재생목록 ============ */
+  .stp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 20px}
+  .stp-meta{margin:0;font-size:12px;line-height:1.65;color:rgba(255,255,255,.58)}
+  .stp-meta b{color:rgba(255,255,255,.88);font-weight:600}
+  .stp-sec .films .film{background:var(--white);border-color:rgba(255,255,255,.16)}
+  .sec.dark .promo-note{color:rgba(255,255,255,.55)}
+  .sec.dark .promo-note a{color:var(--gold-light)}
+
+  /* ============ 마마르떼 제품 강의 ============ */
+  @media (min-width:900px){.rules.three{grid-template-columns:repeat(3,1fr)}}
+  .mm{display:grid;gap:16px;margin-bottom:6px}
+  @media (min-width:780px){.mm{grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:24px;align-items:start}}
+  .mm-thumb{
+    position:relative;display:block;border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);background:#08231A;box-shadow:var(--shadow-s);
+  }
+  .mm-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
+  .mm-thumb:hover img{transform:scale(1.04)}
+  .mm-thumb .dur{
+    position:absolute;right:9px;bottom:9px;background:rgba(8,39,29,.82);color:#fff;
+    font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
+  }
+  .mm-thumb .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  .mm-thumb .play i{
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(8,39,29,.55);border:1px solid rgba(255,255,255,.6);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    display:grid;place-items:center;transition:background .25s,border-color .25s;
+  }
+  .mm-thumb .play i::before{
+    content:"";border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;
+    margin-left:4px;
+  }
+  .mm-thumb:hover .play i{background:var(--gold);border-color:var(--gold)}
+  .mm-thumb:hover .play i::before{border-left-color:#0B2A20}
+  .mm-tx .ftag{display:block;margin-bottom:7px}
+  .mm-tx h3{font-family:var(--serif);font-size:clamp(18px,3.6vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.4}
+  .mm-desc{margin-top:9px;font-size:13px;color:var(--muted);line-height:1.78}
+  .mm-desc b{color:var(--ink);font-weight:600}
+  .mm-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+  .mm-facts span{
+    font-size:11.5px;color:var(--ink-soft);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.5;
+  }
+
   /* ============ AI 도구함 ============ */
   .tools{display:grid;gap:14px}
   @media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
@@ -1153,6 +1198,7 @@
       <span class="tx"><b>우리그룹</b><em>SYSTEM HUB</em></span>
     </a>
     <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="#stp">STP 사업설명</a>
       <a href="#system">성공 시스템</a>
       <a href="#track">성장 트랙</a>
       <a href="#academy">아카데미·제품</a>
@@ -1186,6 +1232,7 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#system">53235 · 성공 시스템 보기 <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#stp">STP 사업설명 5편 보기</a>
           <a class="btn btn-ghost" href="#calendar">2027 연간 일정 보기</a>
         </div>
       </div>
@@ -1233,6 +1280,105 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= STP 사업설명 재생목록 ================= -->
+  <section class="sec dark stp-sec" id="stp" aria-labelledby="h-stp">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">먼저 볼 것 · STP</p>
+        <h2 id="h-stp">STP(사업설명) 재생목록</h2>
+        <p class="lede">
+          새 식구를 만나면 가장 먼저 함께 보는 것이 <b>사업설명(STP)</b>입니다.
+          대표님 채널(<b>이성구의두번째인생</b>)의 「<b>2024 STP</b>」 재생목록을 그대로 연결했습니다.
+          <b>다섯 편 · 3시간 2분</b> — 생활비·노후·터닝 포인트·꿈·귀인 초대까지, 다섯 분의 이야기로 같은 결론에 닿습니다.
+        </p>
+      </div>
+
+      <div class="stp-cta reveal">
+        <a class="btn btn-gold" href="https://youtube.com/playlist?list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">재생목록 전체 재생 · 5편 <span class="ar" aria-hidden="true">→</span></a>
+        <p class="stp-meta"><b>2024 STP</b> · 동영상 5개 · 3시간 2분 · 조회수 155회<br>이성구의두번째인생 · 2024. 1. 5. ~ 2. 2.</p>
+      </div>
+
+      <div class="films films-5 reveal">
+        <a class="film" href="https://www.youtube.com/watch?v=B5tKZYuPR4M&amp;list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/stp-1.jpg" alt="240105 이미경 STP 생활비로 연금수입 만들기 썸네일" width="1280" height="720" loading="lazy">
+            <span class="cat">1편</span>
+            <span class="dur">39:23</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">이미경 PMP</span>
+            <b>생활비로 연금수입 만들기</b>
+            <em>매달 나가는 생활비로 연금 수입을 만드는 이야기. 사업설명 첫 편으로 놓기 좋습니다.</em>
+            <span class="fmeta"><span class="ch">2024. 1. 5.</span>· 39분</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://www.youtube.com/watch?v=dt-ZwxDCPiQ&amp;list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/stp-2.jpg" alt="240112 김부영 STP 노후거지 되지않기 썸네일" width="1280" height="720" loading="lazy">
+            <span class="cat">2편</span>
+            <span class="dur">33:34</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">김부영 PMP</span>
+            <b>노후거지 되지 않기</b>
+            <em>늙어서도 ‘빛’나는 노후를 보내자는 이야기. 50·60대 손님께 가장 먼저 권하는 편입니다.</em>
+            <span class="fmeta"><span class="ch">2024. 1. 12.</span>· 34분</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://www.youtube.com/watch?v=TQm5Kw_8R-4&amp;list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/stp-3.jpg" alt="240119 정은영 STP 내 인생의 터닝 포인트 썸네일" width="1280" height="720" loading="lazy">
+            <span class="cat">3편</span>
+            <span class="dur">38:21</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">정은영 PMP</span>
+            <b>내 인생의 터닝 포인트</b>
+            <em>나를 결단하게 한 인생의 터닝 포인트. 시작을 망설이는 분께 보여 주는 편입니다.</em>
+            <span class="fmeta"><span class="ch">2024. 1. 19.</span>· 38분</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://www.youtube.com/watch?v=Wf9eI-V4wmE&amp;list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/stp-4.jpg" alt="240126 강경순 STP 꿈을 이뤄준 H/L 사업 썸네일" width="1280" height="720" loading="lazy">
+            <span class="cat">4편</span>
+            <span class="dur">26:44</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">강경순 PMP</span>
+            <b>쇼핑몰만 바꿨는데 꿈을 이룬 H/L 사업</b>
+            <em>쇼핑몰만 바꿨는데 꿈을 이룬 이야기. 다섯 편 중 가장 짧아 처음 보여 주기 좋습니다.</em>
+            <span class="fmeta"><span class="ch">2024. 1. 26.</span>· 27분</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://www.youtube.com/watch?v=HcIxF-r-7fk&amp;list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/stp-5.jpg" alt="240202 송미옥 STP 귀인에게 전하는 초대 썸네일" width="640" height="360" loading="lazy">
+            <span class="cat">5편</span>
+            <span class="dur">43:45</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">송미옥 PMP</span>
+            <b>귀인에게 전하는 초대</b>
+            <em>하이리빙의 다른 이름, 귀인에게 전하는 초대. 초청 자리에서 바로 쓰는 편입니다.</em>
+            <span class="fmeta"><span class="ch">2024. 2. 2.</span>· 44분</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="promo-note">※ 재생목록 제목·채널·영상 수·제목·재생시간을 2026-12-11에 직접 확인했습니다. 카드의 한 줄 설명은 각 영상 썸네일에 적힌 문구를 그대로 옮긴 것입니다.</p>
     </div>
   </section>
 
@@ -1302,7 +1448,7 @@
             <li class="is-on"><span class="dot8">7</span><span class="tt"><b>상담</b><em>스폰서와 함께</em></span></li>
             <li class="is-on"><span class="dot8">8</span><span class="tt"><b>복제</b><em>내가 먼저 해내고</em></span></li>
           </ol>
-          <p class="bp-foot">정복영 사장님 성공의 8단계 · 2022. 7. 17. · 14분<br><a href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
+          <p class="bp-foot">정복영 사장님 성공의 8단계 · 2022. 7. 17. · 14분<br><a href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">강의로 확인하기 ↗</a><br><a href="#stp">5단계 ‘사업설명’ STP 5편 ↗</a></p>
         </article>
       </div>
 
@@ -1493,8 +1639,8 @@
         <p class="kicker">System 03</p>
         <h2 id="h-academy">아카데미 · 프로그램 · 제품</h2>
         <p class="lede">
-          지금 실제로 돌아가는 세 가지입니다. <b>엔트리 아카데미 7주</b>, <b>셀톡스온 28일 프로그램</b>,
-          <b>떼즈블랑 NEW 풀패키지</b> — 원본 자료를 그대로 옮겼습니다.
+          지금 실제로 돌아가는 네 가지입니다. <b>엔트리 아카데미 7주</b>, <b>셀톡스온 28일 프로그램</b>,
+          <b>떼즈블랑 NEW 풀패키지</b>, <b>마마르떼 냄비</b> — 원본 자료와 강의를 그대로 옮겼습니다.
         </p>
       </div>
 
@@ -1503,6 +1649,7 @@
           <button type="button" role="tab" id="tab-entry" aria-controls="p-entry" aria-selected="true"><small>01</small>엔트리 아카데미</button>
           <button type="button" role="tab" id="tab-cell" aria-controls="p-cell" aria-selected="false"><small>02</small>셀톡스온 28일</button>
           <button type="button" role="tab" id="tab-tez" aria-controls="p-tez" aria-selected="false"><small>03</small>떼즈블랑 풀패키지</button>
+          <button type="button" role="tab" id="tab-mamarte" aria-controls="p-mamarte" aria-selected="false"><small>04</small>마마르떼</button>
         </div>
 
         <!-- 엔트리 -->
@@ -1894,6 +2041,54 @@
             </p>
           </div>
         </div>
+
+        <!-- 마마르떼 -->
+        <div class="panel" id="p-mamarte" role="tabpanel" aria-labelledby="tab-mamarte" tabindex="0" hidden>
+          <div class="panel-in">
+            <div class="appbar">
+              <div class="t">
+                <b>마마르떼 제품 강의</b>
+                <span>기영희 PMP · 2024. 8. 9. · 38분 11초 · 이성구의두번째인생</span>
+              </div>
+              <a href="https://youtu.be/BThZ2ULcumA" target="_blank" rel="noopener">강의 보기 ↗</a>
+            </div>
+
+            <div class="mm">
+              <a class="mm-thumb" href="https://youtu.be/BThZ2ULcumA" target="_blank" rel="noopener">
+                <img src="assets/mamarte-lecture.jpg" alt="기영희 PMP 마마르떼, 압도적 가치 강의 썸네일" width="1280" height="720" loading="lazy">
+                <span class="dur">38:11</span>
+                <span class="play" aria-hidden="true"><i></i></span>
+              </a>
+              <div class="mm-tx">
+                <span class="ftag">Product Lecture</span>
+                <h3>마마르떼, 압도적 가치</h3>
+                <p class="mm-desc">
+                  “생필품의 가격, <b>마마르떼 압도적 가치</b>” — 냄비 하나를 평생 쓸 수 있는 이유를
+                  소재·구조·조리법·사업 순서로 풀어 놓은 38분입니다. 우리그룹 식구들이 이미 쓰는
+                  <b>물 없이 익히는 무수분 조리</b>와 같은 결이라, 제품 설명 자리 전에 한 번 보여 주면 좋습니다.
+                </p>
+                <div class="mm-facts">
+                  <span>316Ti 스테인리스</span>
+                  <span>다층(멀티 레이어) 구조</span>
+                  <span>저온 조리</span>
+                  <span>복제 · 마스터 로드맵</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="h3"><small>강의에서 짚는 것</small> 슬라이드로 확인한 세 가지</h3>
+            <div class="rules three">
+              <div class="rule"><b>소재 — ALL 316Ti · 다층 구조</b><span>“316Ti 스테인리스 멀티 레이어 시스템”. 바닥까지 두껍게 잡은 구조와 평생 써도 변하지 않는 소재를 강조합니다.</span></div>
+              <div class="rule"><b>조리 — 저온요리</b><span>“저온요리로 당독소 없는 안전한 음식”. 센 불 대신 낮은 온도로 익히는 조리법을 제품 가치의 축으로 잡습니다.</span></div>
+              <div class="rule"><b>사업 — 복제의 마술</b><span>후반부는 제품을 축으로 한 사업 이야기입니다. ‘3명이 함께하기’ 1단계에서 마스터 로드맵까지 이어집니다.</span></div>
+            </div>
+
+            <p class="bp-note" style="margin-top:18px">
+              <span aria-hidden="true">◇</span>
+              <span><b>이 강의에는 설명란과 자막이 없습니다.</b> 그래서 요약은 2026-12-11에 영상 화면(발표 슬라이드)에서 직접 확인한 내용만 담았습니다 — 15:16 소재, 22:55 조리, 30:33 사업 파트.</span>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1906,6 +2101,7 @@
         <h2 id="h-films">영상 · 강의실</h2>
         <p class="lede">
           <b>시스템 강의 5편</b> — 초기 3개월 · 8코어 · 성공의 8단계 · 목표설정 · 성공의 3원칙 — 을 대표님 채널 원본으로 바로 연결했습니다.
+          사업설명(<b>STP</b>) 다섯 편은 위 <a href="#stp">STP 재생목록</a>에 따로 모아 두었습니다.
           아래에는 하이리빙 공식 행사 영상 세 편과 <b>53235 특강</b>, 상담 현장에서 바로 보여줄 수 있는
           <b>제품·구독 홍보영상 세 편</b>을 함께 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
         </p>
@@ -1979,6 +2175,14 @@
             <span>세미나 · 비전 · 기념 영상이 올라오는 공식 유튜브</span>
           </span>
           <span class="go">채널 열기 ↗</span>
+        </a>
+        <a class="chan" href="https://youtube.com/playlist?list=PLjLuv__BgrS98z7JSWWPqh_sDxbGq10cK" target="_blank" rel="noopener">
+          <span class="av" aria-hidden="true">STP</span>
+          <span class="tx">
+            <b>2024 STP 재생목록 · 5편</b>
+            <span>이성구의두번째인생 · 2024. 1. 5. ~ 2. 2. · 3시간 2분 — 사업설명 강의 모음</span>
+          </span>
+          <span class="go">재생목록 ↗</span>
         </a>
       </div>
 
