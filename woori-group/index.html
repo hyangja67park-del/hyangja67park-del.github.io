@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리그룹 시스템 허브 · 하이리빙 우리그룹</title>
+<meta name="description" content="하이리빙 최대 모그룹 우리그룹의 공식 시스템 허브. 53235 후원시스템, 성장 트랙, 엔트리 아카데미, 셀톡스온 28일, 떼즈블랑, 영상실, AI 도구함, 2027 연간 일정.">
+<meta name="theme-color" content="#0F1E36">
+<meta property="og:title" content="우리그룹 시스템 허브">
+<meta property="og:description" content="성공은 좋은 시스템을 만나는 순간 시작됩니다. 우리그룹 공식 시스템 허브.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E36'/%3E%3Cpath d='M18 44V22h4.6l9.4 12.6L41.4 22H46v22h-4.4V29.9L32.9 42h-1.8L22.4 29.9V44z' fill='%23C99A4E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<style>
+  /* ============ base ============ */
+  :root{
+    --navy:#0F1E36;
+    --navy-deep:#0A1526;
+    --navy-soft:#16294A;
+    --gold:#C99A4E;
+    --gold-light:#E4C88E;
+    --gold-dim:rgba(201,154,78,.34);
+    --ivory:#FBF8F1;
+    --paper:#F4EEE2;
+    --white:#FFFFFF;
+    --ink:#152033;
+    --ink-soft:#2C3A50;
+    --muted:#5F6B7D;
+    --muted-2:#7C8798;
+    --line:#E6DECC;
+    --line-strong:#D3C8B0;
+    --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
+    --sans:'Pretendard','Pretendard Variable','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --shadow-s:0 1px 2px rgba(15,30,54,.05), 0 10px 24px -22px rgba(15,30,54,.5);
+    --shadow-m:0 2px 4px rgba(15,30,54,.04), 0 22px 46px -34px rgba(15,30,54,.55);
+    --nav-h:58px;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html.js{scroll-padding-top:calc(var(--nav-h) + 14px)}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.68;
+    font-size:16px;
+    letter-spacing:-.003em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  b,strong{font-weight:600}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+  ::selection{background:rgba(201,154,78,.28)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+  .narrow{max-width:760px}
+
+  /* ============ nav ============ */
+  .nav{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    background:rgba(251,248,241,.86);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s, background .25s, box-shadow .25s;
+  }
+  .nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -22px rgba(15,30,54,.6)}
+  .nav-inner{
+    display:flex;align-items:center;gap:14px;
+    height:var(--nav-h);
+    max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,28px);
+  }
+  .brand{display:flex;align-items:center;gap:9px;flex:none;min-width:0}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;background:var(--navy);
+    display:grid;place-items:center;flex:none;
+  }
+  .brand .mark span{
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);line-height:1;
+  }
+  .brand .tx{display:flex;flex-direction:column;line-height:1.1}
+  .brand .tx b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand .tx em{font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:600;margin-top:2px}
+
+  .menu{
+    display:flex;align-items:center;gap:2px;
+    margin-left:auto;min-width:0;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+    padding:2px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+  }
+  .menu::-webkit-scrollbar{display:none}
+  .menu a{
+    flex:none;white-space:nowrap;scroll-snap-align:center;
+    font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    padding:7px 10px;border-radius:999px;
+    transition:color .2s,background .2s;
+  }
+  .menu a:hover{color:var(--navy);background:rgba(15,30,54,.05)}
+  .menu a.is-active{color:#fff;background:var(--navy)}
+  @media (min-width:900px){
+    .menu a{font-size:13px;padding:8px 12px}
+  }
+
+  /* ============ hero ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--navy);
+    color:#fff;
+    padding-top:var(--nav-h);
+    isolation:isolate;
+  }
+  .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .hero-media img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transform:scale(1.04);
+    transition:opacity 1.4s ease, transform 12s linear;
+    filter:saturate(.9);
+  }
+  .hero-media img.on{opacity:.5;transform:scale(1)}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 90% at 12% 20%, rgba(10,21,38,.94) 0%, rgba(10,21,38,.72) 42%, rgba(10,21,38,.34) 72%, rgba(10,21,38,.55) 100%),
+      linear-gradient(180deg, rgba(10,21,38,.55) 0%, rgba(10,21,38,.2) 38%, rgba(10,21,38,.92) 100%);
+  }
+  .hero-inner{
+    position:relative;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:clamp(540px,88vh,760px);
+    padding-top:clamp(46px,9vh,86px);
+    padding-bottom:0;
+  }
+  .hero-top{max-width:640px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-light);
+    border:1px solid rgba(201,154,78,.42);
+    border-radius:999px;padding:6px 13px 6px 11px;
+    background:rgba(201,154,78,.08);
+  }
+  .hero-badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(30px,6.4vw,54px);
+    line-height:1.28;letter-spacing:-.025em;
+    margin:20px 0 0;
+    text-wrap:balance;
+  }
+  .hero h1 .gold{color:var(--gold-light)}
+  .hero-sub{
+    margin-top:16px;max-width:47ch;
+    font-size:clamp(13.5px,2.9vw,15.5px);line-height:1.78;
+    color:rgba(255,255,255,.78);
+  }
+  .hero-sub b{color:#fff;font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:0 22px;border-radius:999px;
+    font-size:14px;font-weight:600;letter-spacing:-.01em;
+    transition:transform .18s ease, background .2s, color .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#12203A;box-shadow:0 10px 26px -16px rgba(201,154,78,.9)}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{border-color:rgba(201,154,78,.85);color:var(--gold-light)}
+  .btn .ar{font-size:15px;opacity:.8}
+
+  .hero-foot{
+    margin-top:44px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;
+    justify-content:space-between;
+    padding:14px 0 22px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  .slidebar{display:flex;align-items:center;gap:12px;min-width:0}
+  .dots{display:flex;gap:7px;flex:none}
+  .dots button{
+    width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.28);
+    transition:background .3s,width .3s;padding:0;
+  }
+  .dots button[aria-selected="true"]{background:var(--gold);width:34px}
+  .slide-cap{
+    font-size:12px;color:rgba(255,255,255,.72);
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .slide-cap a{color:rgba(255,255,255,.9);border-bottom:1px solid rgba(201,154,78,.5);padding-bottom:1px}
+  .photo-slot{
+    display:inline-flex;align-items:center;gap:9px;flex:none;
+    font-size:11.5px;color:rgba(255,255,255,.62);
+    border:1px dashed rgba(201,154,78,.5);border-radius:999px;
+    padding:7px 13px;
+  }
+  .photo-slot span{display:flex;gap:3px}
+  .photo-slot span i{width:9px;height:12px;border-radius:2px;background:rgba(201,154,78,.35);display:block}
+
+  /* ============ start strip ============ */
+  .start{background:var(--white);border-bottom:1px solid var(--line)}
+  .start-in{padding:clamp(26px,5vw,38px) 0}
+  .start-h{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--gold);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .start-h b{font-family:var(--serif);font-size:15px;letter-spacing:-.01em;color:var(--ink);text-transform:none;font-weight:600}
+  .steps{display:grid;gap:0}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;
+    padding:16px 0;border-top:1px solid var(--line);
+  }
+  @media (min-width:760px){
+    .step{padding:4px 24px;border-top:0;border-left:1px solid var(--line)}
+    .step:first-child{padding-left:0;border-left:0}
+    .step:last-child{padding-right:0}
+  }
+  .step .n{
+    font-family:var(--serif);font-size:13px;font-weight:600;color:var(--gold);
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-dim);
+    display:grid;place-items:center;flex:none;
+  }
+  .step .t b{display:block;font-size:14.5px;font-weight:600;line-height:1.45}
+  .step .t em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .step .t a{color:var(--ink);border-bottom:1px solid var(--gold-dim)}
+
+  /* ============ sections ============ */
+  .sec{padding:clamp(52px,9vw,88px) 0;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:0}
+  .sec.tint{background:var(--paper)}
+  .sec.dark{background:var(--navy);color:#fff;border-top:0}
+  .sec.dark .kicker{color:var(--gold-light)}
+  .sec.dark .lede{color:rgba(255,255,255,.72)}
+  .sec.dark .lede b{color:#fff}
+
+  .kicker{
+    display:flex;align-items:center;gap:9px;
+    font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--gold);
+    text-transform:uppercase;
+  }
+  .kicker::before{content:"";width:22px;height:1px;background:var(--gold);display:block}
+  .sec h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(24px,5.4vw,36px);line-height:1.3;letter-spacing:-.03em;
+    margin:12px 0 0;
+  }
+  .lede{
+    margin-top:12px;max-width:62ch;
+    font-size:clamp(13.5px,2.7vw,15px);line-height:1.8;color:var(--muted);
+  }
+  .lede b{color:var(--ink);font-weight:600}
+  .sec-head{margin-bottom:clamp(26px,5vw,40px)}
+  .sec-head-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+  .sub-h{
+    font-family:var(--serif);font-size:clamp(17px,3.4vw,21px);font-weight:600;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .sub-h .tagline{font-family:var(--sans);font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .block{margin-top:clamp(34px,6vw,52px)}
+  .block:first-child{margin-top:0}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    border-radius:999px;padding:3px 9px;line-height:1.6;
+  }
+  .chip-soon{color:#8A7550;background:rgba(201,154,78,.13);border:1px dashed rgba(201,154,78,.55)}
+  .chip-got{color:#1D5C4F;background:rgba(38,110,94,.1);border:1px solid rgba(38,110,94,.26)}
+  .chip-navy{color:#fff;background:var(--navy)}
+  .chip-mine{color:#7A3F06;background:rgba(201,154,78,.22);border:1px solid rgba(201,154,78,.5)}
+
+  /* ============ blueprint (skeleton) ============ */
+  .bp-grid{display:grid;gap:16px}
+  @media (min-width:820px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .bp{
+    position:relative;min-width:0;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+    padding:20px 20px 18px;box-shadow:var(--shadow-s);
+    background-image:
+      linear-gradient(rgba(15,30,54,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(15,30,54,.028) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .bp-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .bp-head .n{font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.08em;padding-top:2px}
+  .bp-head h3{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.02em;flex:1;min-width:0}
+  .bp-head .chip{flex:none;margin-top:2px}
+  .bp-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+  .slots3{display:grid;gap:7px}
+  .slots3 li{
+    display:flex;align-items:center;gap:10px;
+    border:1px dashed var(--line-strong);border-radius:9px;
+    padding:9px 11px;font-size:12.5px;color:var(--muted-2);
+  }
+  .slots3 li b{font-family:var(--serif);font-size:11px;color:var(--gold);font-weight:600;flex:none}
+  .core8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  @media (min-width:480px){.core8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .core8 li{
+    border:1px dashed var(--line-strong);border-radius:9px;
+    aspect-ratio:1/.92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:10.5px;color:var(--muted-2);text-align:center;padding:4px;
+  }
+  .core8 li b{font-family:var(--serif);font-size:14px;color:rgba(201,154,78,.7);font-weight:600;line-height:1}
+  .steps8{display:grid;gap:0;counter-reset:s8}
+  .steps8 li{
+    display:flex;align-items:center;gap:9px;
+    padding:5px 0;font-size:12px;color:var(--muted-2);
+  }
+  .steps8 li + li{border-top:1px dashed rgba(19,37,63,.1)}
+  .steps8 .dot8{
+    width:20px;height:20px;border-radius:50%;border:1px solid var(--gold-dim);
+    display:grid;place-items:center;font-size:10px;font-family:var(--serif);color:var(--gold);flex:none;
+  }
+  .bp-foot{
+    margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted-2);line-height:1.6;
+  }
+  .bp-note{
+    margin-top:16px;display:flex;gap:11px;align-items:flex-start;
+    border-left:2px solid var(--gold);padding:2px 0 2px 14px;
+    font-size:12.5px;color:var(--muted);line-height:1.7;
+  }
+  .bp-note b{color:var(--ink)}
+
+  /* ============ 53235 ============ */
+  .sys{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#152A4A 0%,#0F1E36 46%,#0B1729 100%);
+    color:#fff;border-radius:clamp(20px,3vw,28px);
+    padding:clamp(26px,5vw,46px);
+    box-shadow:0 30px 70px -50px rgba(10,21,38,.9);
+    border:1px solid rgba(201,154,78,.22);
+  }
+  .sys::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(201,154,78,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,154,78,.05) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(80% 60% at 70% 0%,#000,transparent 75%);
+            mask-image:radial-gradient(80% 60% at 70% 0%,#000,transparent 75%);
+  }
+  .sys-top{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 30px;justify-content:space-between}
+  .sys-kicker{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .sys h3{
+    font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(22px,4.6vw,30px);line-height:1.3;margin-top:10px;
+  }
+  .sys-digits{
+    display:flex;align-items:baseline;gap:2px;
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(40px,10vw,64px);line-height:.95;letter-spacing:-.04em;
+    color:var(--gold-light);white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .sys-digits i{font-style:normal;font-size:.4em;color:rgba(228,200,142,.45);margin:0 2px;position:relative;top:-.3em}
+  .sys-sub{
+    position:relative;margin-top:16px;max-width:56ch;
+    font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.74);
+  }
+  .sys-sub b{color:var(--gold-light)}
+
+  .sys-body{position:relative;display:grid;gap:clamp(26px,4vw,40px);margin-top:clamp(26px,4vw,36px)}
+  @media (min-width:880px){.sys-body{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+  .sys-cap{
+    font-size:10.5px;letter-spacing:.18em;font-weight:700;color:rgba(228,200,142,.85);
+    text-transform:uppercase;margin-bottom:13px;
+  }
+  .split{
+    display:grid;grid-template-columns:5fr 3fr 2fr;gap:3px;
+    border-radius:12px;overflow:hidden;
+    background:rgba(255,255,255,.06);padding:3px;
+  }
+  .split .s{
+    background:linear-gradient(180deg,rgba(201,154,78,.92),rgba(201,154,78,.66));
+    color:#14213A;border-radius:9px;padding:12px 10px 11px;
+    display:flex;flex-direction:column;gap:2px;min-width:0;
+  }
+  .split .s b{font-family:var(--serif);font-size:22px;line-height:1;font-weight:700}
+  .split .s i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;opacity:.85}
+  .split .s30{background:linear-gradient(180deg,rgba(201,154,78,.72),rgba(201,154,78,.46));color:#1A2438}
+  .split .s20{background:linear-gradient(180deg,rgba(201,154,78,.5),rgba(201,154,78,.3));color:#EAF0F7}
+  .sys-rows{margin-top:14px;display:grid;gap:2px}
+  .sys-rows li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .sys-rows li:last-child{border-bottom:0}
+  .sys-rows .n{
+    font-family:var(--serif);font-size:12px;font-weight:700;color:var(--gold-light);
+    width:24px;height:24px;border-radius:50%;border:1px solid rgba(201,154,78,.45);
+    display:grid;place-items:center;flex:none;margin-top:1px;
+  }
+  .sys-rows .t{min-width:0}
+  .sys-rows .t b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+  .sys-rows .t em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.66);line-height:1.65;margin-top:1px}
+  .sys-rows .t em b{display:inline;color:var(--gold-light);font-weight:600}
+  .sys-extra{display:grid;gap:8px;margin-top:14px}
+  .sys-extra .x{
+    display:flex;gap:11px;align-items:flex-start;
+    background:rgba(255,255,255,.05);border:1px solid rgba(201,154,78,.2);
+    border-radius:11px;padding:11px 13px;
+  }
+  .sys-extra .x .n{
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);flex:none;line-height:1.35;
+  }
+  .sys-extra .x .t b{display:block;font-size:13px;font-weight:600}
+  .sys-extra .x .t em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.66);line-height:1.65}
+  .sys-extra .x .t em b{color:var(--gold-light);font-weight:600}
+
+  .flow{display:grid;gap:0;counter-reset:f}
+  .flow li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .flow li:first-child{padding-top:0}
+  .flow li:last-child{border-bottom:0;padding-bottom:0}
+  .flow .fn{
+    flex:none;width:26px;height:26px;border-radius:8px;
+    background:rgba(201,154,78,.14);border:1px solid rgba(201,154,78,.34);
+    color:var(--gold-light);font-family:var(--serif);font-size:12px;font-weight:700;
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .flow .fb b{display:block;font-size:13.5px;font-weight:600;line-height:1.55}
+  .flow .fb em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.64);line-height:1.7;margin-top:2px}
+  .flow .fb em b{color:var(--gold-light);font-weight:600}
+
+  .sys-bottom{position:relative;margin-top:clamp(26px,4vw,38px);padding-top:clamp(22px,3vw,28px);border-top:1px solid rgba(255,255,255,.13)}
+  .picks{display:grid;gap:10px}
+  @media (min-width:640px){.picks{grid-template-columns:repeat(3,1fr)}}
+  .picks > div{
+    border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 14px;
+    background:rgba(255,255,255,.035);min-width:0;
+  }
+  .picks b{display:block;font-size:13px;color:var(--gold-light);font-weight:600;letter-spacing:-.01em}
+  .picks span{display:block;font-size:12px;color:rgba(255,255,255,.66);line-height:1.65;margin-top:3px}
+  .sys-hint{
+    margin-top:18px;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.62);
+    border-left:2px solid rgba(201,154,78,.5);padding-left:13px;
+  }
+  .sys-hint b{color:var(--gold-light)}
+  .sys-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
+  .sys-cta .meta{font-size:11.5px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+  a.btn-line{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(201,154,78,.55);color:var(--gold-light);
+    border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  a.btn-line:hover{background:var(--gold);color:#14213A;border-color:var(--gold)}
+
+  /* ============ 3개월 / 타임라인 카드 ============ */
+  .duo{display:grid;gap:14px;margin-top:18px}
+  @media (min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+  .mini{
+    border:1px solid var(--line);border-radius:14px;background:var(--white);
+    padding:16px 17px;box-shadow:var(--shadow-s);min-width:0;
+  }
+  .mini-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .mini-top b{font-size:14px;font-weight:600}
+  .mini p{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .mini p b{color:var(--ink);font-weight:600}
+  .mini a{font-size:12px;color:#8A6531;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:6px}
+
+  /* ============ 성장 트랙 ============ */
+  .path{display:grid;gap:0;position:relative}
+  @media (min-width:820px){.path{grid-template-columns:1fr 64px 1fr;align-items:stretch}}
+  .pcard{
+    position:relative;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow-s);min-width:0;
+  }
+  .pcard .stage-no{
+    font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;
+  }
+  .pcard h3{font-family:var(--serif);font-size:clamp(19px,3.6vw,23px);font-weight:600;margin-top:6px;letter-spacing:-.02em}
+  .pcard .who{font-size:12px;color:var(--muted);margin-top:2px}
+  .pcard ul{margin-top:14px;display:grid;gap:8px}
+  .pcard li{display:flex;gap:9px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .pcard li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
+  .pcard .empty{
+    margin-top:14px;border:1px dashed var(--line-strong);border-radius:10px;
+    padding:11px 13px;font-size:12px;color:var(--muted-2);line-height:1.65;
+  }
+  .pcard .empty b{color:var(--muted)}
+  .path-arrow{
+    display:grid;place-items:center;padding:10px 0;
+  }
+  @media (min-width:820px){.path-arrow{padding:0}}
+  .path-arrow span{
+    font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--gold);
+    display:flex;align-items:center;gap:8px;
+  }
+  .path-arrow span::before,.path-arrow span::after{content:"";width:26px;height:1px;background:var(--gold-dim)}
+  @media (min-width:820px){
+    .path-arrow span{writing-mode:vertical-rl;letter-spacing:.2em}
+    .path-arrow span::before,.path-arrow span::after{width:1px;height:22px}
+  }
+
+  /* ============ tabs ============ */
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    border-bottom:1px solid var(--line);
+    min-width:0;margin-bottom:clamp(20px,3vw,28px);
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{
+    flex:none;white-space:nowrap;position:relative;
+    padding:12px 14px 13px;font-size:13.5px;font-weight:600;color:var(--muted);
+    border-bottom:2px solid transparent;margin-bottom:-1px;
+    transition:color .2s,border-color .2s;
+  }
+  .tabs button small{font-size:10.5px;letter-spacing:.1em;color:var(--gold);margin-right:6px;font-weight:700}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+  .tabs button:hover{color:var(--ink)}
+  .panel[hidden]{display:none}
+  .panel-in{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ============ 엔트리 ============ */
+  .acad-facts{display:grid;gap:10px;margin-bottom:18px}
+  @media (min-width:700px){.acad-facts{grid-template-columns:repeat(3,1fr)}}
+  .fact{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--white);min-width:0}
+  .fact span{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .fact b{display:block;font-size:14px;font-weight:600;margin-top:5px;line-height:1.45}
+  .fact em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.55}
+
+  .tbl-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white);box-shadow:var(--shadow-s)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{
+    background:rgba(15,30,54,.04);
+    font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);
+    text-align:left;padding:11px 14px;text-transform:uppercase;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:12px 14px;border-bottom:1px solid rgba(230,222,204,.7);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td.wk{white-space:nowrap;font-weight:600;width:62px}
+  td.wk span{display:block;font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700}
+  td.topic b{font-weight:600}
+  td.topic em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+  td.person{white-space:nowrap;color:var(--ink-soft);font-size:12.5px}
+  td.day{white-space:nowrap;color:var(--muted);font-size:12.5px}
+  tr.mine td{background:rgba(201,154,78,.09)}
+  tr.mine td.person{color:#7A3F06;font-weight:600}
+  tr.off td{color:var(--muted-2)}
+  tr.off td.topic b{color:var(--muted)}
+
+  /* ============ 셀톡스온 ============ */
+  .appbar{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    background:linear-gradient(135deg,#123A34,#0F2A2C 70%,#122A3E);
+    color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:22px;
+  }
+  .appbar .t b{display:block;font-size:14.5px;font-weight:600}
+  .appbar .t span{display:block;font-size:12px;color:rgba(255,255,255,.68);margin-top:2px}
+  .appbar a{
+    flex:none;font-size:12.5px;font-weight:700;color:#0F2A2C;background:#B9E3D5;
+    border-radius:999px;padding:9px 16px;
+  }
+  .appbar a:hover{background:#D8F1E8}
+
+  .rules{display:grid;gap:10px}
+  @media (min-width:700px){.rules{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1000px){.rules.four{grid-template-columns:repeat(4,1fr)}}
+  .rule{
+    border:1px solid var(--line);border-radius:12px;background:var(--white);
+    padding:13px 15px;min-width:0;
+  }
+  .rule b{display:block;font-size:13px;font-weight:600}
+  .rule span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+  .rule span b{display:inline;color:var(--ink);font-weight:600}
+  .rule.note{background:rgba(201,154,78,.07);border-color:rgba(201,154,78,.32)}
+
+  .h3{font-family:var(--serif);font-size:clamp(16px,3.2vw,19px);font-weight:600;letter-spacing:-.02em;margin:30px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .h3 small{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .h3:first-child{margin-top:0}
+
+  .stage-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;min-width:0;padding-bottom:2px}
+  .stage-tabs::-webkit-scrollbar{display:none}
+  .stage-tabs button{
+    flex:none;border:1px solid var(--line);background:var(--white);
+    border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--muted);
+    transition:all .2s;white-space:nowrap;
+  }
+  .stage-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stage-tabs button small{display:block;font-size:10px;letter-spacing:.04em;opacity:.75;font-weight:600}
+
+  .ct-stage{
+    border:1px solid var(--line);border-radius:16px;background:var(--white);
+    padding:20px;box-shadow:var(--shadow-s);
+  }
+  .ct-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .ct-days{
+    font-family:var(--serif);font-size:12px;font-weight:700;color:#fff;background:var(--navy);
+    border-radius:999px;padding:3px 11px;letter-spacing:.02em;
+  }
+  .ct-fs{font-size:11px;font-weight:700;color:#1D5C4F;background:rgba(38,110,94,.1);border-radius:999px;padding:3px 10px}
+  .ct-fs.zero{color:var(--muted);background:rgba(15,30,54,.05)}
+  .ct-stage h4{font-family:var(--serif);font-size:clamp(16px,3.2vw,19px);font-weight:600;letter-spacing:-.02em;line-height:1.45}
+  .ct-stage .sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+  .meals{display:grid;gap:7px;margin-top:14px}
+  .meals li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.6}
+  .meals i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em;padding-top:2px}
+  .meals span b{font-weight:600}
+  .ct-tip{
+    margin-top:14px;padding:11px 13px;border-radius:10px;background:rgba(15,30,54,.035);
+    font-size:12.5px;color:var(--ink-soft);line-height:1.7;
+  }
+  .ct-tip b{color:var(--ink);font-weight:600}
+  .duo-in{display:grid;gap:14px;margin-top:4px}
+  @media (min-width:840px){.duo-in{grid-template-columns:1fr 1fr}}
+
+  .sup{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:6px 16px}
+  .sup > div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(230,222,204,.7);font-size:12.5px;line-height:1.7}
+  .sup > div:last-child{border-bottom:0}
+  .sup b{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+  .sup span{color:var(--ink-soft);min-width:0}
+  .sup .first{background:rgba(201,154,78,.06);margin:0 -16px;padding:11px 16px;border-bottom:0}
+  .sup .first b{color:#8A6531}
+
+  .food{display:grid;gap:14px}
+  @media (min-width:840px){.food{grid-template-columns:1fr 1fr}}
+  .food-box{border:1px solid var(--line);border-radius:14px;background:var(--white);padding:17px 18px;min-width:0}
+  .food-box h4{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+  .food-box h4 .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}
+  .food-box.no h4 .ic{background:rgba(184,58,35,.1);color:#B83A23}
+  .food-box.ok h4 .ic{background:rgba(38,110,94,.12);color:#1D5C4F}
+  .food-box dl{margin-top:11px;display:grid;gap:9px}
+  .food-box dt{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .food-box dd{font-size:12.5px;line-height:1.75;color:var(--ink-soft);margin-top:2px}
+  .food-box.no{background:rgba(184,58,35,.03);border-color:rgba(184,58,35,.16)}
+
+  .set-grid{display:grid;gap:16px}
+  @media (min-width:900px){.set-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}}
+  .price{
+    background:linear-gradient(150deg,#16294A,#0F1E36);color:#fff;border-radius:18px;
+    padding:22px;border:1px solid rgba(201,154,78,.24);
+  }
+  .price .lbl{font-size:10.5px;letter-spacing:.18em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .price .old{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .price .old s{text-decoration-color:rgba(255,255,255,.4)}
+  .price .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .price .now span{font-size:13px;color:rgba(255,255,255,.75)}
+  .price .now b{font-family:var(--serif);font-size:clamp(30px,7vw,40px);font-weight:700;color:var(--gold-light);line-height:1;letter-spacing:-.02em}
+  .price .now b small{font-size:.45em;font-weight:600;margin-left:2px}
+  .price .hp{margin-top:9px;display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold-light);border:1px solid rgba(201,154,78,.4);border-radius:999px;padding:4px 11px}
+  .price .save{margin-top:14px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+  .price .save b{color:#B9E3D5;font-weight:700}
+  .price .note{margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.65}
+  .tbl-wrap.small table{font-size:12.5px}
+  .tbl-wrap.small tbody td{padding:9px 12px}
+  .tbl-wrap.small thead th{padding:9px 12px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-soft)}
+  tr.sum td{font-weight:700;background:rgba(15,30,54,.04);border-top:1px solid var(--line-strong)}
+
+  /* ============ 떼즈블랑 ============ */
+  .tez-hero{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+    background:linear-gradient(135deg,#2A1E36,#181B2E 60%,#101B2C);
+    color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:22px;
+    border:1px solid rgba(201,154,78,.2);
+  }
+  .tez-hero .t b{display:block;font-family:var(--serif);font-size:clamp(19px,4vw,24px);font-weight:600;letter-spacing:-.02em}
+  .tez-hero .t span{display:block;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:6px;max-width:52ch;line-height:1.7}
+  .tez-hero .num{display:flex;align-items:baseline;gap:6px;flex:none}
+  .tez-hero .num b{font-family:var(--serif);font-size:clamp(40px,9vw,58px);font-weight:700;color:var(--gold-light);line-height:1}
+  .tez-hero .num small{font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55);font-weight:700}
+
+  .kit{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden}
+  @media (min-width:760px){.kit{grid-template-columns:1fr 1fr}}
+  .kit li{display:flex;gap:13px;padding:14px 17px;border-bottom:1px solid rgba(230,222,204,.7);min-width:0}
+  @media (min-width:760px){
+    .kit li:nth-child(odd){border-right:1px solid rgba(230,222,204,.7)}
+    .kit li:nth-last-child(2){border-bottom:0}
+    .kit li:last-child{border-bottom:0;grid-column:1/-1;border-right:0}
+  }
+  .kit li:last-child{border-bottom:0}
+  .kit .n{
+    font-family:var(--serif);font-size:12px;font-weight:700;color:var(--gold);
+    width:24px;height:24px;border-radius:50%;border:1px solid var(--gold-dim);
+    display:grid;place-items:center;flex:none;margin-top:1px;
+  }
+  .kit .b b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+  .kit .b em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
+  .kit li.hl{background:rgba(201,154,78,.07)}
+  .kit li.hl .n{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  details.acc{
+    border:1px solid var(--line);border-radius:14px;background:var(--white);
+    margin-top:10px;overflow:hidden;
+  }
+  details.acc[open]{box-shadow:var(--shadow-s)}
+  details.acc summary{
+    display:flex;align-items:center;gap:12px;
+    padding:15px 17px;cursor:pointer;list-style:none;
+    font-size:13.5px;font-weight:600;line-height:1.5;
+  }
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary .k{
+    font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--gold);
+    flex:none;min-width:34px;letter-spacing:.02em;
+  }
+  details.acc summary .tg{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto;text-align:right;flex:none}
+  details.acc summary .pl{
+    flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;position:relative;margin-left:4px;
+  }
+  details.acc summary .pl::before,details.acc summary .pl::after{
+    content:"";position:absolute;background:var(--muted);border-radius:1px;transition:transform .25s,opacity .25s;
+  }
+  details.acc summary .pl::before{width:9px;height:1.5px}
+  details.acc summary .pl::after{width:1.5px;height:9px}
+  details.acc[open] summary .pl::after{opacity:0}
+  details.acc[open] summary .pl{border-color:var(--gold)}
+  .acc-body{padding:0 17px 18px;border-top:1px solid rgba(230,222,204,.7);padding-top:15px}
+  .acc-body .lead{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+
+  .tx-steps{display:grid;gap:0;margin-top:12px}
+  @media (min-width:560px){.tx-steps{grid-template-columns:1fr 1fr;gap:0 18px}}
+  .tx-steps .col h5{font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
+  .tx-steps ol{display:flex;flex-wrap:wrap;gap:5px 0;align-items:center}
+  .tx-steps li{
+    font-size:12.5px;color:var(--ink-soft);position:relative;padding-right:16px;line-height:1.5;
+  }
+  .tx-steps li::after{content:"›";position:absolute;right:5px;color:var(--line-strong);font-size:12px}
+  .tx-steps li:last-child::after{display:none}
+  .tx-steps li.key{color:#7A3F06;font-weight:600}
+  .tx-steps li.mask{color:#1D5C4F;font-weight:600}
+
+  .week-grid{display:grid;gap:14px;margin-top:14px}
+  @media (min-width:760px){.week-grid{grid-template-columns:1fr 1fr}}
+  .week{border:1px solid var(--line);border-radius:14px;background:var(--white);padding:15px 17px;min-width:0}
+  .week .wh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .week .wh b{font-size:13px;font-weight:600}
+  .week .wh span{font-size:11px;color:var(--muted)}
+  .week ul{display:grid;gap:0}
+  .week li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(211,200,176,.65)}
+  .week li:last-child{border-bottom:0}
+  .week .d{font-size:12px;font-weight:700;color:var(--muted)}
+  .week li.gold .d{color:#8A6531}
+  .week .r{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+  .pill{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;line-height:1.7;white-space:nowrap}
+  .pill.peel{background:rgba(184,58,35,.1);color:#9E3B27}
+  .pill.sooth{background:rgba(60,110,170,.12);color:#2F5C93}
+  .pill.hemp{background:rgba(38,110,94,.12);color:#1D5C4F}
+  .pill.vitc{background:rgba(201,154,78,.16);color:#7A5A18}
+  .pill.gold{background:rgba(201,154,78,.3);color:#6A4A0C}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--muted)}
+  .legend > span:first-child{margin-right:2px;font-weight:600}
+
+  .warn-list{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:16px 18px}
+  .warn-list li{display:flex;gap:9px;font-size:12.5px;line-height:1.75;color:var(--ink-soft)}
+  .warn-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
+  .warn-list li b{font-weight:600}
+
+  /* ============ 영상실 ============ */
+  .films{display:grid;gap:16px}
+  @media (min-width:720px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1020px){.films{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .film{
+    display:flex;flex-direction:column;min-width:0;
+    background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow-s);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+  }
+  .film:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
+  .film .thumb{position:relative;aspect-ratio:16/9;background:#0E1A2C;overflow:hidden;display:block}
+  .film .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .film:hover .thumb img{transform:scale(1.04)}
+  .film .dur{
+    position:absolute;right:9px;bottom:9px;background:rgba(10,21,38,.82);color:#fff;
+    font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .film .play{
+    position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  }
+  .film .play i{
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(10,21,38,.55);border:1px solid rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    display:grid;place-items:center;transition:background .25s,transform .25s;
+  }
+  .film .play i::before{
+    content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;
+    margin-left:3px;
+  }
+  .film:hover .play i{background:var(--gold);border-color:var(--gold);transform:scale(1.06)}
+  .film:hover .play i::before{border-left-color:#14213A}
+  .film-body{padding:15px 17px 17px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ftag{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .film-body b{font-size:14.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
+  .film-body em{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .fmeta{margin-top:auto;padding-top:9px;font-size:11px;color:var(--muted-2);letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .fmeta .ch{color:var(--ink-soft);font-weight:600}
+
+  .chans{display:grid;gap:14px;margin-top:16px}
+  @media (min-width:720px){.chans{grid-template-columns:1fr 1fr}}
+  .chan{
+    display:flex;align-items:center;gap:14px;min-width:0;
+    border:1px solid var(--line);border-radius:14px;background:var(--white);
+    padding:15px 17px;transition:border-color .2s,transform .2s,box-shadow .2s;
+  }
+  .chan:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-s)}
+  .chan .av{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    background:var(--navy);color:var(--gold-light);display:grid;place-items:center;
+    font-family:var(--serif);font-size:16px;font-weight:700;
+  }
+  .chan .tx{min-width:0;flex:1}
+  .chan .tx b{display:block;font-size:14px;font-weight:600;line-height:1.4}
+  .chan .tx span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.55}
+  .chan .go{flex:none;font-size:11.5px;font-weight:700;color:var(--gold);white-space:nowrap}
+
+  /* ============ AI 도구함 ============ */
+  .tools{display:grid;gap:14px}
+  @media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{
+    position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    padding:19px 20px 18px;box-shadow:var(--shadow-s);
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s;
+  }
+  .tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
+  .tool .ico{
+    width:38px;height:38px;border-radius:11px;background:rgba(15,30,54,.045);
+    display:grid;place-items:center;color:var(--navy);flex:none;
+  }
+  .tool .ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .tool h3{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+  .tool p{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .tool .open{
+    margin-top:auto;display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:700;color:#8A6531;
+  }
+  .tool .open::after{content:"↗";font-size:13px;transition:transform .2s}
+  .tool:hover .open::after{transform:translate(2px,-2px)}
+  .tool .stamp{
+    position:absolute;top:16px;right:16px;font-size:9.5px;letter-spacing:.1em;font-weight:700;
+    color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+  }
+
+  /* ============ 2027 일정 ============ */
+  .stand{display:grid;gap:10px;margin-bottom:24px}
+  @media (min-width:820px){.stand{grid-template-columns:repeat(3,1fr)}}
+  .stand > div{
+    border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:14px 16px;
+    background:rgba(255,255,255,.04);min-width:0;
+  }
+  .stand span{display:block;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .stand b{display:block;font-size:14px;font-weight:600;margin-top:5px;line-height:1.45}
+  .stand em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.6}
+  .sec.dark .stand em b{color:var(--gold-light)}
+
+  .filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:8px;min-width:0}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{
+    flex:none;white-space:nowrap;font-size:12px;font-weight:600;
+    border:1px solid rgba(255,255,255,.24);border-radius:999px;
+    padding:7px 14px;color:rgba(255,255,255,.72);
+    transition:all .2s;
+  }
+  .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14213A}
+  .filters button:hover{border-color:rgba(201,154,78,.7)}
+
+  .cal{margin-top:8px}
+  .mg{border-top:1px solid rgba(255,255,255,.14)}
+  .mg:first-child{border-top:0}
+  .mg-t{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--serif);font-size:13px;font-weight:600;color:var(--gold-light);
+    padding:16px 2px 8px;letter-spacing:.02em;
+  }
+  .mg-t span{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.4);font-weight:700}
+  .evs{display:grid;gap:0;padding-bottom:8px}
+  .ev{
+    display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;
+    padding:11px 0;border-top:1px solid rgba(255,255,255,.07);
+    align-items:start;
+  }
+  @media (min-width:720px){
+    .ev{grid-template-columns:78px minmax(0,1fr) 146px;gap:18px}
+  }
+  .ev:first-child{border-top:0}
+  .ev-d{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .ev-d b{font-family:var(--serif);font-size:14px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .ev-d i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.42)}
+  .ev-b{min-width:0}
+  .ev-b b{display:block;font-size:13.5px;font-weight:600;color:#fff;line-height:1.5}
+  .ev-b em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.58);line-height:1.65;margin-top:2px}
+  .ev-b .co{
+    display:inline-block;margin-top:5px;font-size:11px;color:var(--gold-light);
+    background:rgba(201,154,78,.12);border-radius:5px;padding:2px 7px;line-height:1.6;
+  }
+  .ev-b .co.warn{color:#F0C7A8;background:rgba(214,138,86,.14)}
+  .ev-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  @media (min-width:720px){.ev-tags{justify-content:flex-end}}
+  .ev-tag{
+    font-size:10px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:2px 8px;
+    color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);white-space:nowrap;
+  }
+  .ev-tag.t-overseas{color:#14213A;background:var(--gold-light);border-color:var(--gold-light)}
+  .ev-tag.t-focus{color:#14213A;background:rgba(185,227,213,.9);border-color:transparent}
+  .ev.mine .ev-b b{color:var(--gold-light)}
+  .ev.mine .ev-tag.t-mine{color:#14213A;background:var(--gold);border-color:var(--gold)}
+  .ev[hidden]{display:none}
+  .mg[hidden]{display:none}
+  .cal-note{
+    margin-top:22px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.5);
+    border-left:2px solid rgba(201,154,78,.45);padding-left:13px;
+  }
+  .cal-note b{color:rgba(255,255,255,.78)}
+  .cal-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px}
+  .cal-sub b{color:var(--gold-light)}
+
+  /* ============ 준비 중 ============ */
+  .todo{display:grid;gap:10px}
+  @media (min-width:760px){.todo{grid-template-columns:1fr 1fr}}
+  .todo li{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1px dashed var(--line-strong);border-radius:12px;padding:14px 16px;
+    background:var(--white);min-width:0;
+  }
+  .todo .n{
+    font-family:var(--serif);font-size:11px;font-weight:700;color:var(--gold);
+    flex:none;padding-top:2px;
+  }
+  .todo .t b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+  .todo .t span{display:block;font-size:12px;color:var(--muted);line-height:1.65;margin-top:2px}
+
+  /* ============ footer ============ */
+  .foot{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:clamp(34px,6vw,50px) 0 calc(30px + env(safe-area-inset-bottom))}
+  .foot-in{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:flex-start}
+  .foot .fbrand{display:flex;align-items:center;gap:11px}
+  .foot .fbrand .mark{width:34px;height:34px;border-radius:9px;background:rgba(201,154,78,.14);display:grid;place-items:center;flex:none}
+  .foot .fbrand .mark span{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:16px}
+  .foot .fbrand b{display:block;font-family:var(--serif);font-size:15px;color:#fff;font-weight:600}
+  .foot .fbrand em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:rgba(201,154,78,.85);margin-top:2px;font-weight:600}
+  .foot ul.finfo{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;margin-top:10px}
+  .foot ul.finfo li{display:flex;align-items:center;gap:6px}
+  .foot ul.finfo li::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(201,154,78,.7)}
+  .foot .lock{
+    display:inline-flex;align-items:center;gap:7px;font-size:11px;
+    border:1px solid rgba(201,154,78,.3);border-radius:999px;padding:5px 11px;color:rgba(201,154,78,.9);
+  }
+
+  /* ============ reveal ============ */
+  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none;transition:none}
+    .hero-media img{transition:opacity .4s}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="우리그룹 시스템 허브 홈">
+      <span class="mark" aria-hidden="true"><span>우</span></span>
+      <span class="tx"><b>우리그룹</b><em>SYSTEM HUB</em></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="#system">성공 시스템</a>
+      <a href="#track">성장 트랙</a>
+      <a href="#academy">아카데미·제품</a>
+      <a href="#films">영상실</a>
+      <a href="#tools">AI 도구함</a>
+      <a href="#calendar">연간일정</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-label="우리그룹 시스템 허브 소개">
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <img src="assets/30th.jpg" alt="" class="on" width="1280" height="720">
+      <img src="assets/line-leader-istanbul.jpg" alt="" loading="lazy" width="1280" height="720">
+      <img src="assets/vision-phuquoc.jpg" alt="" loading="lazy" width="1280" height="720">
+    </div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-top">
+        <span class="hero-badge"><i aria-hidden="true"></i>하이리빙 최대 모그룹 · 그룹원 전용</span>
+        <h1>성공은 좋은 시스템을<br><span class="gold">만나는 순간</span> 시작됩니다</h1>
+        <p class="hero-sub">
+          우리그룹 공식 시스템 허브입니다. <b>53235 후원시스템</b>부터 성장 트랙, 아카데미와 제품,
+          영상실, 2027 연간 일정까지 — 처음 시작하는 사업자도 이 한 페이지에서 길을 찾습니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#system">53235 · 성공 시스템 보기 <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#calendar">2027 연간 일정 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <div class="slidebar">
+          <div class="dots" id="heroDots" role="tablist" aria-label="비전 슬라이드 선택">
+            <button type="button" role="tab" aria-selected="true" aria-label="슬라이드 1 · 하이리빙 30주년"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="슬라이드 2 · 라인리더 세미나 이스탄불"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="슬라이드 3 · 비전세미나 푸꾸옥"></button>
+          </div>
+          <p class="slide-cap" id="heroCap" aria-live="polite">
+            <a href="https://youtu.be/3LkRRNhTbZ4" target="_blank" rel="noopener">함께 만든 30년 · 하이리빙 30주년</a>
+          </p>
+        </div>
+        <span class="photo-slot">
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          여행 사진 5~7장 자리 · 준비 중
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 시작 안내 ================= -->
+  <section class="start" aria-label="처음 오셨다면">
+    <div class="wrap start-in">
+      <p class="start-h">처음 오셨다면 <b>세 단계면 충분합니다</b></p>
+      <div class="steps">
+        <div class="step">
+          <span class="n" aria-hidden="true">1</span>
+          <div class="t">
+            <b>5분 · 우리그룹 방식 이해하기</b>
+            <em><a href="#system">53235 후원시스템</a>만 읽어도 초기 3개월의 흐름이 잡힙니다.</em>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n" aria-hidden="true">2</span>
+          <div class="t">
+            <b>오늘 · 내 달 일정 확인하기</b>
+            <em><a href="#calendar">2027 연간 일정</a>에서 스폰서미팅·포커스데이·해외 일정을 봅니다.</em>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n" aria-hidden="true">3</span>
+          <div class="t">
+            <b>이번 주 · 다음 교재 찾기</b>
+            <em><a href="#academy">아카데미·제품</a>에서 엔트리·셀톡스온·떼즈블랑을 확인합니다.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 성공 시스템 ================= -->
+  <section class="sec" id="system" aria-labelledby="h-system">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 01</p>
+        <h2 id="h-system">성공 시스템</h2>
+        <p class="lede">
+          우리그룹의 뼈대입니다. <b>성공의 3원칙 → 8-CORE → 성공의 8단계 → 초기 3개월 → 1년 행사</b> 순서로
+          한 줄씩 채워 갑니다. 지금은 <b>뼈대</b>를 먼저 세워 두었고, 대표님 자료가 오는 대로 같은 자리에 그대로 들어갑니다.
+        </p>
+      </div>
+
+      <div class="bp-grid reveal">
+        <article class="bp">
+          <div class="bp-head">
+            <span class="n">01</span>
+            <h3>성공의 3원칙</h3>
+            <span class="chip chip-soon">준비 중</span>
+          </div>
+          <p class="bp-desc">우리그룹이 말하는 성공의 세 가지 원칙을 대표님 말씀 인용과 함께 세 줄로 정리합니다.</p>
+          <ol class="slots3">
+            <li><b>01</b>첫 번째 원칙</li>
+            <li><b>02</b>두 번째 원칙</li>
+            <li><b>03</b>세 번째 원칙</li>
+          </ol>
+          <p class="bp-foot">원칙 문구와 대표님 말씀을 받으면 이 카드에 바로 채웁니다.</p>
+        </article>
+
+        <article class="bp">
+          <div class="bp-head">
+            <span class="n">02</span>
+            <h3>8-CORE</h3>
+            <span class="chip chip-soon">준비 중</span>
+          </div>
+          <p class="bp-desc">사업자가 갖춰야 할 여덟 가지 핵심 항목과 각 한 줄 설명을 담습니다.</p>
+          <ul class="core8">
+            <li><b>1</b>준비 중</li>
+            <li><b>2</b>준비 중</li>
+            <li><b>3</b>준비 중</li>
+            <li><b>4</b>준비 중</li>
+            <li><b>5</b>준비 중</li>
+            <li><b>6</b>준비 중</li>
+            <li><b>7</b>준비 중</li>
+            <li><b>8</b>준비 중</li>
+          </ul>
+          <p class="bp-foot">여덟 항목의 이름과 설명을 받으면 번호 순서대로 채웁니다.</p>
+        </article>
+
+        <article class="bp">
+          <div class="bp-head">
+            <span class="n">03</span>
+            <h3>성공의 8단계</h3>
+            <span class="chip chip-soon">준비 중</span>
+          </div>
+          <p class="bp-desc">시작에서 정착까지 여덟 단계. 단계별 도식이 있으면 함께 넣습니다.</p>
+          <ol class="steps8">
+            <li><span class="dot8">1</span>1단계</li>
+            <li><span class="dot8">2</span>2단계</li>
+            <li><span class="dot8">3</span>3단계</li>
+            <li><span class="dot8">4</span>4단계</li>
+            <li><span class="dot8">5</span>5단계</li>
+            <li><span class="dot8">6</span>6단계</li>
+            <li><span class="dot8">7</span>7단계</li>
+            <li><span class="dot8">8</span>8단계</li>
+          </ol>
+          <p class="bp-foot">단계 이름과 그림·도식을 받으면 이 자리에 이어 붙입니다.</p>
+        </article>
+      </div>
+
+      <p class="bp-note">
+        <span aria-hidden="true">◇</span>
+        <span><b>왜 비워 두었나요?</b> 확인되지 않은 내용을 추측해 채우지 않습니다. 빈 칸은 모두 표시해 두었으니,
+        자료가 도착하는 대로 그 자리에만 넣으면 됩니다.</span>
+      </p>
+
+      <!-- 53235 -->
+      <div class="block">
+        <div class="sec-head-row reveal" style="margin-bottom:18px">
+          <div>
+            <h3 class="sub-h"><span class="tagline">System Core</span> 53235 후원시스템</h3>
+            <p class="lede" style="margin-top:8px">
+              내 시간을 어떻게 나누고(<b>5·3·2</b>), 주력 파트너를 어떻게 키우고(<b>3</b>),
+              후원을 어디까지 내려갈지(<b>5</b>) 정한 우리그룹 후원 시스템입니다.
+            </p>
+          </div>
+          <a class="chip chip-got" href="https://youtu.be/mo6tD_1wvfs" target="_blank" rel="noopener">강의 원본 확인됨</a>
+        </div>
+
+        <div class="sys reveal">
+          <div class="sys-top">
+            <div>
+              <p class="sys-kicker">Mission 5 · 3 · 2 · 3 · 5</p>
+              <h3>한 사람을 온 힘으로 성공시키는 구조</h3>
+            </div>
+            <p class="sys-digits" aria-label="5 3 2 3 5">
+              <span>5</span><i>·</i><span>3</span><i>·</i><span>2</span><i>·</i><span>3</span><i>·</i><span>5</span>
+            </p>
+          </div>
+          <p class="sys-sub">
+            <b>50·30·20</b>은 중요도 순서가 아니라 <b>시간 배분 방법</b>입니다.
+            가장 중요한 일은 주력 파트너를 찾는 것 — 1라인을 온 힘으로 성공시킨 노하우가 2·3라인을 훨씬 쉽게 만듭니다.
+          </p>
+
+          <div class="sys-body">
+            <div class="sys-col">
+              <p class="sys-cap">시간 배분 · 내 노력의 몫</p>
+              <div class="split" role="img" aria-label="주력 라인 1명에게 50퍼센트, 나머지 라인 2명에게 30퍼센트, 새 소비자와 신규 소개에 20퍼센트">
+                <div class="s s50"><b>5</b><i>50%</i></div>
+                <div class="s s30"><b>3</b><i>30%</i></div>
+                <div class="s s20"><b>2</b><i>20%</i></div>
+              </div>
+              <ul class="sys-rows">
+                <li><span class="n">5</span><span class="t"><b>주력 라인 1명</b><em>내 시간·노력의 <b>50%</b>를 이 한 사람에게 집중</em></span></li>
+                <li><span class="n">3</span><span class="t"><b>나머지 라인 2명</b><em>두 사람에게 <b>30%</b>를 나눠 투자</em></span></li>
+                <li><span class="n">2</span><span class="t"><b>새 소비자 · 신규 소개</b><em>새 사람을 만나고 소개하는 일에 <b>20%</b></em></span></li>
+              </ul>
+              <div class="sys-extra">
+                <div class="x">
+                  <span class="n">3</span>
+                  <span class="t"><b>3라인 찾아주기</b><em>주력 파트너에게 <b>3라인(A1·A2·A3)</b>이 서도록 도와줍니다</em></span>
+                </div>
+                <div class="x">
+                  <span class="n">5</span>
+                  <span class="t"><b>5단계 후원</b><em>후원은 <b>5단계까지</b> 내려가 나보다 큰 파트너를 만납니다</em></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sys-col">
+              <p class="sys-cap">실행 순서 · 한 주의 흐름</p>
+              <ol class="flow">
+                <li>
+                  <span class="fn">1</span>
+                  <span class="fb"><b>주 5명을 스폰서에게 소개</b><em>제품·사업 설명(쇼더플랜)은 잘하는 스폰서가 합니다. 평균 <b>1~2명</b>이 관심을 보입니다.</em></span>
+                </li>
+                <li>
+                  <span class="fn">2</span>
+                  <span class="fb"><b>3라인이 나올 때까지 반복</b><em>관심자는 바로 다음 주에 또 소개합니다. 그동안 설명을 수십 번 보며 배웁니다.</em></span>
+                </li>
+                <li>
+                  <span class="fn">3</span>
+                  <span class="fb"><b>내가 A1의 5명에게 직접 설명</b><em>3라인이 서면 내 차례입니다. A1의 3라인이 만들어집니다.</em></span>
+                </li>
+                <li>
+                  <span class="fn">4</span>
+                  <span class="fb"><b>5단계까지 복제</b><em>2층도 같은 방식으로. <b>6개월~1년</b>이면 그림이 완성되고, 5단계에서 나보다 큰 파트너를 만납니다.</em></span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="sys-bottom">
+            <p class="sys-cap">주력 라인 고르는 기준 3가지</p>
+            <div class="picks">
+              <div><b>시스템 100%</b><span>시스템을 그대로 따르는 리더</span></div>
+              <div><b>간절함 · 적극성</b><span>“5명 말고 10명”처럼 후원을 간절히 원하는 리더</span></div>
+              <div><b>큰 목표 · 꿈</b><span>목표와 꿈이 큰 리더 — 셋이 비슷하면 믿음이 가는 사람</span></div>
+            </div>
+            <p class="sys-hint">
+              이름은 <b>53235</b>이지만 실제 배분은 <b>50 · 30 · 20</b>입니다. 숫자를 외우기보다
+              “한 사람에게 절반을 쓰고, 둘에게 3할, 새 사람에게 2할”로 기억하세요.
+            </p>
+            <div class="sys-cta">
+              <a class="btn-line" href="https://youtu.be/mo6tD_1wvfs" target="_blank" rel="noopener">53235 특강 영상 보기 <span aria-hidden="true">↗</span></a>
+              <span class="meta">이성구의두번째인생 · 2022. 2. 4. · 17분</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo reveal">
+          <div class="mini">
+            <div class="mini-top"><b>초기 3개월 · 53235 후원시스템</b><span class="chip chip-got">연결됨</span></div>
+            <p>첫 3개월은 <b>3라인을 세우는 기간</b>입니다. 위 시스템대로 주 5명 소개를 반복하며 주력 라인의 3라인을 만들어 줍니다.</p>
+            <a href="#system">시스템 다시 보기 ↑</a>
+          </div>
+          <div class="mini">
+            <div class="mini-top"><b>초기 3개월 · 골드후원</b><span class="chip chip-soon">준비 중</span></div>
+            <p>첫 3개월에 골드후원으로 무엇을 하는지, 후원 조건과 순서를 대표님 확인 후 이 카드에 정리합니다.</p>
+          </div>
+        </div>
+
+        <div class="duo reveal" style="margin-top:14px">
+          <div class="mini">
+            <div class="mini-top"><b>1년 연간 행사 캘린더</b><span class="chip chip-got">연결됨</span></div>
+            <p>2027년 우리그룹 연간 일정을 그대로 옮겼습니다. 매주 금 스폰서미팅, 매월 포커스데이, 해외 3대 일정까지 한 표에 있습니다.</p>
+            <a href="#calendar">2027 일정표 보기 ↓</a>
+          </div>
+          <div class="mini">
+            <div class="mini-top"><b>우리그룹 공식 영상</b><span class="chip chip-got">3편 확인</span></div>
+            <p>30주년 기념 영상, 2026 비전세미나 푸꾸옥, 2026 라인리더 세미나 이스탄불 — 공식 채널 원본으로 연결합니다.</p>
+            <a href="#films">영상실 가기 ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 성장 트랙 ================= -->
+  <section class="sec tint" id="track" aria-labelledby="h-track">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 02</p>
+        <h2 id="h-track">성장 트랙</h2>
+        <p class="lede">
+          초기 사업자가 <b>하이마스타 스쿨</b>로 시작해 <b>비즈니스 전문가 과정</b>으로 이어지는 두 단계 구조입니다.
+          두 과정의 상세 커리큘럼과 신청 링크는 확인되는 대로 채웁니다.
+        </p>
+      </div>
+
+      <div class="path reveal">
+        <article class="pcard">
+          <p class="stage-no">STEP 01</p>
+          <h3>하이마스타 스쿨</h3>
+          <p class="who">초기 사업자 · 시작하는 사람을 위한 첫 과정</p>
+          <ul>
+            <li>대상 — 이제 시작하는 초기 사업자</li>
+            <li>목표 — 우리그룹 시스템에 처음 발을 들이는 단계</li>
+          </ul>
+          <div class="empty"><b>준비 중</b> · 과정 기간, 커리큘럼, 신청 방법은 확인 후 이 카드에 넣습니다.</div>
+        </article>
+
+        <div class="path-arrow" aria-hidden="true"><span>NEXT</span></div>
+
+        <article class="pcard">
+          <p class="stage-no">STEP 02</p>
+          <h3>비즈니스 전문가 과정</h3>
+          <p class="who">성장 사업자 · 사람을 키우는 단계</p>
+          <ul>
+            <li>대상 — 팀을 만들고 키우는 성장 사업자</li>
+            <li>목표 — 53235로 파트너를 세우고 복제하는 단계</li>
+          </ul>
+          <div class="empty"><b>준비 중</b> · 과정 기간과 세부 커리큘럼은 확인 후 이 카드에 넣습니다.</div>
+        </article>
+      </div>
+
+      <p class="bp-note reveal">
+        <span aria-hidden="true">◇</span>
+        <span><b>확인 부탁드립니다.</b> 2027 일정표 4월 3일 칸에 <b>“HMS 6주 · 김남예 · 3/21 4시 개강”</b>이 적혀 있습니다.
+        HMS가 하이마스타 스쿨을 뜻하는지, 그렇다면 이 과정으로 연결해도 되는지 한 번만 확인해 주세요.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 03 아카데미 · 프로그램 · 제품 ================= -->
+  <section class="sec" id="academy" aria-labelledby="h-academy">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 03</p>
+        <h2 id="h-academy">아카데미 · 프로그램 · 제품</h2>
+        <p class="lede">
+          지금 실제로 돌아가는 세 가지입니다. <b>엔트리 아카데미 7주</b>, <b>셀톡스온 28일 프로그램</b>,
+          <b>떼즈블랑 NEW 풀패키지</b> — 원본 자료를 그대로 옮겼습니다.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="아카데미와 제품 선택">
+          <button type="button" role="tab" id="tab-entry" aria-controls="p-entry" aria-selected="true"><small>01</small>엔트리 아카데미</button>
+          <button type="button" role="tab" id="tab-cell" aria-controls="p-cell" aria-selected="false"><small>02</small>셀톡스온 28일</button>
+          <button type="button" role="tab" id="tab-tez" aria-controls="p-tez" aria-selected="false"><small>03</small>떼즈블랑 풀패키지</button>
+        </div>
+
+        <!-- 엔트리 -->
+        <div class="panel" id="p-entry" role="tabpanel" aria-labelledby="tab-entry" tabindex="0">
+          <div class="panel-in">
+            <div class="acad-facts">
+              <div class="fact"><span>기간</span><b>1월 10일(일) ~ 2월 28일</b><em>7주 과정</em></div>
+              <div class="fact"><span>시간</span><b>매주 일요일 오후 4시~5시</b><em>한 시간</em></div>
+              <div class="fact"><span>휴강</span><b>2월 7일(일) 설 연휴</b><em>한 주 쉽니다 (확정)</em></div>
+            </div>
+
+            <div class="tbl-wrap">
+              <table>
+                <caption class="sr-only" style="position:absolute;left:-9999px">우리그룹 엔트리 아카데미 7주 일정</caption>
+                <thead>
+                  <tr><th scope="col">주차</th><th scope="col">주제</th><th scope="col">강사</th><th scope="col">날짜</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="mine">
+                    <td class="wk"><span>1주</span></td>
+                    <td class="topic"><b>치매의 원인과 치료방법</b><em>내 강의 · 4시~5시</em></td>
+                    <td class="person">박향자</td>
+                    <td class="day">1월 10일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>2주</span></td>
+                    <td class="topic"><b>온열요법</b></td>
+                    <td class="person">최호선</td>
+                    <td class="day">1월 17일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>3주</span></td>
+                    <td class="topic"><b>기초 영양</b></td>
+                    <td class="person">김영희</td>
+                    <td class="day">1월 24일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>4주</span></td>
+                    <td class="topic"><b>호르몬 관리</b></td>
+                    <td class="person">송미옥</td>
+                    <td class="day">1월 31일(일)</td>
+                  </tr>
+                  <tr class="off">
+                    <td class="wk"><span>—</span></td>
+                    <td class="topic"><b>설 연휴 · 한 주 휴강</b><em>쉬어 갑니다</em></td>
+                    <td class="person">—</td>
+                    <td class="day">2월 7일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>5주</span></td>
+                    <td class="topic"><b>셀톡스 온</b><em>아래 28일 프로그램과 연결</em></td>
+                    <td class="person">김이연</td>
+                    <td class="day">2월 14일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>6주</span></td>
+                    <td class="topic"><b>면역 관리</b></td>
+                    <td class="person">정지호</td>
+                    <td class="day">2월 21일(일)</td>
+                  </tr>
+                  <tr>
+                    <td class="wk"><span>7주</span></td>
+                    <td class="topic"><b>소화기 건강과 피부 면역</b></td>
+                    <td class="person">강도헌</td>
+                    <td class="day">2월 28일(일)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rules" style="margin-top:14px">
+              <div class="rule"><b>7주 · 강사 7명</b><span>1주부터 7주까지 주제와 강사가 모두 확정되었습니다. 2월 7일만 설 연휴로 쉽니다.</span></div>
+              <div class="rule note"><b>신청 링크</b><span>아직 받지 못했습니다 — <b>추후 연결</b>. 링크가 오면 이 탭 상단에 신청 버튼으로 붙입니다.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 셀톡스온 -->
+        <div class="panel" id="p-cell" role="tabpanel" aria-labelledby="tab-cell" tabindex="0" hidden>
+          <div class="panel-in">
+            <div class="appbar">
+              <div class="t">
+                <b>셀톡스온 앱</b>
+                <span>28일 기록·체크는 앱에서 — 홈 화면에 추가해 두면 편합니다</span>
+              </div>
+              <a href="https://hyangja67park-del.github.io/celltoxon/" target="_blank" rel="noopener">앱 열어보기 ↗</a>
+            </div>
+
+            <h3 class="h3"><small>공통 규칙</small> 28일 내내 지키는 네 가지</h3>
+            <div class="rules four">
+              <div class="rule"><b>수면</b><span>7시간 유지</span></div>
+              <div class="rule"><b>단식 리듬</b><span>14시간 단식 · 10시간 안에 4끼</span></div>
+              <div class="rule"><b>운동</b><span>근력 운동 (4단계는 고강도 인터벌 15~30분)</span></div>
+              <div class="rule"><b>식품</b><span>금기·허용 식품 지키기</span></div>
+            </div>
+
+            <h3 class="h3"><small>4단계</small> 단계별 식사</h3>
+            <div class="stage-tabs" role="tablist" aria-label="셀톡스온 단계 선택">
+              <button type="button" role="tab" aria-controls="cs1" aria-selected="true">1단계<small>DAY 1–7</small></button>
+              <button type="button" role="tab" aria-controls="cs2" aria-selected="false">2단계<small>DAY 8–14</small></button>
+              <button type="button" role="tab" aria-controls="cs3" aria-selected="false">3단계<small>DAY 15–21</small></button>
+              <button type="button" role="tab" aria-controls="cs4" aria-selected="false">4단계<small>DAY 22–28</small></button>
+            </div>
+
+            <div id="cs1" class="ct-panel">
+              <div class="duo-in">
+                <article class="ct-stage">
+                  <div class="ct-top"><span class="ct-days">DAY 1–3</span><span class="ct-fs zero">단식 0회</span></div>
+                  <h4>지방대사 스위치 켜기</h4>
+                  <p class="sub">탄수화물 섭취 제한 &amp; 위장관 휴식</p>
+                  <ul class="meals">
+                    <li><i>아침</i><span>단백질 쉐이크 2스푼 (물·두유)</span></li>
+                    <li><i>점심</i><span>단백질 쉐이크 2스푼</span></li>
+                    <li><i>간식</i><span>단백질 쉐이크 2스푼 · 4시간 뒤</span></li>
+                    <li><i>저녁</i><span>단백질 쉐이크 2스푼</span></li>
+                  </ul>
+                  <p class="ct-tip">야채·단백질 식품을 간식으로 넉넉히 먹습니다.</p>
+                </article>
+                <article class="ct-stage">
+                  <div class="ct-top"><span class="ct-days">DAY 4–7</span><span class="ct-fs zero">단식 0회</span></div>
+                  <h4>렙틴저항성 &amp; 지방간 개선</h4>
+                  <p class="sub">탄수화물 제한 · 지방대사 활성화 · 운동과 영양소 섭취</p>
+                  <ul class="meals">
+                    <li><i>아침</i><span>단백질 쉐이크 2스푼 (물·두유)</span></li>
+                    <li><i>점심</i><span><b>현미잡곡 2/3 · 백미 1/2</b> + 채소·단백질</span></li>
+                    <li><i>간식</i><span>단백질 쉐이크 2스푼 · 4시간 뒤</span></li>
+                    <li><i>저녁</i><span>단백질 쉐이크 2스푼</span></li>
+                  </ul>
+                  <p class="ct-tip">점심이 일반식으로 바뀌고 보충제가 넓어집니다 — <b>트리플엔맥스 · 비타민C 1000 · 이뮨파워맥스 · 오메가3 · K2마그본</b> 추가.</p>
+                </article>
+              </div>
+            </div>
+
+            <div id="cs2" class="ct-panel" hidden>
+              <article class="ct-stage">
+                <div class="ct-top"><span class="ct-days">DAY 8–14</span><span class="ct-fs">24시간 단식 1회</span></div>
+                <h4>간헐적 단식 · 인슐린 저항성 개선</h4>
+                <p class="sub">24시간 단식으로 인슐린 저항성과 지방간 개선</p>
+                <ul class="meals">
+                  <li><i>아침</i><span>단백질 쉐이크 2스푼 (물·두유)</span></li>
+                  <li><i>점심</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                  <li><i>간식</i><span>단백질 쉐이크 2스푼 · 4시간 뒤</span></li>
+                  <li><i>저녁</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                </ul>
+                <p class="ct-tip">점심·저녁이 모두 일반식이 되고, 일주일에 <b>24시간 단식을 한 번</b> 넣습니다.</p>
+              </article>
+            </div>
+
+            <div id="cs3" class="ct-panel" hidden>
+              <article class="ct-stage">
+                <div class="ct-top"><span class="ct-days">DAY 15–21</span><span class="ct-fs">24시간 단식 2회</span></div>
+                <h4>대사유연성 회복 · 신진대사 최적화</h4>
+                <p class="sub">24시간 단식 2회 · 탄수화물 양을 조금 늘림</p>
+                <ul class="meals">
+                  <li><i>아침</i><span>단백질 쉐이크 2스푼 (물·두유)</span></li>
+                  <li><i>점심</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                  <li><i>간식</i><span>단백질 쉐이크 2스푼 · 4시간 뒤</span></li>
+                  <li><i>저녁</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                </ul>
+                <p class="ct-tip">단식이 <b>두 번</b>으로 늘고, 탄수화물 양을 조금 늘려 갑니다.</p>
+              </article>
+            </div>
+
+            <div id="cs4" class="ct-panel" hidden>
+              <article class="ct-stage">
+                <div class="ct-top"><span class="ct-days">DAY 22–28</span><span class="ct-fs">24시간 단식 3회</span></div>
+                <h4>체지방 감량 극대화</h4>
+                <p class="sub">24시간 단식 3회 · 탄수화물 양을 조금 늘림</p>
+                <ul class="meals">
+                  <li><i>아침</i><span>단백질 쉐이크 2스푼 (물·두유)</span></li>
+                  <li><i>점심</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                  <li><i>간식</i><span>단백질 쉐이크 2스푼 · 4시간 뒤</span></li>
+                  <li><i>저녁</i><span>현미잡곡 2/3 · 백미 1/2 + 채소·단백질</span></li>
+                </ul>
+                <p class="ct-tip">단식이 <b>세 번</b>. 이 단계는 근력운동을 <b>고강도 인터벌 15~30분</b>으로 올립니다.</p>
+              </article>
+            </div>
+
+            <h3 class="h3"><small>영양 보충</small> 하루 세트</h3>
+            <details class="acc">
+              <summary><span class="k">세트</span>아침 · 점심 · 간식 · 저녁 보충제<span class="tg">눌러서 펼치기</span><span class="pl" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <div class="sup">
+                  <div><b>아침</b><span>에피더스 혼합유산균 1포 · 메타얼라이브 1포 · 트리플엔맥스 1포 · 비타민C 1000 1알 · 이뮨파워맥스 1포 · 슈퍼밸런스 1포</span></div>
+                  <div><b>점심</b><span>메타얼라이브 1포 · 비타민C 1000 1포 · K2마그본 2알 · 오메가3 2알</span></div>
+                  <div><b>4시간 간식</b><span>쉐이크 + 선택 영양소 — 당블렌스 식이섬유 2회 · 스피루리나 1일 3회 4정 · 웰스비아연 1일 3회 3정</span></div>
+                  <div><b>저녁</b><span>에피더스 혼합유산균 1포 · 트리플엔맥스 1포 · 오메가3 2알 · 비타민C 1000 1알 · K2마그본 2알 · 슈퍼밸런스 1포 · 위너 바이옴 1알</span></div>
+                  <div class="first"><b>1~3일만</b><span>아침·점심·저녁 모두 혼합유산균 2포 · 메타얼라이브 1포 · 슈퍼밸런스 1포(저녁엔 위너 바이옴 1알)만. 트리플엔맥스 · 비타민C · 이뮨파워맥스 · 오메가3 · K2마그본은 4일부터 들어갑니다.</span></div>
+                </div>
+              </div>
+            </details>
+
+            <h3 class="h3"><small>식품</small> 금기 · 허용 가이드</h3>
+            <div class="food">
+              <div class="food-box no">
+                <h4><span class="ic" aria-hidden="true">✕</span>금기 식품</h4>
+                <dl>
+                  <div><dt>당류 · 음료</dt><dd>설탕, 액상과당, 청량음료, 커피믹스, 주스, 과일향유, 단맛 높은 두유·요거트, 과자, 빵, 케이크, 초콜릿</dd></div>
+                  <div><dt>유제품 · 기타</dt><dd>우유, 치즈, 술, 커피 등 카페인 음료, 트랜스지방(케이크·팝콘·도넛), 밀가루 음식(빵·국수·라면), 포화지방(삼겹살·대창)</dd></div>
+                </dl>
+              </div>
+              <div class="food-box ok">
+                <h4><span class="ic" aria-hidden="true">✓</span>허용 식품</h4>
+                <dl>
+                  <div><dt>채소 · 오일류</dt><dd>단백질쉐이크, 유산균, 양파, 마늘, 고춧가루, 식초, 후추, 강황, 허브, 양배추, 무, 당근, 오이, 브로콜리, 아보카도오일, 올리브오일</dd></div>
+                  <div><dt>탄수화물 · 단백질</dt><dd>현미잡곡 2/3, 백미 반공기, 해조류(미역·다시마), 버섯류, 저염간장, 김치(양념 줄여서), 달걀, 생선, 해산물, 껍질 벗긴 닭고기, 수육·샤브샤브</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <h3 class="h3"><small>구성 · 가격</small> CELL TOX on 1SET</h3>
+            <div class="set-grid">
+              <div class="tbl-wrap small">
+                <table>
+                  <thead><tr><th scope="col">제품</th><th scope="col" style="text-align:right">수량</th><th scope="col" style="text-align:right">정가</th><th scope="col" style="text-align:right">HP</th></tr></thead>
+                  <tbody>
+                    <tr><td>프로틴 파우더</td><td class="num">4</td><td class="num">170,000</td><td class="num">116,000</td></tr>
+                    <tr><td>트리플 엔 맥스</td><td class="num">2</td><td class="num">140,000</td><td class="num">100,000</td></tr>
+                    <tr><td>비타민C 1000</td><td class="num">2</td><td class="num">83,000</td><td class="num">59,000</td></tr>
+                    <tr><td>이뮨파워 맥스</td><td class="num">1</td><td class="num">111,500</td><td class="num">85,500</td></tr>
+                    <tr><td>닥터 알티지오메가3</td><td class="num">2</td><td class="num">85,000</td><td class="num">56,000</td></tr>
+                    <tr><td>에피더스 위너 바이옴</td><td class="num">1</td><td class="num">51,000</td><td class="num">34,700</td></tr>
+                    <tr><td>에피더스 혼합유산균</td><td class="num">2</td><td class="num">123,000</td><td class="num">88,000</td></tr>
+                    <tr><td>케이2 마그본</td><td class="num">2</td><td class="num">65,800</td><td class="num">45,000</td></tr>
+                    <tr><td>메타 얼라이브</td><td class="num">3</td><td class="num">99,000</td><td class="num">60,000</td></tr>
+                    <tr><td>수퍼 밸런스</td><td class="num">1</td><td class="num">83,000</td><td class="num">56,700</td></tr>
+                    <tr class="sum"><td>합계</td><td class="num"></td><td class="num">1,011,300</td><td class="num">700,900</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="price">
+                <p class="lbl">Cell Tox on · 1SET</p>
+                <p class="old">개별 구매 합계 <s>1,011,300원</s> · HP <s>700,900</s></p>
+                <p class="now"><span>1SET 가격</span><b>800,000<small>원</small></b></p>
+                <p class="hp">HP 550,000</p>
+                <p class="save">개별 구매보다 <b>211,300원 (약 21%)</b> 절약 · HP 기준 <b>150,900</b> 절약</p>
+                <p class="note">가격은 받은 원본 표 그대로입니다. 부가세·배송 조건은 원본에 적혀 있지 않아 확인이 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 떼즈블랑 -->
+        <div class="panel" id="p-tez" role="tabpanel" aria-labelledby="tab-tez" tabindex="0" hidden>
+          <div class="panel-in">
+            <div class="tez-hero">
+              <div class="t">
+                <b>떼즈블랑 NEW 풀패키지</b>
+                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다.</span>
+              </div>
+              <div class="num" aria-hidden="true"><b>7</b><small>ITEMS</small></div>
+            </div>
+
+            <h3 class="h3"><small>구성</small> 일곱 가지</h3>
+            <ol class="kit">
+              <li>
+                <span class="n">1</span>
+                <span class="b"><b>페이스 오프 30데이즈 프로그램 플러스</b><em>스피큘 필링 프로그램</em></span>
+              </li>
+              <li class="hl">
+                <span class="n">2</span>
+                <span class="b"><b>미라클 골드 테라피</b><em>3 STEP 스페셜 집중 관리 시스템 · 금색 마스크팩</em></span>
+              </li>
+              <li>
+                <span class="n">3</span>
+                <span class="b"><b>타임리셋 더 프레스티지</b><em>탄력부터 주름까지 프리미엄 안티에이징</em></span>
+              </li>
+              <li>
+                <span class="n">4</span>
+                <span class="b"><b>비타민 C 20 앰플</b><em>물 타지 않은 순수 비타민C 20%</em></span>
+              </li>
+              <li>
+                <span class="n">5</span>
+                <span class="b"><b>리쥬톡샷</b><em>건강한 피부를 위한 시크릿 레시피</em></span>
+              </li>
+              <li>
+                <span class="n">6</span>
+                <span class="b"><b>모드톡샷</b><em>탄탄함을 더하는 리프팅 케어</em></span>
+              </li>
+              <li>
+                <span class="n">7</span>
+                <span class="b"><b>햄프씨드 판테놀 크림 &amp; 마스크</b><em>진정 · 보습 케어</em></span>
+              </li>
+            </ol>
+
+            <h3 class="h3"><small>1~4일차</small> 필링 후 케어 순서</h3>
+
+            <details class="acc" open>
+              <summary><span class="k">1일차</span>필링 직후 · 진정이 먼저<span class="tg">필수 / 풀 스킨케어</span><span class="pl" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <div class="tx-steps">
+                  <div class="col">
+                    <h5>① 필수 케어</h5>
+                    <ol>
+                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 퀵수딩마스크</li>
+                      <li class="key">모드톡샷</li><li>햄프씨드 크림</li><li>24 레스토러티브 크림</li>
+                    </ol>
+                  </div>
+                  <div class="col">
+                    <h5>② 풀 스킨케어</h5>
+                    <ol>
+                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 퀵수딩마스크</li>
+                      <li>워터</li><li>세럼</li><li>로션</li><li class="key">모드톡샷</li><li>햄프씨드 크림</li>
+                      <li>타임리셋 크림</li><li>아이크림</li><li>24 레스토러티브 크림</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="lead" style="margin:12px 0 0">풀 스킨케어는 필수 케어에 <b>워터 · 세럼 · 로션 · 타임리셋 · 아이크림</b>을 더한 순서입니다.</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary><span class="k">2·3일차</span>1일차와 같은 순서<span class="tg">2일 퀵수딩 · 3일 햄프씨드</span><span class="pl" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <div class="tx-steps">
+                  <div class="col">
+                    <h5>① 필수 케어</h5>
+                    <ol>
+                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 마스크</li>
+                      <li class="key">모드톡샷</li><li>햄프씨드 크림</li><li>24 레스토러티브 크림</li>
+                    </ol>
+                  </div>
+                  <div class="col">
+                    <h5>② 풀 스킨케어 <small style="letter-spacing:0;color:var(--muted);font-weight:500">마스크 후 워터 생략 가능</small></h5>
+                    <ol>
+                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 마스크</li>
+                      <li>세럼</li><li>로션</li><li class="key">모드톡샷</li><li>햄프씨드 크림</li>
+                      <li>타임리셋 크림</li><li>아이크림</li><li>24 레스토러티브 크림</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="lead" style="margin:12px 0 0">2일차는 <b>퀵수딩마스크</b>, 3일차는 <b>햄프씨드 판테놀 마스크</b>로 진행합니다.</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary><span class="k">4일차~</span>비타민C · 골드 테라피 시작<span class="tg">필수 + 풀 스킨케어</span><span class="pl" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <div class="tx-steps">
+                  <div class="col" style="grid-column:1/-1">
+                    <h5>한 줄 순서</h5>
+                    <ol>
+                      <li class="key">모드톡샷 / 비타민C20 앰플</li><li class="key">리쥬톡샷</li>
+                      <li class="mask">미라클 골드 테라피 (금색 마스크팩)</li><li class="mask">또는 햄프씨드 판테놀 마스크</li>
+                      <li>앰플</li><li>워터</li><li>세럼</li><li>로션</li><li class="key">모드톡샷</li>
+                      <li>햄프씨드 크림</li><li>타임리셋 크림</li><li>24 레스토러티브 크림</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="lead" style="margin:12px 0 0">비타민C20 앰플은 <b>4일차부터</b>, 민감한 피부는 워터를 먼저 바르거나 섞어서 양을 조절합니다. 마스크 후 워터는 생략해도 됩니다.</p>
+              </div>
+            </details>
+
+            <h3 class="h3"><small>7일 루틴</small> 일주일 예시 두 가지</h3>
+            <div class="rules">
+              <div class="rule note"><b>규칙 ①</b><span>비타민C20 앰플은 <b>필링 4일차부터</b> 사용합니다.</span></div>
+              <div class="rule note"><b>규칙 ②</b><span>미라클 골드 테라피는 <b>4~7일차 사이 원하는 때 2회</b> 진행합니다.</span></div>
+            </div>
+
+            <div class="week-grid">
+              <div class="week">
+                <div class="wh"><b>예시 1</b><span>골드 테라피 목 · 토</span></div>
+                <ul>
+                  <li><span class="d">월</span><span class="r"><span class="pill peel">필링</span><span class="pill sooth">수딩마스크</span></span></li>
+                  <li><span class="d">화</span><span class="r"><span class="pill sooth">수딩마스크</span></span></li>
+                  <li><span class="d">수</span><span class="r"><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                  <li class="gold"><span class="d">목</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
+                  <li><span class="d">금</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                  <li class="gold"><span class="d">토</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
+                  <li><span class="d">일</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                </ul>
+              </div>
+              <div class="week">
+                <div class="wh"><b>예시 2</b><span>골드 테라피 목 · 일</span></div>
+                <ul>
+                  <li><span class="d">월</span><span class="r"><span class="pill peel">필링</span><span class="pill sooth">수딩마스크</span></span></li>
+                  <li><span class="d">화</span><span class="r"><span class="pill sooth">수딩마스크</span></span></li>
+                  <li><span class="d">수</span><span class="r"><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                  <li class="gold"><span class="d">목</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
+                  <li><span class="d">금</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                  <li><span class="d">토</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
+                  <li class="gold"><span class="d">일</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="legend">
+              <span>색으로 보기</span>
+              <span class="pill peel">필링</span>
+              <span class="pill sooth">수딩</span>
+              <span class="pill hemp">햄프씨드</span>
+              <span class="pill vitc">비타민C</span>
+              <span class="pill gold">골드 테라피</span>
+            </p>
+
+            <h3 class="h3"><small>공통 주의</small> 어느 날이든 같이 지키는 것</h3>
+            <ul class="warn-list">
+              <li>미스트는 <b>수시로</b> 뿌려 주세요. 미스트 순서에 <b>워터로 대체</b>해도 됩니다.</li>
+              <li>열감 · 따가움 · 홍조 등 피부 자극이 있으면 <b>햄프씨드 판테놀 크림을 먼저</b> 바른 뒤 마스크를 진행합니다.</li>
+              <li>단, <b>미라클 골드 테라피</b>를 진행할 때는 크림을 먼저 바르지 않아도 됩니다.</li>
+              <li>마스크 후 워터는 생략할 수 있고, 단계·제품은 집에 있는 것으로 바꿔 순서대로 발라도 됩니다.</li>
+            </ul>
+
+            <p class="bp-note" style="margin-top:18px">
+              <span aria-hidden="true">◇</span>
+              <span><b>가격표는 아직입니다.</b> 원본 여섯 장에는 가격·용량이 적혀 있지 않습니다.
+              구성 가격표가 확인되면 이 자리에 넣겠습니다.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 영상실 ================= -->
+  <section class="sec tint" id="films" aria-labelledby="h-films">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 04</p>
+        <h2 id="h-films">영상 · 강의실</h2>
+        <p class="lede">
+          하이리빙 공식 채널의 <b>세미나·기념 영상 세 편</b>과 대표님 채널의 <b>53235 특강</b>을 한 자리에 모았습니다.
+          누르면 유튜브에서 바로 재생됩니다.
+        </p>
+      </div>
+
+      <div class="films reveal">
+        <a class="film" href="https://youtu.be/3LkRRNhTbZ4" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/30th.jpg" alt="하이리빙 30주년 기념 영상 썸네일" width="1280" height="720" loading="lazy">
+            <span class="dur">3:07</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">하이리빙 30주년</span>
+            <b>함께 만든 30년, 더 높이 나아갈 미래</b>
+            <em>30년의 신뢰와 새로운 도약을 3분에 담은 기념 영상. 대문 첫 영상으로 가장 잘 맞습니다.</em>
+            <span class="fmeta"><span class="ch">하이리빙 공식</span>· 2026. 5. 26.</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://youtu.be/SI8DY_Ac4vg" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/vision-phuquoc.jpg" alt="2026 비전세미나 푸꾸옥 영상 썸네일" width="1280" height="720" loading="lazy">
+            <span class="dur">16:00</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">비전세미나</span>
+            <b>2026 비전세미나 · 푸꾸옥</b>
+            <em>가족과 함께한 비전 세미나를 16분 스케치로 정리했습니다. 상세 소개용 영상입니다.</em>
+            <span class="fmeta"><span class="ch">하이리빙 공식</span>· 2026. 5. 28.</span>
+          </span>
+        </a>
+
+        <a class="film" href="https://youtu.be/PPvNFbVxka0" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="assets/line-leader-istanbul.jpg" alt="2026 라인리더 세미나 이스탄불 영상 썸네일" width="1280" height="720" loading="lazy">
+            <span class="dur">0:55</span>
+            <span class="play" aria-hidden="true"><i></i></span>
+          </span>
+          <span class="film-body">
+            <span class="ftag">라인리더 세미나</span>
+            <b>2026 라인리더 세미나 · 이스탄불</b>
+            <em>두 대륙이 만나는 도시에서 열린 리더 세미나 스케치. 짧은 인트로 영상으로 쓰기 좋습니다.</em>
+            <span class="fmeta"><span class="ch">하이리빙 공식</span>· 55초</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="chans reveal">
+        <a class="chan" href="https://youtu.be/mo6tD_1wvfs" target="_blank" rel="noopener">
+          <span class="av" aria-hidden="true">532</span>
+          <span class="tx">
+            <b>2022 이성구특강 · 53235시스템</b>
+            <span>이성구의두번째인생 · 2022. 2. 4. · 17분 — 위 53235 정리의 원본 강의</span>
+          </span>
+          <span class="go">보기 ↗</span>
+        </a>
+        <a class="chan" href="https://youtube.com/channel/UCteN5Bd1FVs2tnrAxj0p5ZQ" target="_blank" rel="noopener">
+          <span class="av" aria-hidden="true">李</span>
+          <span class="tx">
+            <b>이성구의두번째인생</b>
+            <span>이성구 대표님 유튜브 채널 — 시스템 특강과 강의</span>
+          </span>
+          <span class="go">채널 열기 ↗</span>
+        </a>
+        <a class="chan" href="https://youtube.com/@hilivingtogether" target="_blank" rel="noopener">
+          <span class="av" aria-hidden="true">H</span>
+          <span class="tx">
+            <b>하이리빙 공식 채널</b>
+            <span>세미나 · 비전 · 기념 영상이 올라오는 공식 유튜브</span>
+          </span>
+          <span class="go">채널 열기 ↗</span>
+        </a>
+      </div>
+
+      <ul class="todo reveal" style="margin-top:16px">
+        <li><span class="n">+</span><span class="t"><b>시스템 강의 링크</b><span>강의별 주소와 순서 — 추후 연결</span></span></li>
+        <li><span class="n">+</span><span class="t"><b>강의 태그 분류</b><span>초보 / 제품 / 비즈니스로 나눠 붙입니다 — 추후 연결</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 05 AI 도구함 ================= -->
+  <section class="sec" id="tools" aria-labelledby="h-tools">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 05</p>
+        <h2 id="h-tools">우리그룹 AI 도구함</h2>
+        <p class="lede">
+          이미 만들어 둔 우리그룹 앱입니다. 상담·미팅 현장에서 바로 열어 쓰세요. 모두 눌러서 열립니다.
+        </p>
+      </div>
+
+      <div class="tools reveal">
+        <a class="tool" href="https://hyangja67park-del.github.io/dreambook/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M9 3v15"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>
+          </span>
+          <span class="stamp">목표</span>
+          <h3>2027 드림북 빌더</h3>
+          <p>연간 목표와 7레그, 레그도까지 한 번에 짜는 목표설정 앱. 목표설정도 이 앱에서 합니다.</p>
+          <span class="open">열어보기</span>
+        </a>
+
+        <a class="tool" href="https://hyangja67park-del.github.io/celltoxon/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21c4-2.5 6-5.5 6-9a6 6 0 0 0-12 0c0 3.5 2 6.5 6 9z"/><path d="M12 8v7"/><path d="M9.5 11h5"/></svg>
+          </span>
+          <span class="stamp">28일</span>
+          <h3>셀톡스온 앱</h3>
+          <p>28일 프로그램 기록과 체크. 홈 화면에 추가해 두면 매일 쓰기 편합니다.</p>
+          <span class="open">열어보기</span>
+        </a>
+
+        <a class="tool" href="https://hyangja67park-del.github.io/hidoctor/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.8-5.1A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h2.5M10.2 9v5"/><path d="M14.5 10.5h2M14.5 13h2"/></svg>
+          </span>
+          <span class="stamp">상담</span>
+          <h3>하이닥터 AI</h3>
+          <p>파트너 상담에 쓰는 건강 상담 도구. 질문을 정리해 바로 상담에 들어갑니다.</p>
+          <span class="open">열어보기</span>
+        </a>
+
+        <a class="tool" href="https://hyangja67park-del.github.io/woori-review/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 7H5.5A2.5 2.5 0 0 0 3 9.5v1A2.5 2.5 0 0 0 5.5 13H6v2.5L9 13h1"/><path d="M13 4h5.5A2.5 2.5 0 0 1 21 6.5v5A2.5 2.5 0 0 1 18.5 14H18v3l-3.5-3H13"/></svg>
+          </span>
+          <span class="stamp">후기</span>
+          <h3>우리그룹 AI 체험담</h3>
+          <p>1,926건의 체험담을 검색해 상담에 바로 씁니다. 비슷한 사례를 찾아 보여 줍니다.</p>
+          <span class="open">열어보기</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 2027 일정 ================= -->
+  <section class="sec dark" id="calendar" aria-labelledby="h-cal">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">System 06</p>
+        <h2 id="h-cal">2027년 우리그룹 연간 일정</h2>
+        <p class="lede">
+          받은 <b>「2027년 우리그룹 연간 일정」</b>을 그대로 옮겼습니다. 매주 금요일 스폰서미팅,
+          매월 포커스데이, 해외 3대 일정을 먼저 기억하세요.
+        </p>
+      </div>
+
+      <div class="stand reveal">
+        <div>
+          <span>Every Friday</span>
+          <b>스폰서미팅 · 19:30~21:00</b>
+          <em>매주 금요일 줌 (사정상 바뀔 수 있음)</em>
+        </div>
+        <div>
+          <span>Every Month</span>
+          <b>포커스데이 · 1시~4시</b>
+          <em>매월 첫째 주 토요일 · 교육위원회 미팅 4시10분~5시</em>
+        </div>
+        <div>
+          <span>Overseas 3</span>
+          <b>하노이 · 방콕 · 프라하</b>
+          <em>3월 인비테이션 · 5월 비전세미나 · 10월 체크</em>
+        </div>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="일정 분류 필터">
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="seminar" aria-pressed="false">세미나·행사</button>
+        <button type="button" data-filter="focus" aria-pressed="false">포커스데이</button>
+        <button type="button" data-filter="overseas" aria-pressed="false">해외</button>
+        <button type="button" data-filter="edu" aria-pressed="false">교육·아카데미</button>
+      </div>
+
+      <div class="cal reveal" id="cal">
+        <div class="mg" data-month="1">
+          <h3 class="mg-t">1월 <span>JAN</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>1/1</b><i>금</i></span>
+              <span class="ev-b"><b>HF세미나</b><em>드림스퀘어 · 2시~5시</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>1/10</b><i>일</i></span>
+              <span class="ev-b"><b>엔트리 아카데미 개강 · 7주</b><em>매주 일요일 4시~5시 · 2월 7일 설 연휴 휴강 · 2월 28일 종강</em><span class="co">1주차 주제 — 치매의 원인과 치료방법 · 박향자</span></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span><span class="ev-tag t-mine">내 강의</span></span>
+            </li>
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>1/23</b><i>토</i></span>
+              <span class="ev-b"><b>천안 소노벨 에메랄드 세미나</b><em>2시~5시 / 220</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="2">
+          <h3 class="mg-t">2월 <span>FEB</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>2/4</b><i>목</i></span>
+              <span class="ev-b"><b>강사육성과정 4주</b><em>이성구 대표님</em><span class="co">원본 오른쪽 칸에 따로 적힌 회사 일정</span></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span></span>
+            </li>
+            <li class="ev" data-cat="focus">
+              <span class="ev-d"><b>2/13</b><i>토</i></span>
+              <span class="ev-b"><b>포커스데이</b><em>1시~4시 · 교육위원회 미팅 대면 4시10분~5시 · 교육일정 토의·개선</em><span class="co warn">2월 첫째 주 토요일은 2/6 — 2/13 표기가 맞는지 확인 필요</span></span>
+              <span class="ev-tags"><span class="ev-tag t-focus">포커스데이</span></span>
+            </li>
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>2/20</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나</b><em>팀장미팅 2/14(일) 오후 6시</em><span class="co">3/7 중강 (원본 오른쪽 칸)</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="3">
+          <h3 class="mg-t">3월 <span>MAR</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>3/7</b><i>—</i></span>
+              <span class="ev-b"><b>중강</b><em>원본 오른쪽 칸 표기 · 시간 미확인</em><span class="co warn">원본 칸이 한 칸 어긋나 보여 날짜 확인 필요</span></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span></span>
+            </li>
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>3/11</b><i>목</i></span>
+              <span class="ev-b"><b>셀프헬스 쇼츠공급 4주 · 최호선</b><em>드림스퀘어 · 1시~4시</em><span class="co">줌 혹은 대면</span></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span></span>
+            </li>
+            <li class="ev" data-cat="seminar overseas">
+              <span class="ev-d"><b>3/20</b><i>토</i></span>
+              <span class="ev-b"><b>인비테이션 · 하노이</b><em>줌세미나</em></span>
+              <span class="ev-tags"><span class="ev-tag t-overseas">해외</span><span class="ev-tag">세미나</span></span>
+            </li>
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>3/27</b><i>토</i></span>
+              <span class="ev-b"><b>리더워크샵 · 북콘서트</b><em>1시~3시</em><span class="co">드림스퀘어</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="4">
+          <h3 class="mg-t">4월 <span>APR</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>4/3</b><i>토</i></span>
+              <span class="ev-b"><b>천안 소노벨 에메랄드 세미나</b><em>1시~3시</em><span class="co">HMS 6주 · 김남예 · 3/21 4시 개강</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>4/8</b><i>목</i></span>
+              <span class="ev-b"><b>뷰티강사 전문가과정</b><em>드림스퀘어 · 1시~4시</em><span class="co">최나겸 · 김민주</span></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="5">
+          <h3 class="mg-t">5월 <span>MAY</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar overseas">
+              <span class="ev-d"><b>5/15</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나 · 비전세미나 태국 방콕</b><em>6/5 교육위원회 미팅 4시10분~5시 · 비전과정 토의·개선</em></span>
+              <span class="ev-tags"><span class="ev-tag t-overseas">해외</span><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="6">
+          <h3 class="mg-t">6월 <span>JUN</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>6/19</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나</b><em>팀장미팅 6/6(일) 오후 9시</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+            <li class="ev" data-cat="edu">
+              <span class="ev-d"><b>6/26</b><i>토</i></span>
+              <span class="ev-b"><b>비전과정 10주 개강</b><em>매주 토요일 1시~4시 · 8/28 비전 종료</em></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="7">
+          <h3 class="mg-t">7월 <span>JUL</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>7/17</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나</b><em>1시~3시</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="8">
+          <h3 class="mg-t">8월 <span>AUG</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>8/21</b><i>토</i></span>
+              <span class="ev-b"><b>안산 한양대</b><em>1시~3시</em><span class="co">자이언트캠프 9/20~22</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="9">
+          <h3 class="mg-t">9월 <span>SEP</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>9/18</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나</b><em>1시~3시</em><span class="co">제주 2박 3일</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="10">
+          <h3 class="mg-t">10월 <span>OCT</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="focus">
+              <span class="ev-d"><b>10/2</b><i>토</i></span>
+              <span class="ev-b"><b>교육위원회 미팅 · 팀장미팅</b><em>4시10분~5시 · 2027년 업무분장 개선 · 팀장미팅 일요일 오후 9시 조직개편</em><span class="co">셀프증금과정 IM 정지호 · 9/19 3시~5시</span></span>
+              <span class="ev-tags"><span class="ev-tag t-focus">포커스데이</span></span>
+            </li>
+            <li class="ev mine" data-cat="edu">
+              <span class="ev-d"><b>10/7</b><i>목</i></span>
+              <span class="ev-b"><b>엔트리강사 전문가과정</b><em>드림스퀘어 · 1시~4시</em></span>
+              <span class="ev-tags"><span class="ev-tag">교육</span><span class="ev-tag t-mine">박향자</span></span>
+            </li>
+            <li class="ev" data-cat="seminar overseas">
+              <span class="ev-d"><b>10/16</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나 · 체코 프라하</b><em>1시~3시</em></span>
+              <span class="ev-tags"><span class="ev-tag t-overseas">해외</span><span class="ev-tag">세미나</span></span>
+            </li>
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>10/23</b><i>토</i></span>
+              <span class="ev-b"><b>리더워크샵 · 북콘서트</b><em>대전지사 · 1시~3시</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="11">
+          <h3 class="mg-t">11월 <span>NOV</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>11/20</b><i>토</i></span>
+              <span class="ev-b"><b>대면세미나 &amp; 렐리 결산</b><em>천안 소노벨 그랜드</em><span class="co warn">원본에 ‘500’ 표기 — 인원수인지 확인 필요</span></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mg" data-month="12">
+          <h3 class="mg-t">12월 <span>DEC</span></h3>
+          <ul class="evs">
+            <li class="ev" data-cat="seminar">
+              <span class="ev-d"><b>12/18</b><i>토</i></span>
+              <span class="ev-b"><b>줌세미나</b><em>표의 마지막 일정</em></span>
+              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="cal-note reveal">
+        <b>원본 그대로 옮겼습니다.</b> 오른쪽 칸이 한 칸씩 어긋나 보여, 날짜가 적힌 항목은 날짜를 기준으로 배치했습니다.
+        확인이 필요한 세 곳 — <b>2/13 포커스데이(2/6 여부)</b>, <b>3/7 중강</b>, <b>11/20 ‘500’</b>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 준비 중 ================= -->
+  <section class="sec tint" aria-labelledby="h-next">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Next Update</p>
+        <h2 id="h-next">아직 준비 중인 것</h2>
+        <p class="lede">
+          지어내지 않고 <b>비워 둔 자리</b>입니다. 자료가 오는 대로 이 허브의 같은 자리에 채웁니다.
+        </p>
+      </div>
+      <ul class="todo reveal">
+        <li><span class="n">01</span><span class="t"><b>대문 여행 사진 5~7장</b><span>가로 16:9 · 도착하면 히어로 슬라이드에 그대로 들어갑니다</span></span></li>
+        <li><span class="n">02</span><span class="t"><b>성공의 3원칙 · 8-CORE · 8단계</b><span>대표님 자료와 말씀 인용</span></span></li>
+        <li><span class="n">03</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
+        <li><span class="n">04</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
+        <li><span class="n">05</span><span class="t"><b>떼즈블랑 가격표</b><span>구성 가격·용량</span></span></li>
+        <li><span class="n">06</span><span class="t"><b>시스템 강의 링크 · 태그 분류</b><span>초보 / 제품 / 비즈니스</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="fbrand">
+        <span class="mark" aria-hidden="true"><span>우</span></span>
+        <div>
+          <b>우리그룹 시스템 허브</b>
+          <em>HYLIVING · OURI GROUP</em>
+        </div>
+      </div>
+      <ul class="finfo">
+        <li>하이리빙 최대 모그룹 · 이성구 대표님</li>
+        <li>자료 확인 2026. 12. 11.</li>
+        <li>1차 시안</li>
+      </ul>
+    </div>
+    <div>
+      <span class="lock" aria-hidden="true">🔒 그룹원 전용 링크 · 검색 비공개</span>
+      <p style="font-size:11.5px;line-height:1.8;margin-top:10px;max-width:40ch">
+        주소를 아는 그룹원만 볼 수 있습니다. 네이버·구글 검색에는 뜨지 않습니다.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d = document;
+  d.documentElement.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- nav : scroll state ---------- */
+  var nav = d.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 12) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- nav : active link ---------- */
+  var links = Array.prototype.slice.call(d.querySelectorAll('#menu a'));
+  var targets = links.map(function(a){ return d.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && targets.length){
+    var vis = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var bestId = null, best = 0;
+      Object.keys(vis).forEach(function(id){ if(vis[id] > best){ best = vis[id]; bestId = id; } });
+      links.forEach(function(a){
+        var on = bestId && a.getAttribute('href') === '#' + bestId;
+        a.classList.toggle('is-active', !!on);
+        if(on){
+          /* keep the active chip visible in the scrolling menu */
+          var m = d.getElementById('menu');
+          if(m.scrollWidth > m.clientWidth){
+            var l = a.offsetLeft - m.offsetLeft;
+            if(l < m.scrollLeft + 40 || l > m.scrollLeft + m.clientWidth - 90){
+              m.scrollTo({left: Math.max(0, l - 60), behavior: reduce ? 'auto' : 'smooth'});
+            }
+          }
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:[0, .01, .2]});
+    targets.forEach(function(t){ io.observe(t); });
+  }
+
+  /* ---------- reveal ---------- */
+  var reveals = Array.prototype.slice.call(d.querySelectorAll('.reveal'));
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.06});
+    reveals.forEach(function(el){ rio.observe(el); });
+  }
+
+  /* ---------- hero slides ---------- */
+  var slides = Array.prototype.slice.call(d.querySelectorAll('#heroMedia img'));
+  var dots = Array.prototype.slice.call(d.querySelectorAll('#heroDots button'));
+  var cap = d.getElementById('heroCap');
+  var caps = [
+    '<a href="https://youtu.be/3LkRRNhTbZ4" target="_blank" rel="noopener">함께 만든 30년 · 하이리빙 30주년</a>',
+    '<a href="https://youtu.be/PPvNFbVxka0" target="_blank" rel="noopener">2026 라인리더 세미나 · 이스탄불</a>',
+    '<a href="https://youtu.be/SI8DY_Ac4vg" target="_blank" rel="noopener">2026 비전세미나 · 푸꾸옥</a>'
+  ];
+  var cur = 0, timer = null;
+  function show(i){
+    if(i === cur) return;
+    slides[cur].classList.remove('on');
+    slides[i].classList.add('on');
+    dots.forEach(function(b, k){ b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    cap.innerHTML = caps[i];
+    cur = i;
+  }
+  function start(){
+    if(reduce || slides.length < 2) return;
+    stop();
+    timer = setInterval(function(){ show((cur + 1) % slides.length); }, 7000);
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  dots.forEach(function(b, k){
+    b.addEventListener('click', function(){ show(k); start(); });
+  });
+  var hero = d.querySelector('.hero');
+  hero.addEventListener('mouseenter', stop);
+  hero.addEventListener('mouseleave', start);
+  hero.addEventListener('focusin', stop);
+  hero.addEventListener('focusout', start);
+  d.addEventListener('visibilitychange', function(){ d.hidden ? stop() : start(); });
+  start();
+
+  /* ---------- tabs ---------- */
+  function wireTabs(list, panelSelector){
+    var btns = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+        btns.forEach(function(b){
+          var p = d.getElementById(b.getAttribute('aria-controls'));
+          if(p) p.hidden = (b !== btn);
+        });
+        var active = d.getElementById(btn.getAttribute('aria-controls'));
+        if(active && active.scrollIntoView && btn.getBoundingClientRect().top < 0){
+          active.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
+        }
+      });
+    });
+  }
+  var mainTabs = d.querySelector('.tabs');
+  if(mainTabs) wireTabs(mainTabs);
+  var st = d.querySelector('.stage-tabs');
+  if(st){
+    var stageBtns = Array.prototype.slice.call(st.querySelectorAll('[role="tab"]'));
+    stageBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        stageBtns.forEach(function(b){
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          var p = d.getElementById(b.getAttribute('aria-controls'));
+          if(p) p.hidden = (b !== btn);
+        });
+      });
+    });
+  }
+
+  /* ---------- calendar filter ---------- */
+  var fbtns = Array.prototype.slice.call(d.querySelectorAll('.filters button'));
+  var groups = Array.prototype.slice.call(d.querySelectorAll('#cal .mg'));
+  function applyFilter(f){
+    groups.forEach(function(g){
+      var rows = Array.prototype.slice.call(g.querySelectorAll('.ev'));
+      var shown = 0;
+      rows.forEach(function(r){
+        var cats = (r.getAttribute('data-cat') || '').split(/\s+/);
+        var ok = (f === 'all') || cats.indexOf(f) > -1;
+        r.hidden = !ok;
+        if(ok) shown++;
+      });
+      g.hidden = shown === 0;
+    });
+  }
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      applyFilter(b.getAttribute('data-filter'));
+    });
+  });
+})();
+</script>
+</body>
+</html>

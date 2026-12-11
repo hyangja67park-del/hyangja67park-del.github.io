@@ -5,6 +5,7 @@ Disallow: /receipt/
 Disallow: /book/
 Disallow: /dreambook/
 Disallow: /ai-product-studio/
+Disallow: /woori-group/
 
 Sitemap: https://hyangja67park-del.github.io/sitemap.xml
 Sitemap: https://hyangja67park-del.github.io/green-kihoek/sitemap.xml
