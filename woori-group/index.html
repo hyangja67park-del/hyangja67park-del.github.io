@@ -806,6 +806,13 @@
   .film-body em{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.7}
   .fmeta{margin-top:auto;padding-top:9px;font-size:11px;color:var(--muted-2);letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .fmeta .ch{color:var(--ink-soft);font-weight:600}
+  .film .cat{
+    position:absolute;left:9px;top:9px;
+    font-size:10px;font-weight:700;letter-spacing:.08em;
+    background:var(--gold);color:#14213A;border-radius:5px;padding:3px 8px;line-height:1.5;
+  }
+  .film .cat.health{background:#B9E3D5;color:#0F2A2C}
+  .promo-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
 
   .chans{display:grid;gap:14px;margin-top:16px}
   @media (min-width:720px){.chans{grid-template-columns:1fr 1fr}}
@@ -1741,8 +1748,8 @@
         <p class="kicker">System 04</p>
         <h2 id="h-films">영상 · 강의실</h2>
         <p class="lede">
-          하이리빙 공식 채널의 <b>세미나·기념 영상 세 편</b>과 대표님 채널의 <b>53235 특강</b>을 한 자리에 모았습니다.
-          누르면 유튜브에서 바로 재생됩니다.
+          하이리빙 공식 행사 영상 세 편과 대표님 채널의 <b>53235 특강</b>, 그리고 상담 현장에서 바로 보여줄 수 있는
+          <b>제품·구독 홍보영상 세 편</b>을 한 자리에 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
         </p>
       </div>
 
@@ -1815,6 +1822,57 @@
           </span>
           <span class="go">채널 열기 ↗</span>
         </a>
+      </div>
+
+      <div class="block">
+        <h3 class="h3"><small>Promo</small> 제품 · 구독 홍보영상</h3>
+        <p class="lede" style="margin:-4px 0 16px">
+          우리그룹 채널(<b>슈퍼에이저 지니</b>)에 올린 영상 그대로 연결했습니다. 카테고리로 나눠 두었으니 상담·소개 자리에서 바로 골라 쓰세요.
+        </p>
+        <div class="films reveal">
+          <a class="film" href="https://youtu.be/G7E-m4IKaL0" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/promo-subscription.jpg" alt="월 3만원 정기구독으로 한 달에 50만원 벌어보기 영상 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat">정기구독</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">정기구독 · 사업</span>
+              <b>월 3만원 정기구독으로 한 달에 50만원 벌어보기</b>
+              <em>3만원대 정기구독으로 한 달 50만원을 만들어 보는 방법을 다룹니다. 사업 설명 도입부에 쓰기 좋습니다.</em>
+              <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 정기구독 편</span>
+            </span>
+          </a>
+
+          <a class="film" href="https://youtu.be/aB-LpLM6cJw" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/promo-immunity.jpg" alt="면역엔 키뮨 홍보영상 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat health">건강제품</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">건강제품 · 면역</span>
+              <b>면역엔 키뮨+홍보영상</b>
+              <em>호모메타글루칸과 면역엔 키뮨을 소개하는 홍보영상. 면역 관리 상담에 붙이기 좋습니다.</em>
+              <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 면역 편</span>
+            </span>
+          </a>
+
+          <a class="film" href="https://youtu.be/Ls4-k8bHins" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/promo-rapa402.jpg" alt="라파402VIP의 숨은 기능을 찾아라 영상 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat health">건강제품</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">건강제품 · 라파402</span>
+              <b>라파402VIP의 숨은 기능을 찾아라!</b>
+              <em>라파402VIP의 숨은 기능을 하나씩 짚어 주는 영상. 기기 소개 자리에서 바로 보여 주세요.</em>
+              <span class="fmeta"><span class="ch">슈퍼에이저 지니</span>· 라파402 편</span>
+            </span>
+          </a>
+        </div>
+        <p class="promo-note">※ 세 영상 모두 2026-12-11에 링크와 제목을 직접 확인했습니다. 제목은 올리신 그대로 두었습니다.</p>
       </div>
 
       <ul class="todo reveal" style="margin-top:16px">
