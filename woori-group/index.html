@@ -324,6 +324,11 @@
     font-size:10.5px;color:var(--muted-2);text-align:center;padding:4px;
   }
   .core8 li b{font-family:var(--serif);font-size:14px;color:rgba(201,154,78,.7);font-weight:600;line-height:1}
+  .core8 li.is-on{
+    border-style:solid;border-color:rgba(201,154,78,.45);background:rgba(201,154,78,.07);
+    color:var(--ink-soft);font-weight:600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;
+  }
+  .core8 li.is-on b{color:var(--gold);font-size:16px;margin-bottom:2px}
   .steps8{display:grid;gap:0;counter-reset:s8}
   .steps8 li{
     display:flex;align-items:center;gap:9px;
@@ -334,10 +339,16 @@
     width:20px;height:20px;border-radius:50%;border:1px solid var(--gold-dim);
     display:grid;place-items:center;font-size:10px;font-family:var(--serif);color:var(--gold);flex:none;
   }
+  .steps8 li.is-on{color:var(--ink-soft)}
+  .steps8 li.is-on .dot8{border-color:var(--gold);background:rgba(201,154,78,.1)}
+  .steps8 li .tt{min-width:0;word-break:keep-all}
+  .steps8 li .tt b{display:block;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--ink-soft)}
+  .steps8 li .tt em{display:block;font-style:normal;font-size:11px;color:var(--muted-2);line-height:1.5}
   .bp-foot{
     margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
-    font-size:11.5px;color:var(--muted-2);line-height:1.6;
+    font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all;
   }
+  .bp-foot a{color:#8A6531;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:4px}
   .bp-note{
     margin-top:16px;display:flex;gap:11px;align-items:flex-start;
     border-left:2px solid var(--gold);padding:2px 0 2px 14px;
@@ -440,9 +451,11 @@
     color:var(--gold-light);font-family:var(--serif);font-size:12px;font-weight:700;
     display:grid;place-items:center;margin-top:1px;
   }
-  .flow .fb b{display:block;font-size:13.5px;font-weight:600;line-height:1.55}
-  .flow .fb em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.64);line-height:1.7;margin-top:2px}
-  .flow .fb em b{color:var(--gold-light);font-weight:600}
+  .flow .fb b{display:block;font-size:13.5px;font-weight:600;line-height:1.55;word-break:keep-all}
+  .flow .fb em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.64);line-height:1.7;margin-top:2px;word-break:keep-all;text-wrap:pretty}
+  .flow .fb em b{color:var(--gold-light);font-weight:600;white-space:nowrap}
+  .sys-rows .t b{word-break:keep-all}
+  .sys-rows .t em b{white-space:nowrap}
 
   .sys-bottom{position:relative;margin-top:clamp(26px,4vw,38px);padding-top:clamp(22px,3vw,28px);border-top:1px solid rgba(255,255,255,.13)}
   .picks{display:grid;gap:10px}
@@ -785,6 +798,7 @@
   .films{display:grid;gap:16px}
   @media (min-width:720px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (min-width:1020px){.films{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1020px){.films.films-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .film{
     display:flex;flex-direction:column;min-width:0;
     background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -827,6 +841,10 @@
     background:var(--gold);color:#14213A;border-radius:5px;padding:3px 8px;line-height:1.5;
   }
   .film .cat.health{background:#B9E3D5;color:#0F2A2C}
+  .film .cat.base{background:var(--navy);color:#F3E4C4}
+  .films-4 .film-body{padding:13px 14px 15px}
+  .films-4 .film-body b{font-size:13.5px}
+  .films-4 .film-body em{font-size:12px;line-height:1.65}
   .promo-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
 
   .chans{display:grid;gap:14px;margin-top:16px}
@@ -1096,7 +1114,8 @@
         <h2 id="h-system">성공 시스템</h2>
         <p class="lede">
           우리그룹의 뼈대입니다. <b>성공의 3원칙 → 8-CORE → 성공의 8단계 → 초기 3개월 → 1년 행사</b> 순서로
-          한 줄씩 채워 갑니다. 지금은 <b>뼈대</b>를 먼저 세워 두었고, 대표님 자료가 오는 대로 같은 자리에 그대로 들어갑니다.
+          한 줄씩 채워 갑니다. <b>8-CORE</b>와 <b>성공의 8단계</b>는 대표님 채널의 실제 강의로 확인해 연결했고,
+          <b>성공의 3원칙</b>만 대표님 자료를 기다립니다.
         </p>
       </div>
 
@@ -1120,47 +1139,47 @@
           <div class="bp-head">
             <span class="n">02</span>
             <h3>8-CORE</h3>
-            <span class="chip chip-soon">준비 중</span>
+            <span class="chip chip-got">강의 연결됨</span>
           </div>
-          <p class="bp-desc">사업자가 갖춰야 할 여덟 가지 핵심 항목과 각 한 줄 설명을 담습니다.</p>
+          <p class="bp-desc">매일 해야 하는 여덟 가지 습관. 1~4번은 <b>혼자 하는 내적 성장</b>, 5~8번은 <b>상대가 있어야 하는 성장</b>이고, 여덟 개를 다 해야 8코어가 됩니다.</p>
           <ul class="core8">
-            <li><b>1</b>준비 중</li>
-            <li><b>2</b>준비 중</li>
-            <li><b>3</b>준비 중</li>
-            <li><b>4</b>준비 중</li>
-            <li><b>5</b>준비 중</li>
-            <li><b>6</b>준비 중</li>
-            <li><b>7</b>준비 중</li>
-            <li><b>8</b>준비 중</li>
+            <li class="is-on"><b>1</b>책 읽기</li>
+            <li class="is-on"><b>2</b>미디어 듣기</li>
+            <li class="is-on"><b>3</b>미팅 참석</li>
+            <li class="is-on"><b>4</b>제품 100% 애용</li>
+            <li class="is-on"><b>5</b>사업설명</li>
+            <li class="is-on"><b>6</b>소비자 관리</li>
+            <li class="is-on"><b>7</b>상담</li>
+            <li class="is-on"><b>8</b>신뢰 쌓기</li>
           </ul>
-          <p class="bp-foot">여덟 항목의 이름과 설명을 받으면 번호 순서대로 채웁니다.</p>
+          <p class="bp-foot">김민주 사장님 8코어 강의 · 2021. 9. 29. · 13분<br><a href="https://youtu.be/dYSCjNaCrt4" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
         </article>
 
         <article class="bp">
           <div class="bp-head">
             <span class="n">03</span>
             <h3>성공의 8단계</h3>
-            <span class="chip chip-soon">준비 중</span>
+            <span class="chip chip-got">강의 연결됨</span>
           </div>
-          <p class="bp-desc">시작에서 정착까지 여덟 단계. 단계별 도식이 있으면 함께 넣습니다.</p>
+          <p class="bp-desc">꿈을 정하는 데서 시작해 <b>복제</b>로 끝나는 여덟 단계. 순서대로 하나씩 해내는 것이 시스템입니다.</p>
           <ol class="steps8">
-            <li><span class="dot8">1</span>1단계</li>
-            <li><span class="dot8">2</span>2단계</li>
-            <li><span class="dot8">3</span>3단계</li>
-            <li><span class="dot8">4</span>4단계</li>
-            <li><span class="dot8">5</span>5단계</li>
-            <li><span class="dot8">6</span>6단계</li>
-            <li><span class="dot8">7</span>7단계</li>
-            <li><span class="dot8">8</span>8단계</li>
+            <li class="is-on"><span class="dot8">1</span><span class="tt"><b>꿈 · 결단</b><em>원하는 것을 명확히</em></span></li>
+            <li class="is-on"><span class="dot8">2</span><span class="tt"><b>열정의 결단</b><em>시스템에 시간을 낸다</em></span></li>
+            <li class="is-on"><span class="dot8">3</span><span class="tt"><b>명단 작성</b><em>종이에 100명</em></span></li>
+            <li class="is-on"><span class="dot8">4</span><span class="tt"><b>만남 · 초청</b><em>꿈을 드라이버로</em></span></li>
+            <li class="is-on"><span class="dot8">5</span><span class="tt"><b>사업설명</b><em>열정 · 믿음 · 확신</em></span></li>
+            <li class="is-on"><span class="dot8">6</span><span class="tt"><b>후속조치</b><em>설명 직후 바로</em></span></li>
+            <li class="is-on"><span class="dot8">7</span><span class="tt"><b>상담</b><em>스폰서와 함께</em></span></li>
+            <li class="is-on"><span class="dot8">8</span><span class="tt"><b>복제</b><em>내가 먼저 해내고</em></span></li>
           </ol>
-          <p class="bp-foot">단계 이름과 그림·도식을 받으면 이 자리에 이어 붙입니다.</p>
+          <p class="bp-foot">정복영 사장님 성공의 8단계 · 2022. 7. 17. · 14분<br><a href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
         </article>
       </div>
 
       <p class="bp-note">
         <span aria-hidden="true">◇</span>
-        <span><b>왜 비워 두었나요?</b> 확인되지 않은 내용을 추측해 채우지 않습니다. 빈 칸은 모두 표시해 두었으니,
-        자료가 도착하는 대로 그 자리에만 넣으면 됩니다.</span>
+        <span><b>3원칙만 비워 두었습니다.</b> 확인되지 않은 내용을 추측해 채우지 않습니다.
+        <b>성공의 3원칙</b>은 대표님 자료가 도착하는 대로 그 자리에만 넣으면 됩니다.</span>
       </p>
 
       <!-- 53235 -->
@@ -1260,9 +1279,14 @@
 
         <div class="duo reveal">
           <div class="mini">
-            <div class="mini-top"><b>초기 3개월 · 53235 후원시스템</b><span class="chip chip-got">연결됨</span></div>
-            <p>첫 3개월은 <b>3라인을 세우는 기간</b>입니다. 위 시스템대로 주 5명 소개를 반복하며 주력 라인의 3라인을 만들어 줍니다.</p>
-            <a href="#system">시스템 다시 보기 ↑</a>
+            <div class="mini-top"><b>초기 3개월 로드맵 · PMP 정은영</b><span class="chip chip-got">강의 연결됨</span></div>
+            <p>
+              <b>1개월</b> 명단 작성과 홈미팅 · <b>2개월</b> 성공자의 습관으로 주력 파트너 3명 ·
+              <b>3개월</b> 스폰서에게서 벗어나는 홀로서기. 첫 3개월은 위 53235대로 주 5명 소개를 반복하며
+              3라인을 세우는 기간입니다.
+            </p>
+            <a href="https://youtu.be/BmfNMaCiqRU" target="_blank" rel="noopener">정은영 초기 3개월 강의 보기 ↗</a>
+            <a href="#system" style="margin-left:12px">시스템 다시 보기 ↑</a>
           </div>
           <div class="mini">
             <div class="mini-top"><b>초기 3개월 · 골드후원</b><span class="chip chip-soon">준비 중</span></div>
@@ -1769,8 +1793,9 @@
         <p class="kicker">System 04</p>
         <h2 id="h-films">영상 · 강의실</h2>
         <p class="lede">
-          하이리빙 공식 행사 영상 세 편과 대표님 채널의 <b>53235 특강</b>, 그리고 상담 현장에서 바로 보여줄 수 있는
-          <b>제품·구독 홍보영상 세 편</b>을 한 자리에 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
+          <b>시스템 강의 4편</b> — 초기 3개월 · 8코어 · 성공의 8단계 · 목표설정 — 을 대표님 채널 원본으로 바로 연결했습니다.
+          아래에는 하이리빙 공식 행사 영상 세 편과 <b>53235 특강</b>, 상담 현장에서 바로 보여줄 수 있는
+          <b>제품·구독 홍보영상 세 편</b>을 함께 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
         </p>
       </div>
 
@@ -1846,6 +1871,77 @@
       </div>
 
       <div class="block">
+        <h3 class="h3"><small>Lecture</small> 시스템 강의 4편</h3>
+        <p class="lede" style="margin:-4px 0 16px">
+          우리그룹 시스템을 설명하는 <b>대표님 채널(이성구의두번째인생)</b> 강의입니다.
+          <b>초기 3개월 → 8코어 → 성공의 8단계</b> 순서로 보고, <b>목표설정</b> 특강으로 이번 달 목표를 잡으세요.
+        </p>
+
+        <div class="films films-4 reveal">
+          <a class="film" href="https://youtu.be/BmfNMaCiqRU" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/lec-initial3m.jpg" alt="PMP 정은영 초기 3개월 강의 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat">초기 3개월</span>
+              <span class="dur">13:39</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">초기 3개월</span>
+              <b>PMP 정은영 초기3개월</b>
+              <em>회사·제품·시스템·나에 대한 확신을 세우고, 1개월 명단·홈미팅 → 2개월 성공자의 습관 → 3개월 홀로서기로 갑니다.</em>
+              <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2022. 4. 18.</span>
+            </span>
+          </a>
+
+          <a class="film" href="https://youtu.be/dYSCjNaCrt4" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/lec-8core.jpg" alt="PMP 8코어 김민주 강의 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat base">기본 시스템</span>
+              <span class="dur">13:04</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">기본 시스템</span>
+              <b>PMP 8코어 김민주</b>
+              <em>책 읽기·미디어 듣기·미팅 참석·제품 100% 애용·사업설명·소비자 관리·상담·신뢰 쌓기. 하나만 빠져도 0이 되는 8코어 법칙까지.</em>
+              <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2021. 9. 29.</span>
+            </span>
+          </a>
+
+          <a class="film" href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/lec-8steps.jpg" alt="PMP 성공의 8단계 정복영 강의 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat base">기본 시스템</span>
+              <span class="dur">14:27</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">기본 시스템</span>
+              <b>PMP 성공의8단계 정복영</b>
+              <em>꿈·결단에서 복제까지 여덟 단계. 명단은 비즈니스의 생명선, 흔들릴 때는 스폰서 상담 — 단계별로 짚어 줍니다.</em>
+              <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2022. 7. 17.</span>
+            </span>
+          </a>
+
+          <a class="film" href="https://youtu.be/CMu4mMwHLoc" target="_blank" rel="noopener">
+            <span class="thumb">
+              <img src="assets/lec-goal.jpg" alt="2022 9월 특강 목표설정 강의 썸네일" width="1280" height="720" loading="lazy">
+              <span class="cat health">목표설정</span>
+              <span class="dur">25:55</span>
+              <span class="play" aria-hidden="true"><i></i></span>
+            </span>
+            <span class="film-body">
+              <span class="ftag">목표설정 · 이성구 대표</span>
+              <b>2022 9월 특강 목표설정1</b>
+              <em>목표가 없으면 생각이 많아지고, 있으면 행동이 나옵니다. 내 능력보다 20% 높게, 지난달보다 한 단계 위로 — 스폰서와 상담하고 스피치로 공표해야 목표입니다.</em>
+              <span class="fmeta"><span class="ch">이성구의두번째인생</span>· 2022. 9. 3.</span>
+            </span>
+          </a>
+        </div>
+        <p class="promo-note">※ 네 편 모두 2026-12-11에 제목·채널·재생시간·설명란을 직접 확인했습니다. 요약은 설명란과 자막(자동 생성)에서 확인된 내용만 담았습니다.</p>
+      </div>
+
+      <div class="block">
         <h3 class="h3"><small>Promo</small> 제품 · 구독 홍보영상</h3>
         <p class="lede" style="margin:-4px 0 16px">
           우리그룹 채널(<b>슈퍼에이저 지니</b>)에 올린 영상 그대로 연결했습니다. 카테고리로 나눠 두었으니 상담·소개 자리에서 바로 골라 쓰세요.
@@ -1897,8 +1993,8 @@
       </div>
 
       <ul class="todo reveal" style="margin-top:16px">
-        <li><span class="n">+</span><span class="t"><b>시스템 강의 링크</b><span>강의별 주소와 순서 — 추후 연결</span></span></li>
-        <li><span class="n">+</span><span class="t"><b>강의 태그 분류</b><span>초보 / 제품 / 비즈니스로 나눠 붙입니다 — 추후 연결</span></span></li>
+        <li><span class="n">+</span><span class="t"><b>추가 시스템 강의</b><span>4편 연결 완료 — 나머지 강의는 확인되는 대로 같은 자리에 붙입니다</span></span></li>
+        <li><span class="n">+</span><span class="t"><b>강의 태그 분류</b><span>초보 / 제품 / 비즈니스로 나누어 붙입니다 — 추후 정리</span></span></li>
       </ul>
     </div>
   </section>
@@ -2209,11 +2305,11 @@
       </div>
       <ul class="todo reveal">
         <li><span class="n">01</span><span class="t"><b>대문 여행 사진 5~7장</b><span>가로 16:9 · 도착하면 히어로 슬라이드에 그대로 들어갑니다</span></span></li>
-        <li><span class="n">02</span><span class="t"><b>성공의 3원칙 · 8-CORE · 8단계</b><span>대표님 자료와 말씀 인용</span></span></li>
+        <li><span class="n">02</span><span class="t"><b>성공의 3원칙</b><span>대표님 자료와 말씀 인용 — 8-CORE·8단계는 강의로 연결 완료</span></span></li>
         <li><span class="n">03</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
         <li><span class="n">04</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
         <li><span class="n">05</span><span class="t"><b>떼즈블랑 가격표</b><span>구성 가격·용량</span></span></li>
-        <li><span class="n">06</span><span class="t"><b>시스템 강의 링크 · 태그 분류</b><span>초보 / 제품 / 비즈니스</span></span></li>
+        <li><span class="n">06</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 4편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
       </ul>
     </div>
   </section>
