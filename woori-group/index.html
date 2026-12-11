@@ -9,7 +9,14 @@
 <meta name="theme-color" content="#0D3529">
 <meta property="og:title" content="우리그룹 시스템 허브">
 <meta property="og:description" content="성공은 좋은 시스템을 만나는 순간 시작됩니다. 우리그룹 공식 시스템 허브.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3529'/%3E%3Cpath d='M18 44V22h4.6l9.4 12.6L41.4 22H46v22h-4.4V29.9L32.9 42h-1.8L22.4 29.9V44z' fill='%23E85D1A'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyangja67park-del.github.io/woori-group/">
+<meta property="og:image" content="https://hyangja67park-del.github.io/woori-group/assets/woori-favicon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/woori-favicon.png">
+<link rel="apple-touch-icon" href="assets/woori-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -87,11 +94,12 @@
   }
   .brand{display:flex;align-items:center;gap:9px;flex:none;min-width:0}
   .brand .mark{
-    width:30px;height:30px;border-radius:8px;background:var(--navy);
-    display:grid;place-items:center;flex:none;
+    width:38px;height:38px;flex:none;display:block;
+    object-fit:contain;object-position:center;
+    filter:drop-shadow(0 1px 1px rgba(13,53,41,.10));
   }
-  .brand .mark span{
-    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);line-height:1;
+  @media (max-width:420px){
+    .brand .mark{width:34px;height:34px}
   }
   .brand .tx{display:flex;flex-direction:column;line-height:1.1}
   .brand .tx b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
@@ -1235,8 +1243,7 @@
   .foot{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:clamp(34px,6vw,50px) 0 calc(30px + env(safe-area-inset-bottom))}
   .foot-in{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:flex-start}
   .foot .fbrand{display:flex;align-items:center;gap:11px}
-  .foot .fbrand .mark{width:34px;height:34px;border-radius:9px;background:rgba(232,93,26,.14);display:grid;place-items:center;flex:none}
-  .foot .fbrand .mark span{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:16px}
+  .foot .fbrand .mark{width:38px;height:38px;border-radius:50%;background:var(--ivory);padding:3px;object-fit:contain;flex:none;display:block}
   .foot .fbrand b{display:block;font-family:var(--serif);font-size:15px;color:#fff;font-weight:600}
   .foot .fbrand em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:rgba(232,93,26,.85);margin-top:2px;font-weight:600}
   .foot ul.finfo{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;margin-top:10px}
@@ -1332,7 +1339,7 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="우리그룹 시스템 허브 홈">
-      <span class="mark" aria-hidden="true"><span>우</span></span>
+      <img class="mark" src="assets/woori-logo-mark.png" alt="" width="38" height="38" decoding="async">
       <span class="tx"><b>우리그룹</b><em>SYSTEM HUB</em></span>
     </a>
     <nav class="menu" id="menu" aria-label="주요 메뉴">
@@ -3001,7 +3008,7 @@
   <div class="wrap foot-in">
     <div>
       <div class="fbrand">
-        <span class="mark" aria-hidden="true"><span>우</span></span>
+        <img class="mark" src="assets/woori-logo-mark.png" alt="" width="38" height="38" loading="lazy" decoding="async">
         <div>
           <b>우리그룹 시스템 허브</b>
           <em>HILIVING · WOORI GROUP</em>
