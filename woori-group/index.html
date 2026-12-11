@@ -132,17 +132,25 @@
   .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
   .hero-media img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    object-position:76% center;
+    object-position:center 50%;
     opacity:0;transform:scale(1.04);
     transition:opacity 1.4s ease, transform 12s linear;
-    filter:saturate(.78) brightness(.86) blur(1.6px);
+    filter:saturate(1.04) brightness(.92);
   }
-  .hero-media img.on{opacity:.36;transform:scale(1)}
+  .hero-media img.on{opacity:.6;transform:scale(1)}
   .hero::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:
-      radial-gradient(120% 90% at 12% 20%, rgba(8,39,29,.95) 0%, rgba(8,39,29,.78) 42%, rgba(8,39,29,.42) 72%, rgba(8,39,29,.62) 100%),
-      linear-gradient(180deg, rgba(8,39,29,.6) 0%, rgba(8,39,29,.28) 38%, rgba(8,39,29,.94) 100%);
+      radial-gradient(120% 100% at 96% 6%, rgba(232,93,26,.12) 0%, rgba(232,93,26,0) 58%),
+      linear-gradient(102deg, rgba(8,39,29,.95) 0%, rgba(8,39,29,.87) 26%, rgba(8,39,29,.62) 52%, rgba(8,39,29,.34) 76%, rgba(8,39,29,.46) 100%),
+      linear-gradient(180deg, rgba(8,39,29,.52) 0%, rgba(8,39,29,.16) 34%, rgba(8,39,29,.52) 70%, rgba(8,39,29,.92) 100%);
+  }
+  @media (max-width:760px){
+    .hero::before{
+      background:
+        linear-gradient(180deg, rgba(8,39,29,.9) 0%, rgba(8,39,29,.76) 38%, rgba(8,39,29,.7) 62%, rgba(8,39,29,.94) 100%),
+        linear-gradient(90deg, rgba(8,39,29,.5) 0%, rgba(8,39,29,.24) 70%, rgba(8,39,29,.4) 100%);
+    }
   }
   .hero-inner{
     position:relative;
@@ -212,15 +220,6 @@
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .slide-cap a{color:rgba(255,255,255,.9);border-bottom:1px solid rgba(232,93,26,.5);padding-bottom:1px}
-  .photo-slot{
-    display:inline-flex;align-items:center;gap:9px;flex:none;
-    font-size:11.5px;color:rgba(255,255,255,.62);
-    border:1px dashed rgba(232,93,26,.5);border-radius:999px;
-    padding:7px 13px;
-  }
-  .photo-slot span{display:flex;gap:3px}
-  .photo-slot span i{width:9px;height:12px;border-radius:2px;background:rgba(232,93,26,.35);display:block}
-
   /* ============ start strip ============ */
   .start{background:var(--white);border-bottom:1px solid var(--line)}
   .start-in{padding:clamp(26px,5vw,38px) 0}
@@ -1162,9 +1161,12 @@
   <!-- ================= HERO ================= -->
   <section class="hero" id="top" aria-label="우리그룹 시스템 허브 소개">
     <div class="hero-media" id="heroMedia" aria-hidden="true">
-      <img src="assets/30th.jpg" alt="" class="on" width="1280" height="720">
-      <img src="assets/line-leader-istanbul.jpg" alt="" loading="lazy" width="1280" height="720">
-      <img src="assets/vision-phuquoc.jpg" alt="" loading="lazy" width="1280" height="720">
+      <img src="assets/hero-trip-1.jpg" alt="" class="on" width="1600" height="901" style="object-position:center 55%">
+      <img src="assets/hero-trip-2.jpg" alt="" loading="lazy" width="1600" height="898" style="object-position:center 42%">
+      <img src="assets/hero-trip-3.jpg" alt="" loading="lazy" width="1600" height="901" style="object-position:center 48%">
+      <img src="assets/hero-trip-4.jpg" alt="" loading="lazy" width="1593" height="904" style="object-position:center 35%">
+      <img src="assets/hero-trip-5.jpg" alt="" loading="lazy" width="1591" height="898" style="object-position:center 42%">
+      <img src="assets/hero-trip-6.jpg" alt="" loading="lazy" width="1600" height="880" style="object-position:center 50%">
     </div>
 
     <div class="wrap hero-inner">
@@ -1183,19 +1185,16 @@
 
       <div class="hero-foot">
         <div class="slidebar">
-          <div class="dots" id="heroDots" role="tablist" aria-label="비전 슬라이드 선택">
-            <button type="button" role="tab" aria-selected="true" aria-label="슬라이드 1 · 하이리빙 30주년"></button>
-            <button type="button" role="tab" aria-selected="false" aria-label="슬라이드 2 · 라인리더 세미나 이스탄불"></button>
-            <button type="button" role="tab" aria-selected="false" aria-label="슬라이드 3 · 비전세미나 푸꾸옥"></button>
+          <div class="dots" id="heroDots" role="tablist" aria-label="이스탄불 여행 사진 선택">
+            <button type="button" role="tab" aria-selected="true" aria-label="사진 1 · 이스탄불 라인리더 여행 · 갈라타 타워"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 2 · 예레바탄 사라이"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 3 · 누스렛 스테이크하우스"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 4 · 갈라타 다리"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 5 · 아야 소피아 앞 우리그룹"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="사진 6 · 전통 램프·카펫 갤러리"></button>
           </div>
-          <p class="slide-cap" id="heroCap" aria-live="polite">
-            <a href="https://youtu.be/3LkRRNhTbZ4" target="_blank" rel="noopener">함께 만든 30년 · 하이리빙 30주년</a>
-          </p>
+          <p class="slide-cap" id="heroCap" aria-live="polite">이스탄불 라인리더 여행 · 갈라타 타워</p>
         </div>
-        <span class="photo-slot">
-          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          여행 사진 5~7장 자리 · 준비 중
-        </span>
       </div>
     </div>
   </section>
@@ -2418,11 +2417,10 @@
         </p>
       </div>
       <ul class="todo reveal">
-        <li><span class="n">01</span><span class="t"><b>대문 여행 사진 5~7장</b><span>가로 16:9 · 도착하면 히어로 슬라이드에 그대로 들어갑니다</span></span></li>
-        <li><span class="n">02</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
-        <li><span class="n">03</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
-        <li><span class="n">04</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 구성 사진·원본 케어 카드 6장은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
-        <li><span class="n">05</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 5편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
+        <li><span class="n">01</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
+        <li><span class="n">02</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
+        <li><span class="n">03</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 구성 사진·원본 케어 카드 6장은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
+        <li><span class="n">04</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 5편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
       </ul>
     </div>
   </section>
@@ -2531,9 +2529,12 @@
   var dots = Array.prototype.slice.call(d.querySelectorAll('#heroDots button'));
   var cap = d.getElementById('heroCap');
   var caps = [
-    '<a href="https://youtu.be/3LkRRNhTbZ4" target="_blank" rel="noopener">함께 만든 30년 · 하이리빙 30주년</a>',
-    '<a href="https://youtu.be/PPvNFbVxka0" target="_blank" rel="noopener">2026 라인리더 세미나 · 이스탄불</a>',
-    '<a href="https://youtu.be/SI8DY_Ac4vg" target="_blank" rel="noopener">2026 비전세미나 · 푸꾸옥</a>'
+    '이스탄불 라인리더 여행 · 갈라타 타워',
+    '예레바탄 사라이 · 지하궁전의 우리그룹',
+    '누스렛 스테이크하우스 · 이스탄불의 밤',
+    '갈라타 다리 · 이성구 대표님',
+    '아야 소피아 앞 · 우리그룹 단체',
+    '이스탄불 전통 램프·카펫 갤러리'
   ];
   var cur = 0, timer = null;
   function show(i){
@@ -2541,7 +2542,7 @@
     slides[cur].classList.remove('on');
     slides[i].classList.add('on');
     dots.forEach(function(b, k){ b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    cap.innerHTML = caps[i];
+    cap.textContent = caps[i];
     cur = i;
   }
   function start(){
