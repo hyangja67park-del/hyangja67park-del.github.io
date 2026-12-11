@@ -712,24 +712,45 @@
   .tez-hero .num b{font-family:var(--serif);font-size:clamp(40px,9vw,58px);font-weight:700;color:var(--gold-light);line-height:1}
   .tez-hero .num small{font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55);font-weight:700}
 
-  .kit{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden}
-  @media (min-width:760px){.kit{grid-template-columns:1fr 1fr}}
-  .kit li{display:flex;gap:13px;padding:14px 17px;border-bottom:1px solid rgba(230,222,204,.7);min-width:0}
-  @media (min-width:760px){
-    .kit li:nth-child(odd){border-right:1px solid rgba(230,222,204,.7)}
-    .kit li:nth-last-child(2){border-bottom:0}
-    .kit li:last-child{border-bottom:0;grid-column:1/-1;border-right:0}
+  /* 가격 + 대표 배너 */
+  .tez-top{display:grid;gap:14px;margin:0 0 26px}
+  @media (min-width:880px){.tez-top{grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;margin-bottom:28px}}
+  .tez-price{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:2px 20px 18px;box-shadow:var(--shadow-s)}
+  .tez-price .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:15px 0 6px;border-bottom:1px solid var(--line)}
+  .tez-price .hd b{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+  .tez-price .hd span{font-size:11px;color:var(--muted-2);flex:none}
+  .tez-price .row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .tez-price .row:last-of-type{border-bottom:0}
+  .tez-price .per{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);flex:none}
+  .tez-price .badge{font-size:10px;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:1px 8px;letter-spacing:.01em;white-space:nowrap}
+  .tez-price .amt{font-family:var(--serif);font-size:clamp(23px,5.4vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;line-height:1.1}
+  .tez-price .amt small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
+  .tez-price .save{margin-top:14px;background:rgba(201,154,78,.11);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;font-size:12px;color:#6B4A16;line-height:1.7}
+  .tez-price .save b{color:#8A5A12}
+  .tez-price .note{margin-top:10px;font-size:11px;color:var(--muted-2);line-height:1.65}
+  .tez-poster{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#F6EEE2;box-shadow:var(--shadow-s)}
+  .tez-poster img{width:100%;height:auto}
+  .tez-poster figcaption{font-size:11px;color:var(--muted);padding:8px 12px 10px;text-align:center;background:var(--white);border-top:1px solid var(--line)}
+
+  /* 구성 제품 카드 — 사진 위 · 이름 아래 */
+  .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (min-width:620px){.kit{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+  .kit li{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+    padding:11px 10px 13px;border:1px solid var(--line);border-radius:16px;background:var(--white);min-width:0;
   }
-  .kit li:last-child{border-bottom:0}
-  .kit .n{
-    font-family:var(--serif);font-size:12px;font-weight:700;color:var(--gold);
-    width:24px;height:24px;border-radius:50%;border:1px solid var(--gold-dim);
-    display:grid;place-items:center;flex:none;margin-top:1px;
+  .kit .ph{
+    width:100%;aspect-ratio:1/1;flex:none;overflow:hidden;border-radius:12px;
+    display:grid;place-items:center;border:1px solid rgba(230,222,204,.85);
+    background:radial-gradient(circle at 50% 42%,#fff 0%,#fdfbf7 56%,#f3ebde 100%);
   }
-  .kit .b b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
-  .kit .b em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
-  .kit li.hl{background:rgba(201,154,78,.07)}
-  .kit li.hl .n{background:var(--gold);border-color:var(--gold);color:#fff}
+  .kit .ph img{width:84%;height:84%;object-fit:contain}
+  .kit .b{display:block;min-width:0;width:100%}
+  .kit .b b{display:block;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:-.015em}
+  .kit .b em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .kit .b .q{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#7A5A22;background:rgba(201,154,78,.16);border-radius:999px;padding:1px 9px;letter-spacing:.01em}
+  .kit li.hl{background:#FFFDF7;border-color:var(--gold-dim)}
+  .kit li.hl .b .q{background:var(--gold);color:#fff}
 
   details.acc{
     border:1px solid var(--line);border-radius:14px;background:var(--white);
@@ -764,14 +785,24 @@
   .tx-steps{display:grid;gap:0;margin-top:12px}
   @media (min-width:560px){.tx-steps{grid-template-columns:1fr 1fr;gap:0 18px}}
   .tx-steps .col h5{font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
-  .tx-steps ol{display:flex;flex-wrap:wrap;gap:5px 0;align-items:center}
+  .tx-steps ol{display:flex;flex-wrap:wrap;gap:10px 0;align-items:flex-start}
   .tx-steps li{
-    font-size:12.5px;color:var(--ink-soft);position:relative;padding-right:16px;line-height:1.5;
+    width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-size:12.5px;color:var(--ink-soft);position:relative;padding-right:0;line-height:1.5;
   }
-  .tx-steps li::after{content:"›";position:absolute;right:5px;color:var(--line-strong);font-size:12px}
+  .tx-steps li .ph{
+    width:50px;height:50px;flex:none;border-radius:11px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;gap:1px;
+    background:linear-gradient(#fff,#fbf7f0);border:1px solid rgba(230,222,204,.9);
+  }
+  .tx-steps li .ph img{width:88%;height:88%;object-fit:contain}
+  .tx-steps li .ph.two img{width:58%;height:76%}
+  .tx-steps li .ph.none{border-style:dashed;border-color:rgba(211,200,176,.8);background:#FCFAF6}
+  .tx-steps li .lb{font-size:11px;line-height:1.42;text-align:center;letter-spacing:-.015em;word-break:keep-all}
+  .tx-steps li::after{content:"›";position:absolute;right:1px;top:15px;color:var(--line-strong);font-size:13px;line-height:1}
   .tx-steps li:last-child::after{display:none}
-  .tx-steps li.key{color:#7A3F06;font-weight:600}
-  .tx-steps li.mask{color:#1D5C4F;font-weight:600}
+  .tx-steps li.key .lb{color:#7A3F06;font-weight:600}
+  .tx-steps li.mask .lb{color:#1D5C4F;font-weight:600}
 
   .week-grid{display:grid;gap:14px;margin-top:14px}
   @media (min-width:760px){.week-grid{grid-template-columns:1fr 1fr}}
@@ -1626,40 +1657,64 @@
             <div class="tez-hero">
               <div class="t">
                 <b>떼즈블랑 NEW 풀패키지</b>
-                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다.</span>
+                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 이름만으로 헷갈리지 않도록 <b>제품 사진을 이름 위에</b> 붙였습니다.</span>
               </div>
-              <div class="num" aria-hidden="true"><b>7</b><small>ITEMS</small></div>
+              <div class="num" aria-hidden="true"><b>8</b><small>ITEMS</small></div>
             </div>
 
-            <h3 class="h3"><small>구성</small> 일곱 가지</h3>
+            <div class="tez-top">
+              <div class="tez-price">
+                <div class="hd"><b>NEW 풀패키지 가격</b><span>구성 8종 · 각 1개</span></div>
+                <div class="row">
+                  <span class="per">1개월</span>
+                  <span class="amt">1,000,000<small>원</small></span>
+                </div>
+                <div class="row">
+                  <span class="per">3개월 <span class="badge">이쪽이 유리</span></span>
+                  <span class="amt">1,990,000<small>원</small></span>
+                </div>
+                <p class="save">3개월 = 1개월짜리 3번(<b>300만 원</b>)보다 <b>101만 원(약 34%)</b> 적습니다.<br>한 달로 따지면 <b>66만 3,333원</b>꼴입니다.</p>
+                <p class="note">가격은 12. 11. 받은 「NEW - 1개월」 배너와 함께 전달해 주신 값 그대로입니다. 부가세·배송비·HP(회원) 가격은 배너에 적혀 있지 않아 확인이 필요합니다.</p>
+              </div>
+              <figure class="tez-poster">
+                <img src="assets/tez-package-banner.jpg" alt="떼즈블랑 풀패키지 NEW 1개월 배너 — 상품구성 8종과 제품 단체 사진" width="826" height="1010" loading="lazy">
+                <figcaption>받은 배너 원본 · 풀패키지 1개월 구성 8종</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="h3"><small>구성</small> 여덟 가지 — 사진으로 찾기</h3>
             <ol class="kit">
-              <li>
-                <span class="n">1</span>
-                <span class="b"><b>페이스 오프 30데이즈 프로그램 플러스</b><em>스피큘 필링 프로그램</em></span>
-              </li>
               <li class="hl">
-                <span class="n">2</span>
-                <span class="b"><b>미라클 골드 테라피</b><em>3 STEP 스페셜 집중 관리 시스템 · 금색 마스크팩</em></span>
+                <span class="ph"><img src="assets/tez-gold-mask.png" alt="미라클 골드 테라피 금색 마스크팩" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>미라클 골드 테라피</b><em>3 STEP 집중 관리 · 금색 마스크 + 시린지 앰플</em><span class="q">×1</span></span>
               </li>
               <li>
-                <span class="n">3</span>
-                <span class="b"><b>타임리셋 더 프레스티지</b><em>탄력부터 주름까지 프리미엄 안티에이징</em></span>
+                <span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 더 프레스티지S 크림 자" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>타임리셋 더 프레스티지S</b><em>워터·세럼·로션·크림 · 프리미엄 안티에이징</em><span class="q">×1</span></span>
               </li>
               <li>
-                <span class="n">4</span>
-                <span class="b"><b>비타민 C 20 앰플</b><em>물 타지 않은 순수 비타민C 20%</em></span>
+                <span class="ph"><img src="assets/tez-peel-kit.png" alt="페이스 오프 30데이즈 프로그램 플러스N2 스피큘 필링 구성" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>페이스 오프 30데이즈 플러스 N2</b><em>마린 내추럴 파우더 + 솔루션 · 스피큘 필링</em><span class="q">×1</span></span>
               </li>
               <li>
-                <span class="n">5</span>
-                <span class="b"><b>리쥬톡샷</b><em>건강한 피부를 위한 시크릿 레시피</em></span>
+                <span class="ph"><img src="assets/tez-vitc.png" alt="비타민C20 앰플 병" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>비타민 C 20 앰플</b><em>물 타지 않은 순수 비타민C 20%</em><span class="q">×1</span></span>
               </li>
               <li>
-                <span class="n">6</span>
-                <span class="b"><b>모드톡샷</b><em>탄탄함을 더하는 리프팅 케어</em></span>
+                <span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림 튜브" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>햄프씨드 판테놀 크림</b><em>민트색 튜브 · 진정 · 보습</em><span class="q">×1</span></span>
               </li>
               <li>
-                <span class="n">7</span>
-                <span class="b"><b>햄프씨드 판테놀 크림 &amp; 마스크</b><em>진정 · 보습 케어</em></span>
+                <span class="ph"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크 팩" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>햄프씨드 판테놀 마스크</b><em>민트색 마스크 팩 · 진정 · 보습</em><span class="q">×1</span></span>
+              </li>
+              <li>
+                <span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷 크림 병" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>모드톡샷 크림 (N)</b><em>은색 병 · 탄탄함을 더하는 리프팅 케어</em><span class="q">×1</span></span>
+              </li>
+              <li>
+                <span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷 병" width="320" height="320" loading="lazy"></span>
+                <span class="b"><b>리쥬톡샷 (N)</b><em>검은 캡 · 로즈빛 병 · 건강한 피부 레시피</em><span class="q">×1</span></span>
               </li>
             </ol>
 
@@ -1672,16 +1727,30 @@
                   <div class="col">
                     <h5>① 필수 케어</h5>
                     <ol>
-                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 퀵수딩마스크</li>
-                      <li class="key">모드톡샷</li><li>햄프씨드 크림</li><li>24 레스토러티브 크림</li>
+                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
+                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
+                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-quick-mask.png" alt="퀵수딩 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 퀵수딩마스크</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
+                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
                     </ol>
                   </div>
                   <div class="col">
                     <h5>② 풀 스킨케어</h5>
                     <ol>
-                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 퀵수딩마스크</li>
-                      <li>워터</li><li>세럼</li><li>로션</li><li class="key">모드톡샷</li><li>햄프씨드 크림</li>
-                      <li>타임리셋 크림</li><li>아이크림</li><li>24 레스토러티브 크림</li>
+                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
+                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
+                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-quick-mask.png" alt="퀵수딩 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 퀵수딩마스크</span></li>
+                      <li><span class="ph"><img src="assets/tez-water.png" alt="타임리셋 워터" width="48" height="48" loading="lazy"></span><span class="lb">워터</span></li>
+                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
+                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
+                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
+                      <li><span class="ph none"></span><span class="lb">아이크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
                     </ol>
                   </div>
                 </div>
@@ -1696,16 +1765,29 @@
                   <div class="col">
                     <h5>① 필수 케어</h5>
                     <ol>
-                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 마스크</li>
-                      <li class="key">모드톡샷</li><li>햄프씨드 크림</li><li>24 레스토러티브 크림</li>
+                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
+                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
+                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 마스크</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
+                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
                     </ol>
                   </div>
                   <div class="col">
                     <h5>② 풀 스킨케어 <small style="letter-spacing:0;color:var(--muted);font-weight:500">마스크 후 워터 생략 가능</small></h5>
                     <ol>
-                      <li>세안</li><li>미스트</li><li class="key">리쥬톡샷</li><li class="mask">햄프씨드 크림 + 마스크</li>
-                      <li>세럼</li><li>로션</li><li class="key">모드톡샷</li><li>햄프씨드 크림</li>
-                      <li>타임리셋 크림</li><li>아이크림</li><li>24 레스토러티브 크림</li>
+                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
+                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
+                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 마스크</span></li>
+                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
+                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
+                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
+                      <li><span class="ph none"></span><span class="lb">아이크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
                     </ol>
                   </div>
                 </div>
@@ -1720,10 +1802,18 @@
                   <div class="col" style="grid-column:1/-1">
                     <h5>한 줄 순서</h5>
                     <ol>
-                      <li class="key">모드톡샷 / 비타민C20 앰플</li><li class="key">리쥬톡샷</li>
-                      <li class="mask">미라클 골드 테라피 (금색 마스크팩)</li><li class="mask">또는 햄프씨드 판테놀 마스크</li>
-                      <li>앰플</li><li>워터</li><li>세럼</li><li>로션</li><li class="key">모드톡샷</li>
-                      <li>햄프씨드 크림</li><li>타임리셋 크림</li><li>24 레스토러티브 크림</li>
+                      <li class="key"><span class="ph two"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"><img src="assets/tez-vitc.png" alt="비타민C20 앰플" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷 / 비타민C20 앰플</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
+                      <li class="mask"><span class="ph"><img src="assets/tez-gold-mask.png" alt="미라클 골드 테라피 금색 마스크팩" width="48" height="48" loading="lazy"></span><span class="lb">미라클 골드 테라피 (금색 마스크팩)</span></li>
+                      <li class="mask"><span class="ph"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">또는 햄프씨드 판테놀 마스크</span></li>
+                      <li><span class="ph"><img src="assets/tez-gold-ampoule.png" alt="미라클 골드 테라피 시린지 앰플" width="48" height="48" loading="lazy"></span><span class="lb">앰플</span></li>
+                      <li><span class="ph"><img src="assets/tez-water.png" alt="타임리셋 워터" width="48" height="48" loading="lazy"></span><span class="lb">워터</span></li>
+                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
+                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
+                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
+                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
+                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
                     </ol>
                   </div>
                 </div>
@@ -1782,8 +1872,7 @@
 
             <p class="bp-note" style="margin-top:18px">
               <span aria-hidden="true">◇</span>
-              <span><b>가격표는 아직입니다.</b> 원본 여섯 장에는 가격·용량이 적혀 있지 않습니다.
-              구성 가격표가 확인되면 이 자리에 넣겠습니다.</span>
+              <span><b>가격은 들어왔고, 남은 건 세 가지입니다.</b> ①제품별 용량 ②HP(회원) 가격 ③아이크림 사진 — 배너와 슬라이드에 없어 확인되면 이 자리에 붙이겠습니다.</span>
             </p>
           </div>
         </div>
@@ -2313,7 +2402,7 @@
         <li><span class="n">02</span><span class="t"><b>성공의 3원칙</b><span>대표님 자료와 말씀 인용 — 8-CORE·8단계는 강의로 연결 완료</span></span></li>
         <li><span class="n">03</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
         <li><span class="n">04</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
-        <li><span class="n">05</span><span class="t"><b>떼즈블랑 가격표</b><span>구성 가격·용량</span></span></li>
+        <li><span class="n">05</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 제품 사진 15컷은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
         <li><span class="n">06</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 4편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
       </ul>
     </div>
