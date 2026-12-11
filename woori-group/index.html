@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리그룹 시스템 허브 · 하이리빙 우리그룹</title>
 <meta name="description" content="하이리빙 최대 모그룹 우리그룹의 공식 시스템 허브. 53235 후원시스템, 성장 트랙, 엔트리 아카데미, 셀톡스온 28일, 떼즈블랑, 영상실, AI 도구함, 2027 연간 일정.">
-<meta name="theme-color" content="#0F1E36">
+<meta name="theme-color" content="#0D3529">
 <meta property="og:title" content="우리그룹 시스템 허브">
 <meta property="og:description" content="성공은 좋은 시스템을 만나는 순간 시작됩니다. 우리그룹 공식 시스템 허브.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E36'/%3E%3Cpath d='M18 44V22h4.6l9.4 12.6L41.4 22H46v22h-4.4V29.9L32.9 42h-1.8L22.4 29.9V44z' fill='%23C99A4E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3529'/%3E%3Cpath d='M18 44V22h4.6l9.4 12.6L41.4 22H46v22h-4.4V29.9L32.9 42h-1.8L22.4 29.9V44z' fill='%23E85D1A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -17,25 +17,28 @@
 <style>
   /* ============ base ============ */
   :root{
-    --navy:#0F1E36;
-    --navy-deep:#0A1526;
-    --navy-soft:#16294A;
-    --gold:#C99A4E;
-    --gold-light:#E4C88E;
-    --gold-dim:rgba(201,154,78,.34);
+    /* 우리그룹 아이덴티티 · 딥그린 + 하이리빙 주황 */
+    --navy:#0D3529;
+    --navy-deep:#08271D;
+    --navy-soft:#16493A;
+    --gold:#E85D1A;
+    --gold-light:#FFB27A;
+    --gold-dim:rgba(232,93,26,.34);
+    --orange-deep:#C84B10;
+    --orange-soft:#FFF1E7;
     --ivory:#FBF8F1;
     --paper:#F4EEE2;
     --white:#FFFFFF;
-    --ink:#152033;
-    --ink-soft:#2C3A50;
-    --muted:#5F6B7D;
-    --muted-2:#7C8798;
+    --ink:#15231C;
+    --ink-soft:#2B3A32;
+    --muted:#5C6A61;
+    --muted-2:#7A877F;
     --line:#E6DECC;
     --line-strong:#D3C8B0;
     --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
     --sans:'Pretendard','Pretendard Variable','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-    --shadow-s:0 1px 2px rgba(15,30,54,.05), 0 10px 24px -22px rgba(15,30,54,.5);
-    --shadow-m:0 2px 4px rgba(15,30,54,.04), 0 22px 46px -34px rgba(15,30,54,.55);
+    --shadow-s:0 1px 2px rgba(13,53,41,.05), 0 10px 24px -22px rgba(13,53,41,.5);
+    --shadow-m:0 2px 4px rgba(13,53,41,.04), 0 22px 46px -34px rgba(13,53,41,.55);
     --nav-h:58px;
     --r:18px;
   }
@@ -60,7 +63,7 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   b,strong{font-weight:600}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
-  ::selection{background:rgba(201,154,78,.28)}
+  ::selection{background:rgba(232,93,26,.28)}
   .skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 10px 0}
   .skip:focus{left:0}
 
@@ -76,7 +79,7 @@
     border-bottom:1px solid transparent;
     transition:border-color .25s, background .25s, box-shadow .25s;
   }
-  .nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -22px rgba(15,30,54,.6)}
+  .nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -22px rgba(13,53,41,.6)}
   .nav-inner{
     display:flex;align-items:center;gap:14px;
     height:var(--nav-h);
@@ -112,7 +115,7 @@
     padding:7px 10px;border-radius:999px;
     transition:color .2s,background .2s;
   }
-  .menu a:hover{color:var(--navy);background:rgba(15,30,54,.05)}
+  .menu a:hover{color:var(--navy);background:rgba(13,53,41,.05)}
   .menu a.is-active{color:#fff;background:var(--navy)}
   @media (min-width:900px){
     .menu a{font-size:13px;padding:8px 12px}
@@ -138,8 +141,8 @@
   .hero::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:
-      radial-gradient(120% 90% at 12% 20%, rgba(10,21,38,.95) 0%, rgba(10,21,38,.78) 42%, rgba(10,21,38,.42) 72%, rgba(10,21,38,.62) 100%),
-      linear-gradient(180deg, rgba(10,21,38,.6) 0%, rgba(10,21,38,.28) 38%, rgba(10,21,38,.94) 100%);
+      radial-gradient(120% 90% at 12% 20%, rgba(8,39,29,.95) 0%, rgba(8,39,29,.78) 42%, rgba(8,39,29,.42) 72%, rgba(8,39,29,.62) 100%),
+      linear-gradient(180deg, rgba(8,39,29,.6) 0%, rgba(8,39,29,.28) 38%, rgba(8,39,29,.94) 100%);
   }
   .hero-inner{
     position:relative;
@@ -153,9 +156,9 @@
     display:inline-flex;align-items:center;gap:8px;
     font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
     color:var(--gold-light);
-    border:1px solid rgba(201,154,78,.42);
+    border:1px solid rgba(232,93,26,.42);
     border-radius:999px;padding:6px 13px 6px 11px;
-    background:rgba(201,154,78,.08);
+    background:rgba(232,93,26,.08);
   }
   .hero-badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
   .hero h1{
@@ -180,10 +183,10 @@
     transition:transform .18s ease, background .2s, color .2s, border-color .2s, box-shadow .2s;
   }
   .btn:active{transform:translateY(1px)}
-  .btn-gold{background:var(--gold);color:#12203A;box-shadow:0 10px 26px -16px rgba(201,154,78,.9)}
+  .btn-gold{background:var(--gold);color:#0B2A20;box-shadow:0 10px 26px -16px rgba(232,93,26,.9)}
   .btn-gold:hover{background:var(--gold-light)}
   .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-  .btn-ghost:hover{border-color:rgba(201,154,78,.85);color:var(--gold-light)}
+  .btn-ghost:hover{border-color:rgba(232,93,26,.85);color:var(--gold-light)}
   .btn .ar{font-size:15px;opacity:.8}
   @media (max-width:480px){
     .hero-cta{flex-direction:column;align-items:stretch}
@@ -208,15 +211,15 @@
     font-size:12px;color:rgba(255,255,255,.72);
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  .slide-cap a{color:rgba(255,255,255,.9);border-bottom:1px solid rgba(201,154,78,.5);padding-bottom:1px}
+  .slide-cap a{color:rgba(255,255,255,.9);border-bottom:1px solid rgba(232,93,26,.5);padding-bottom:1px}
   .photo-slot{
     display:inline-flex;align-items:center;gap:9px;flex:none;
     font-size:11.5px;color:rgba(255,255,255,.62);
-    border:1px dashed rgba(201,154,78,.5);border-radius:999px;
+    border:1px dashed rgba(232,93,26,.5);border-radius:999px;
     padding:7px 13px;
   }
   .photo-slot span{display:flex;gap:3px}
-  .photo-slot span i{width:9px;height:12px;border-radius:2px;background:rgba(201,154,78,.35);display:block}
+  .photo-slot span i{width:9px;height:12px;border-radius:2px;background:rgba(232,93,26,.35);display:block}
 
   /* ============ start strip ============ */
   .start{background:var(--white);border-bottom:1px solid var(--line)}
@@ -287,10 +290,10 @@
     font-size:10.5px;font-weight:700;letter-spacing:.06em;
     border-radius:999px;padding:3px 9px;line-height:1.6;
   }
-  .chip-soon{color:#8A7550;background:rgba(201,154,78,.13);border:1px dashed rgba(201,154,78,.55)}
+  .chip-soon{color:#A5612E;background:rgba(232,93,26,.13);border:1px dashed rgba(232,93,26,.55)}
   .chip-got{color:#1D5C4F;background:rgba(38,110,94,.1);border:1px solid rgba(38,110,94,.26)}
   .chip-navy{color:#fff;background:var(--navy)}
-  .chip-mine{color:#7A3F06;background:rgba(201,154,78,.22);border:1px solid rgba(201,154,78,.5)}
+  .chip-mine{color:#B23E08;background:rgba(232,93,26,.22);border:1px solid rgba(232,93,26,.5)}
 
   /* ============ blueprint (skeleton) ============ */
   .bp-grid{display:grid;gap:16px}
@@ -300,8 +303,8 @@
     background:var(--white);border:1px solid var(--line);border-radius:var(--r);
     padding:20px 20px 18px;box-shadow:var(--shadow-s);
     background-image:
-      linear-gradient(rgba(15,30,54,.028) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(15,30,54,.028) 1px,transparent 1px);
+      linear-gradient(rgba(13,53,41,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(13,53,41,.028) 1px,transparent 1px);
     background-size:22px 22px;
   }
   .bp-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
@@ -323,9 +326,9 @@
     aspect-ratio:1/.92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     font-size:10.5px;color:var(--muted-2);text-align:center;padding:4px;
   }
-  .core8 li b{font-family:var(--serif);font-size:14px;color:rgba(201,154,78,.7);font-weight:600;line-height:1}
+  .core8 li b{font-family:var(--serif);font-size:14px;color:rgba(232,93,26,.7);font-weight:600;line-height:1}
   .core8 li.is-on{
-    border-style:solid;border-color:rgba(201,154,78,.45);background:rgba(201,154,78,.07);
+    border-style:solid;border-color:rgba(232,93,26,.45);background:rgba(232,93,26,.07);
     color:var(--ink-soft);font-weight:600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;
   }
   .core8 li.is-on b{color:var(--gold);font-size:16px;margin-bottom:2px}
@@ -338,22 +341,22 @@
     display:flex;align-items:center;gap:9px;
     padding:5px 0;font-size:12px;color:var(--muted-2);
   }
-  .steps8 li + li{border-top:1px dashed rgba(19,37,63,.1)}
+  .steps8 li + li{border-top:1px dashed rgba(13,53,41,.1)}
   .steps8 .dot8{
     width:20px;height:20px;border-radius:50%;border:1px solid var(--gold-dim);
     display:grid;place-items:center;font-size:10px;font-family:var(--serif);color:var(--gold);flex:none;
   }
   .steps8 li.is-on{color:var(--ink-soft)}
-  .steps8 li.is-on .dot8{border-color:var(--gold);background:rgba(201,154,78,.1)}
+  .steps8 li.is-on .dot8{border-color:var(--gold);background:rgba(232,93,26,.1)}
   .steps8 li .tt{min-width:0;word-break:keep-all;line-height:1.5}
   .steps8 li .tt b{display:inline;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
   .steps8 li .tt em{display:inline;font-style:normal;font-size:11.5px;color:var(--muted-2);margin-left:6px}
   .rule3{display:grid;gap:0}
   .rule3 li{display:flex;gap:10px;padding:9px 0}
-  .rule3 li + li{border-top:1px dashed rgba(19,37,63,.1)}
+  .rule3 li + li{border-top:1px dashed rgba(13,53,41,.1)}
   .rule3 .rn{
     width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);
-    background:rgba(201,154,78,.1);display:grid;place-items:center;
+    background:rgba(232,93,26,.1);display:grid;place-items:center;
     font-family:var(--serif);font-size:10px;color:var(--gold);flex:none;margin-top:1px;
   }
   .rule3 .tt{min-width:0;word-break:keep-all;line-height:1.55}
@@ -363,7 +366,7 @@
     margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all;
   }
-  .bp-foot a{color:#8A6531;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:4px}
+  .bp-foot a{color:#C84B10;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:4px}
   .bp-note{
     margin-top:16px;display:flex;gap:11px;align-items:flex-start;
     border-left:2px solid var(--gold);padding:2px 0 2px 14px;
@@ -374,17 +377,17 @@
   /* ============ 53235 ============ */
   .sys{
     position:relative;overflow:hidden;
-    background:linear-gradient(160deg,#152A4A 0%,#0F1E36 46%,#0B1729 100%);
+    background:linear-gradient(160deg,#123F30 0%,#0D3529 46%,#07241A 100%);
     color:#fff;border-radius:clamp(20px,3vw,28px);
     padding:clamp(26px,5vw,46px);
-    box-shadow:0 30px 70px -50px rgba(10,21,38,.9);
-    border:1px solid rgba(201,154,78,.22);
+    box-shadow:0 30px 70px -50px rgba(8,39,29,.9);
+    border:1px solid rgba(232,93,26,.22);
   }
   .sys::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background-image:
-      linear-gradient(rgba(201,154,78,.05) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(201,154,78,.05) 1px,transparent 1px);
+      linear-gradient(rgba(232,93,26,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(232,93,26,.05) 1px,transparent 1px);
     background-size:34px 34px;
     -webkit-mask-image:radial-gradient(80% 60% at 70% 0%,#000,transparent 75%);
             mask-image:radial-gradient(80% 60% at 70% 0%,#000,transparent 75%);
@@ -402,7 +405,7 @@
     color:var(--gold-light);white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
-  .sys-digits i{font-style:normal;font-size:.4em;color:rgba(228,200,142,.45);margin:0 2px;position:relative;top:-.3em}
+  .sys-digits i{font-style:normal;font-size:.4em;color:rgba(255,178,122,.45);margin:0 2px;position:relative;top:-.3em}
   .sys-sub{
     position:relative;margin-top:16px;max-width:56ch;
     font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.74);
@@ -412,7 +415,7 @@
   .sys-body{position:relative;display:grid;gap:clamp(26px,4vw,40px);margin-top:clamp(26px,4vw,36px)}
   @media (min-width:880px){.sys-body{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
   .sys-cap{
-    font-size:10.5px;letter-spacing:.18em;font-weight:700;color:rgba(228,200,142,.85);
+    font-size:10.5px;letter-spacing:.18em;font-weight:700;color:rgba(255,178,122,.85);
     text-transform:uppercase;margin-bottom:13px;
   }
   .split{
@@ -421,20 +424,20 @@
     background:rgba(255,255,255,.06);padding:3px;
   }
   .split .s{
-    background:linear-gradient(180deg,rgba(201,154,78,.92),rgba(201,154,78,.66));
-    color:#14213A;border-radius:9px;padding:12px 10px 11px;
+    background:linear-gradient(180deg,rgba(232,93,26,.92),rgba(232,93,26,.66));
+    color:#0B2A20;border-radius:9px;padding:12px 10px 11px;
     display:flex;flex-direction:column;gap:2px;min-width:0;
   }
   .split .s b{font-family:var(--serif);font-size:22px;line-height:1;font-weight:700}
   .split .s i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;opacity:.85}
-  .split .s30{background:linear-gradient(180deg,rgba(201,154,78,.72),rgba(201,154,78,.46));color:#1A2438}
-  .split .s20{background:linear-gradient(180deg,rgba(201,154,78,.5),rgba(201,154,78,.3));color:#EAF0F7}
+  .split .s30{background:linear-gradient(180deg,rgba(232,93,26,.72),rgba(232,93,26,.46));color:#10241A}
+  .split .s20{background:linear-gradient(180deg,rgba(232,93,26,.5),rgba(232,93,26,.3));color:#E7F2EC}
   .sys-rows{margin-top:14px;display:grid;gap:2px}
   .sys-rows li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
   .sys-rows li:last-child{border-bottom:0}
   .sys-rows .n{
     font-family:var(--serif);font-size:12px;font-weight:700;color:var(--gold-light);
-    width:24px;height:24px;border-radius:50%;border:1px solid rgba(201,154,78,.45);
+    width:24px;height:24px;border-radius:50%;border:1px solid rgba(232,93,26,.45);
     display:grid;place-items:center;flex:none;margin-top:1px;
   }
   .sys-rows .t{min-width:0}
@@ -446,7 +449,7 @@
   @media (min-width:700px){.sys-extra-row{grid-template-columns:1fr 1fr;gap:10px}}
   .sys-extra .x{
     display:flex;gap:11px;align-items:flex-start;
-    background:rgba(255,255,255,.05);border:1px solid rgba(201,154,78,.2);
+    background:rgba(255,255,255,.05);border:1px solid rgba(232,93,26,.2);
     border-radius:11px;padding:11px 13px;
   }
   .sys-extra .x .n{
@@ -462,7 +465,7 @@
   .flow li:last-child{border-bottom:0;padding-bottom:0}
   .flow .fn{
     flex:none;width:26px;height:26px;border-radius:8px;
-    background:rgba(201,154,78,.14);border:1px solid rgba(201,154,78,.34);
+    background:rgba(232,93,26,.14);border:1px solid rgba(232,93,26,.34);
     color:var(--gold-light);font-family:var(--serif);font-size:12px;font-weight:700;
     display:grid;place-items:center;margin-top:1px;
   }
@@ -484,18 +487,18 @@
   .picks span{display:block;font-size:12px;color:rgba(255,255,255,.66);line-height:1.65;margin-top:3px}
   .sys-hint{
     margin-top:18px;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.62);
-    border-left:2px solid rgba(201,154,78,.5);padding-left:13px;
+    border-left:2px solid rgba(232,93,26,.5);padding-left:13px;
   }
   .sys-hint b{color:var(--gold-light)}
   .sys-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
   .sys-cta .meta{font-size:11.5px;color:rgba(255,255,255,.5);letter-spacing:.02em}
   a.btn-line{
     display:inline-flex;align-items:center;gap:8px;
-    border:1px solid rgba(201,154,78,.55);color:var(--gold-light);
+    border:1px solid rgba(232,93,26,.55);color:var(--gold-light);
     border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;
     transition:background .2s,color .2s,border-color .2s;
   }
-  a.btn-line:hover{background:var(--gold);color:#14213A;border-color:var(--gold)}
+  a.btn-line:hover{background:var(--gold);color:#0B2A20;border-color:var(--gold)}
 
   /* ============ 3개월 / 타임라인 카드 ============ */
   .duo{display:grid;gap:14px;margin-top:18px}
@@ -508,7 +511,7 @@
   .mini-top b{font-size:14px;font-weight:600}
   .mini p{font-size:12.5px;color:var(--muted);line-height:1.7}
   .mini p b{color:var(--ink);font-weight:600}
-  .mini a{font-size:12px;color:#8A6531;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:6px}
+  .mini a{font-size:12px;color:#C84B10;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:6px}
 
   /* ============ 성장 트랙 ============ */
   .path{display:grid;gap:0;position:relative}
@@ -576,7 +579,7 @@
   .tbl-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white);box-shadow:var(--shadow-s)}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   thead th{
-    background:rgba(15,30,54,.04);
+    background:rgba(13,53,41,.04);
     font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);
     text-align:left;padding:11px 14px;text-transform:uppercase;
     border-bottom:1px solid var(--line);white-space:nowrap;
@@ -589,8 +592,8 @@
   td.topic em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
   td.person{white-space:nowrap;color:var(--ink-soft);font-size:12.5px}
   td.day{white-space:nowrap;color:var(--muted);font-size:12.5px}
-  tr.mine td{background:rgba(201,154,78,.09)}
-  tr.mine td.person{color:#7A3F06;font-weight:600}
+  tr.mine td{background:rgba(232,93,26,.09)}
+  tr.mine td.person{color:#B23E08;font-weight:600}
   tr.off td{color:var(--muted-2)}
   tr.off td.topic b{color:var(--muted)}
   @media (max-width:560px){
@@ -605,7 +608,7 @@
   /* ============ 셀톡스온 ============ */
   .appbar{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-    background:linear-gradient(135deg,#123A34,#0F2A2C 70%,#122A3E);
+    background:linear-gradient(135deg,#0D3529,#0F2A2C 70%,#16493A);
     color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:22px;
   }
   .appbar .t b{display:block;font-size:14.5px;font-weight:600}
@@ -626,7 +629,7 @@
   .rule b{display:block;font-size:13px;font-weight:600}
   .rule span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
   .rule span b{display:inline;color:var(--ink);font-weight:600}
-  .rule.note{background:rgba(201,154,78,.07);border-color:rgba(201,154,78,.32)}
+  .rule.note{background:rgba(232,93,26,.07);border-color:rgba(232,93,26,.32)}
 
   .h3{font-family:var(--serif);font-size:clamp(16px,3.2vw,19px);font-weight:600;letter-spacing:-.02em;margin:30px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .h3 small{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
@@ -652,7 +655,7 @@
     border-radius:999px;padding:3px 11px;letter-spacing:.02em;
   }
   .ct-fs{font-size:11px;font-weight:700;color:#1D5C4F;background:rgba(38,110,94,.1);border-radius:999px;padding:3px 10px}
-  .ct-fs.zero{color:var(--muted);background:rgba(15,30,54,.05)}
+  .ct-fs.zero{color:var(--muted);background:rgba(13,53,41,.05)}
   .ct-stage h4{font-family:var(--serif);font-size:clamp(16px,3.2vw,19px);font-weight:600;letter-spacing:-.02em;line-height:1.45}
   .ct-stage .sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.6}
   .meals{display:grid;gap:7px;margin-top:14px}
@@ -660,7 +663,7 @@
   .meals i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em;padding-top:2px}
   .meals span b{font-weight:600}
   .ct-tip{
-    margin-top:14px;padding:11px 13px;border-radius:10px;background:rgba(15,30,54,.035);
+    margin-top:14px;padding:11px 13px;border-radius:10px;background:rgba(13,53,41,.035);
     font-size:12.5px;color:var(--ink-soft);line-height:1.7;
   }
   .ct-tip b{color:var(--ink);font-weight:600}
@@ -672,8 +675,8 @@
   .sup > div:last-child{border-bottom:0}
   .sup b{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.02em}
   .sup span{color:var(--ink-soft);min-width:0}
-  .sup .first{background:rgba(201,154,78,.06);margin:0 -16px;padding:11px 16px;border-bottom:0}
-  .sup .first b{color:#8A6531}
+  .sup .first{background:rgba(232,93,26,.06);margin:0 -16px;padding:11px 16px;border-bottom:0}
+  .sup .first b{color:#C84B10}
 
   .food{display:grid;gap:14px}
   @media (min-width:840px){.food{grid-template-columns:1fr 1fr}}
@@ -690,8 +693,8 @@
   .set-grid{display:grid;gap:16px}
   @media (min-width:900px){.set-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}}
   .price{
-    background:linear-gradient(150deg,#16294A,#0F1E36);color:#fff;border-radius:18px;
-    padding:22px;border:1px solid rgba(201,154,78,.24);
+    background:linear-gradient(150deg,#16493A,#0D3529);color:#fff;border-radius:18px;
+    padding:22px;border:1px solid rgba(232,93,26,.24);
   }
   .price .lbl{font-size:10.5px;letter-spacing:.18em;font-weight:700;color:var(--gold);text-transform:uppercase}
   .price .old{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.55)}
@@ -700,7 +703,7 @@
   .price .now span{font-size:13px;color:rgba(255,255,255,.75)}
   .price .now b{font-family:var(--serif);font-size:clamp(30px,7vw,40px);font-weight:700;color:var(--gold-light);line-height:1;letter-spacing:-.02em}
   .price .now b small{font-size:.45em;font-weight:600;margin-left:2px}
-  .price .hp{margin-top:9px;display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold-light);border:1px solid rgba(201,154,78,.4);border-radius:999px;padding:4px 11px}
+  .price .hp{margin-top:9px;display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold-light);border:1px solid rgba(232,93,26,.4);border-radius:999px;padding:4px 11px}
   .price .save{margin-top:14px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
   .price .save b{color:#B9E3D5;font-weight:700}
   .price .note{margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.65}
@@ -708,14 +711,14 @@
   .tbl-wrap.small tbody td{padding:9px 12px}
   .tbl-wrap.small thead th{padding:9px 12px}
   td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-soft)}
-  tr.sum td{font-weight:700;background:rgba(15,30,54,.04);border-top:1px solid var(--line-strong)}
+  tr.sum td{font-weight:700;background:rgba(13,53,41,.04);border-top:1px solid var(--line-strong)}
 
   /* ============ 떼즈블랑 ============ */
   .tez-hero{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
-    background:linear-gradient(135deg,#2A1E36,#181B2E 60%,#101B2C);
+    background:linear-gradient(135deg,#123F30,#0D3529 60%,#08271D);
     color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:22px;
-    border:1px solid rgba(201,154,78,.2);
+    border:1px solid rgba(232,93,26,.2);
   }
   .tez-hero .t b{display:block;font-family:var(--serif);font-size:clamp(19px,4vw,24px);font-weight:600;letter-spacing:-.02em}
   .tez-hero .t span{display:block;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:6px;max-width:52ch;line-height:1.7}
@@ -736,8 +739,8 @@
   .tez-price .badge{font-size:10px;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:1px 8px;letter-spacing:.01em;white-space:nowrap}
   .tez-price .amt{font-family:var(--serif);font-size:clamp(23px,5.4vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;line-height:1.1}
   .tez-price .amt small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
-  .tez-price .save{margin-top:14px;background:rgba(201,154,78,.11);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;font-size:12px;color:#6B4A16;line-height:1.7}
-  .tez-price .save b{color:#8A5A12}
+  .tez-price .save{margin-top:14px;background:rgba(232,93,26,.11);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;font-size:12px;color:#A8400E;line-height:1.7}
+  .tez-price .save b{color:#C84B10}
   .tez-price .note{margin-top:10px;font-size:11px;color:var(--muted-2);line-height:1.65}
   .tez-poster{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#F6EEE2;box-shadow:var(--shadow-s)}
   .tez-poster img{width:100%;height:auto}
@@ -759,7 +762,7 @@
   .kit .b{display:block;min-width:0;width:100%}
   .kit .b b{display:block;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:-.015em;word-break:keep-all}
   .kit .b em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55;word-break:keep-all}
-  .kit .b .q{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#7A5A22;background:rgba(201,154,78,.16);border-radius:999px;padding:1px 9px;letter-spacing:.01em}
+  .kit .b .q{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#A8450C;background:rgba(232,93,26,.16);border-radius:999px;padding:1px 9px;letter-spacing:.01em}
   .kit li.hl{background:#FFFDF7;border-color:var(--gold-dim)}
   .kit li.hl .b .q{background:var(--gold);color:#fff}
 
@@ -817,7 +820,7 @@
     .tx-steps li::after{top:19px}
   }
   .tx-steps li:last-child::after{display:none}
-  .tx-steps li.key .lb{color:#7A3F06;font-weight:600}
+  .tx-steps li.key .lb{color:#B23E08;font-weight:600}
   .tx-steps li.mask .lb{color:#1D5C4F;font-weight:600}
 
   .week-grid{display:grid;gap:14px;margin-top:14px}
@@ -830,14 +833,14 @@
   .week li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(211,200,176,.65)}
   .week li:last-child{border-bottom:0}
   .week .d{font-size:12px;font-weight:700;color:var(--muted)}
-  .week li.gold .d{color:#8A6531}
+  .week li.gold .d{color:#C84B10}
   .week .r{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
   .pill{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;line-height:1.7;white-space:nowrap}
   .pill.peel{background:rgba(184,58,35,.1);color:#9E3B27}
   .pill.sooth{background:rgba(60,110,170,.12);color:#2F5C93}
   .pill.hemp{background:rgba(38,110,94,.12);color:#1D5C4F}
-  .pill.vitc{background:rgba(201,154,78,.16);color:#7A5A18}
-  .pill.gold{background:rgba(201,154,78,.3);color:#6A4A0C}
+  .pill.vitc{background:rgba(232,93,26,.16);color:#B23E08}
+  .pill.gold{background:rgba(232,93,26,.3);color:#96390A}
   .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--muted)}
   .legend > span:first-child{margin-right:2px;font-weight:600}
 
@@ -859,11 +862,11 @@
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
   }
   .film:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
-  .film .thumb{position:relative;aspect-ratio:16/9;background:#0E1A2C;overflow:hidden;display:block}
+  .film .thumb{position:relative;aspect-ratio:16/9;background:#08231A;overflow:hidden;display:block}
   .film .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
   .film:hover .thumb img{transform:scale(1.04)}
   .film .dur{
-    position:absolute;right:9px;bottom:9px;background:rgba(10,21,38,.82);color:#fff;
+    position:absolute;right:9px;bottom:9px;background:rgba(8,39,29,.82);color:#fff;
     font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;letter-spacing:.02em;
     font-variant-numeric:tabular-nums;
   }
@@ -872,7 +875,7 @@
   }
   .film .play i{
     width:46px;height:46px;border-radius:50%;
-    background:rgba(10,21,38,.55);border:1px solid rgba(255,255,255,.55);
+    background:rgba(8,39,29,.55);border:1px solid rgba(255,255,255,.55);
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
     display:grid;place-items:center;transition:background .25s,transform .25s;
   }
@@ -881,7 +884,7 @@
     margin-left:3px;
   }
   .film:hover .play i{background:var(--gold);border-color:var(--gold);transform:scale(1.06)}
-  .film:hover .play i::before{border-left-color:#14213A}
+  .film:hover .play i::before{border-left-color:#0B2A20}
   .film-body{padding:15px 17px 17px;display:flex;flex-direction:column;gap:6px;flex:1}
   .ftag{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--gold);text-transform:uppercase}
   .film-body b{font-size:14.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
@@ -891,10 +894,10 @@
   .film .cat{
     position:absolute;left:9px;top:9px;
     font-size:10px;font-weight:700;letter-spacing:.08em;
-    background:var(--gold);color:#14213A;border-radius:5px;padding:3px 8px;line-height:1.5;
+    background:var(--gold);color:#0B2A20;border-radius:5px;padding:3px 8px;line-height:1.5;
   }
   .film .cat.health{background:#B9E3D5;color:#0F2A2C}
-  .film .cat.base{background:var(--navy);color:#F3E4C4}
+  .film .cat.base{background:var(--navy);color:#FFDCC2}
   .films-4 .film-body{padding:13px 14px 15px}
   .films-4 .film-body b{font-size:13.5px}
   .films-4 .film-body em{font-size:12px;line-height:1.65}
@@ -929,7 +932,7 @@
   }
   .tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
   .tool .ico{
-    width:38px;height:38px;border-radius:11px;background:rgba(15,30,54,.045);
+    width:38px;height:38px;border-radius:11px;background:rgba(13,53,41,.045);
     display:grid;place-items:center;color:var(--navy);flex:none;
   }
   .tool .ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -937,7 +940,7 @@
   .tool p{font-size:12.5px;color:var(--muted);line-height:1.7}
   .tool .open{
     margin-top:auto;display:inline-flex;align-items:center;gap:7px;
-    font-size:12px;font-weight:700;color:#8A6531;
+    font-size:12px;font-weight:700;color:#C84B10;
   }
   .tool .open::after{content:"↗";font-size:13px;transition:transform .2s}
   .tool:hover .open::after{transform:translate(2px,-2px)}
@@ -968,8 +971,8 @@
     padding:7px 14px;color:rgba(255,255,255,.72);
     transition:all .2s;
   }
-  .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14213A}
-  .filters button:hover{border-color:rgba(201,154,78,.7)}
+  .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0B2A20}
+  .filters button:hover{border-color:rgba(232,93,26,.7)}
 
   .cal{margin-top:8px}
   .mg{border-top:1px solid rgba(255,255,255,.14)}
@@ -1001,7 +1004,7 @@
   .ev-b em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.58);line-height:1.65;margin-top:2px}
   .ev-b .co{
     display:inline-block;margin-top:5px;font-size:11px;color:var(--gold-light);
-    background:rgba(201,154,78,.12);border-radius:5px;padding:2px 7px;line-height:1.6;
+    background:rgba(232,93,26,.12);border-radius:5px;padding:2px 7px;line-height:1.6;
   }
   .ev-b .co.warn{color:#F0C7A8;background:rgba(214,138,86,.14)}
   .ev-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;grid-column:2;margin-top:1px}
@@ -1010,15 +1013,15 @@
     font-size:10px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:2px 8px;
     color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);white-space:nowrap;
   }
-  .ev-tag.t-overseas{color:#14213A;background:var(--gold-light);border-color:var(--gold-light)}
-  .ev-tag.t-focus{color:#14213A;background:rgba(185,227,213,.9);border-color:transparent}
+  .ev-tag.t-overseas{color:#0B2A20;background:var(--gold-light);border-color:var(--gold-light)}
+  .ev-tag.t-focus{color:#0B2A20;background:rgba(185,227,213,.9);border-color:transparent}
   .ev.mine .ev-b b{color:var(--gold-light)}
-  .ev.mine .ev-tag.t-mine{color:#14213A;background:var(--gold);border-color:var(--gold)}
+  .ev.mine .ev-tag.t-mine{color:#0B2A20;background:var(--gold);border-color:var(--gold)}
   .ev[hidden]{display:none}
   .mg[hidden]{display:none}
   .cal-note{
     margin-top:22px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.5);
-    border-left:2px solid rgba(201,154,78,.45);padding-left:13px;
+    border-left:2px solid rgba(232,93,26,.45);padding-left:13px;
   }
   .cal-note b{color:rgba(255,255,255,.78)}
   .cal-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px}
@@ -1043,16 +1046,84 @@
   .foot{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:clamp(34px,6vw,50px) 0 calc(30px + env(safe-area-inset-bottom))}
   .foot-in{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:flex-start}
   .foot .fbrand{display:flex;align-items:center;gap:11px}
-  .foot .fbrand .mark{width:34px;height:34px;border-radius:9px;background:rgba(201,154,78,.14);display:grid;place-items:center;flex:none}
+  .foot .fbrand .mark{width:34px;height:34px;border-radius:9px;background:rgba(232,93,26,.14);display:grid;place-items:center;flex:none}
   .foot .fbrand .mark span{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:16px}
   .foot .fbrand b{display:block;font-family:var(--serif);font-size:15px;color:#fff;font-weight:600}
-  .foot .fbrand em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:rgba(201,154,78,.85);margin-top:2px;font-weight:600}
+  .foot .fbrand em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:rgba(232,93,26,.85);margin-top:2px;font-weight:600}
   .foot ul.finfo{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;margin-top:10px}
   .foot ul.finfo li{display:flex;align-items:center;gap:6px}
-  .foot ul.finfo li::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(201,154,78,.7)}
+  .foot ul.finfo li::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(232,93,26,.7)}
   .foot .lock{
     display:inline-flex;align-items:center;gap:7px;font-size:11px;
-    border:1px solid rgba(201,154,78,.3);border-radius:999px;padding:5px 11px;color:rgba(201,154,78,.9);
+    border:1px solid rgba(232,93,26,.3);border-radius:999px;padding:5px 11px;color:rgba(232,93,26,.9);
+  }
+
+  /* ============ 딥그린 + 주황 : 밝은 바탕 작은 글자 대비 보정 ============ */
+  .brand .tx em,.kicker,.start-h,.sub-h .tagline,.bp-head .n,.step .n,
+  .core8 li.is-on b,.steps8 .dot8,.rule3 .rn,.tabs button small,.fact span,
+  td.wk span,.h3 small,.meals i,.sup b,.pcard .stage-no,.path-arrow span,
+  .ftag,.chan .go,.todo .n,details.acc summary .k{color:var(--orange-deep)}
+  .step .n,.steps8 .dot8,.rule3 .rn{border-color:rgba(200,75,16,.42)}
+  .tez-price .badge,.kit li.hl .b .q{background:var(--orange-deep);color:#fff}
+
+  /* ============ 떼즈블랑 원본 케어 카드 ============ */
+  .tez-intro{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.75;max-width:64ch}
+  .tez-intro b{color:var(--ink);font-weight:600}
+  .tez-cards{display:grid;gap:12px}
+  @media (min-width:660px){.tez-cards{grid-template-columns:1fr 1fr;gap:14px}}
+  .tez-card{
+    display:block;width:100%;padding:0;text-align:left;position:relative;overflow:hidden;
+    border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:var(--shadow-s);
+    cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+  }
+  .tez-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-m);border-color:var(--line-strong)}
+  .tez-card:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+  .tez-card .shot{position:relative;display:block;background:#F7F2EA;line-height:0}
+  .tez-card .shot img{width:100%;height:auto;display:block}
+  .tez-card .zoom{
+    position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.6;color:#fff;
+    background:rgba(8,39,29,.72);border-radius:999px;padding:4px 10px;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .tez-card .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;padding:11px 14px 13px;border-top:1px solid var(--line)}
+  .tez-card .cap .k{flex:none;font-family:var(--serif);font-size:10.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+  .tez-card .cap b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+  .tez-card .cap em{flex:1 0 100%;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .tez-hint{margin-top:12px;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+  .tez-hint b{color:var(--muted)}
+
+  /* 라이트박스 */
+  .lb{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;gap:10px;
+    align-items:center;justify-content:center;background:rgba(6,24,18,.95);padding:16px}
+  .lb[hidden]{display:none}
+  body.lb-open{overflow:hidden}
+  .lb-stage{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;
+    overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0}
+  .lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+  .lb-fig img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:10px;
+    background:#fff;box-shadow:0 30px 80px -40px #000}
+  .lb-fig figcaption{font-size:12.5px;color:rgba(255,255,255,.8);text-align:center;line-height:1.65;max-width:70ch}
+  .lb-fig figcaption b{color:#fff;font-weight:600}
+  .lb-fig figcaption em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.62);margin-top:2px}
+  .lb-fig figcaption .k{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    color:#2A1204;background:var(--gold-light);border-radius:999px;padding:1px 9px;margin-bottom:5px}
+  .lb-fig.is-zoom img{max-width:none;max-height:none;width:1280px}
+  .lb-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .lb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 15px;
+    border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);
+    color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;
+    transition:background .2s,border-color .2s,color .2s}
+  .lb-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(232,93,26,.8)}
+  .lb-btn.zoom-on{border-color:var(--gold);background:rgba(232,93,26,.2);color:#FFD9BE}
+  .lb-close{position:absolute;top:14px;right:14px;width:42px;height:42px;padding:0;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:17px;line-height:1}
+  .lb-close:hover{background:rgba(255,255,255,.2)}
+  .lb-count{min-width:56px;text-align:center;font-size:11.5px;letter-spacing:.05em;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
+  @media (max-width:659px){
+    .lb{padding:12px 10px}
+    .lb-fig img{max-height:68vh}
+    .lb-btn{padding:0 12px;font-size:12px}
   }
 
   /* ============ reveal ============ */
@@ -1674,7 +1745,7 @@
             <div class="tez-hero">
               <div class="t">
                 <b>떼즈블랑 NEW 풀패키지</b>
-                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 이름만으로 헷갈리지 않도록 제품 사진을 이름 위에 붙였습니다.</span>
+                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 구성 8종은 사진으로, 필링 후 케어는 받은 원본 카드로 그대로 봅니다.</span>
               </div>
               <div class="num" aria-hidden="true"><b>8</b><small>ITEMS</small></div>
             </div>
@@ -1735,152 +1806,68 @@
               </li>
             </ol>
 
-            <h3 class="h3"><small>1~4일차</small> 필링 후 케어 순서</h3>
+            <h3 class="h3"><small>원본 카드</small> 필링 후 케어 순서 — 눌러서 크게 보기</h3>
+            <p class="tez-intro">
+              대표님이 보내주신 <b>원본 슬라이드 6장</b>을 그대로 실었습니다. 작은 칸으로 잘라 옮기지 않고,
+              카드를 누르면 <b>전체 화면</b>으로 커집니다. (휴대폰은 두 손가락으로 더 확대)
+            </p>
 
-            <details class="acc" open>
-              <summary><span class="k">1일차</span>필링 직후 · 진정이 먼저<span class="tg">필수 / 풀 스킨케어</span><span class="pl" aria-hidden="true"></span></summary>
-              <div class="acc-body">
-                <div class="tx-steps">
-                  <div class="col">
-                    <h5>① 필수 케어</h5>
-                    <ol>
-                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
-                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
-                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-quick-mask.png" alt="퀵수딩 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 퀵수딩마스크</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
-                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
-                    </ol>
-                  </div>
-                  <div class="col">
-                    <h5>② 풀 스킨케어</h5>
-                    <ol>
-                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
-                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
-                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-quick-mask.png" alt="퀵수딩 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 퀵수딩마스크</span></li>
-                      <li><span class="ph"><img src="assets/tez-water.png" alt="타임리셋 워터" width="48" height="48" loading="lazy"></span><span class="lb">워터</span></li>
-                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
-                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
-                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
-                      <li><span class="ph none"></span><span class="lb">아이크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
-                    </ol>
-                  </div>
-                </div>
-                <p class="lead" style="margin:12px 0 0">풀 스킨케어는 필수 케어에 <b>워터 · 세럼 · 로션 · 타임리셋 · 아이크림</b>을 더한 순서입니다.</p>
-              </div>
-            </details>
+            <div class="tez-cards" id="tezCards">
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-overview.jpg" alt="떼즈블랑 NEW 풀패키지 전체 구성표 — 구성 8종과 일곱 가지 특징" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">전체 구성</span><b>NEW 풀패키지 한눈에</b><em>구성 8종과 일곱 가지 특징을 한 장에 정리한 표</em></span>
+              </button>
 
-            <details class="acc">
-              <summary><span class="k">2·3일차</span>1일차와 같은 순서<span class="tg">2일 퀵수딩 · 3일 햄프씨드</span><span class="pl" aria-hidden="true"></span></summary>
-              <div class="acc-body">
-                <div class="tx-steps">
-                  <div class="col">
-                    <h5>① 필수 케어</h5>
-                    <ol>
-                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
-                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
-                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 마스크</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
-                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
-                    </ol>
-                  </div>
-                  <div class="col">
-                    <h5>② 풀 스킨케어 <small style="letter-spacing:0;color:var(--muted);font-weight:500">마스크 후 워터 생략 가능</small></h5>
-                    <ol>
-                      <li><span class="ph"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.4c3.3 4.1 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.6Z" fill="none" stroke="#A9B3C1" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.9 14.4a2.3 2.3 0 0 0 2.3 2.2" fill="none" stroke="#C99A4E" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb">세안</span></li>
-                      <li><span class="ph"><img src="assets/tez-mist.png" alt="IGF 리바이탈라이징 미스트" width="48" height="48" loading="lazy"></span><span class="lb">미스트</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
-                      <li class="mask"><span class="ph two"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림 + 마스크</span></li>
-                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
-                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
-                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
-                      <li><span class="ph none"></span><span class="lb">아이크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
-                    </ol>
-                  </div>
-                </div>
-                <p class="lead" style="margin:12px 0 0">2일차는 <b>퀵수딩마스크</b>, 3일차는 <b>햄프씨드 판테놀 마스크</b>로 진행합니다.</p>
-              </div>
-            </details>
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-day1.jpg" alt="필링 1일차 예시 — 필수 케어와 풀 스킨케어 순서" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">1일차</span><b>필링 직후 · 진정이 먼저</b><em>필수 케어(리쥬톡샷 · 퀵수딩마스크)와 풀 스킨케어, 두 가지 예시</em></span>
+              </button>
 
-            <details class="acc">
-              <summary><span class="k">4일차~</span>비타민C · 골드 테라피 시작<span class="tg">필수 + 풀 스킨케어</span><span class="pl" aria-hidden="true"></span></summary>
-              <div class="acc-body">
-                <div class="tx-steps">
-                  <div class="col" style="grid-column:1/-1">
-                    <h5>한 줄 순서</h5>
-                    <ol>
-                      <li class="key"><span class="ph two"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"><img src="assets/tez-vitc.png" alt="비타민C20 앰플" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷 / 비타민C20 앰플</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-reju-shot.png" alt="리쥬톡샷" width="48" height="48" loading="lazy"></span><span class="lb">리쥬톡샷</span></li>
-                      <li class="mask"><span class="ph"><img src="assets/tez-gold-mask.png" alt="미라클 골드 테라피 금색 마스크팩" width="48" height="48" loading="lazy"></span><span class="lb">미라클 골드 테라피 (금색 마스크팩)</span></li>
-                      <li class="mask"><span class="ph"><img src="assets/tez-hemp-mask.png" alt="햄프씨드 판테놀 마스크" width="48" height="48" loading="lazy"></span><span class="lb">또는 햄프씨드 판테놀 마스크</span></li>
-                      <li><span class="ph"><img src="assets/tez-gold-ampoule.png" alt="미라클 골드 테라피 시린지 앰플" width="48" height="48" loading="lazy"></span><span class="lb">앰플</span></li>
-                      <li><span class="ph"><img src="assets/tez-water.png" alt="타임리셋 워터" width="48" height="48" loading="lazy"></span><span class="lb">워터</span></li>
-                      <li><span class="ph"><img src="assets/tez-serum.png" alt="타임리셋 세럼" width="48" height="48" loading="lazy"></span><span class="lb">세럼</span></li>
-                      <li><span class="ph"><img src="assets/tez-lotion.png" alt="타임리셋 로션" width="48" height="48" loading="lazy"></span><span class="lb">로션</span></li>
-                      <li class="key"><span class="ph"><img src="assets/tez-mod-shot.png" alt="모드톡샷" width="48" height="48" loading="lazy"></span><span class="lb">모드톡샷</span></li>
-                      <li><span class="ph"><img src="assets/tez-hemp-cream.png" alt="햄프씨드 판테놀 크림" width="48" height="48" loading="lazy"></span><span class="lb">햄프씨드 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-timereset-cream.png" alt="타임리셋 크림" width="48" height="48" loading="lazy"></span><span class="lb">타임리셋 크림</span></li>
-                      <li><span class="ph"><img src="assets/tez-24-cream.png" alt="24 레스토러티브 크림" width="48" height="48" loading="lazy"></span><span class="lb">24 레스토러티브 크림</span></li>
-                    </ol>
-                  </div>
-                </div>
-                <p class="lead" style="margin:12px 0 0">비타민C20 앰플은 <b>4일차부터</b>, 민감한 피부는 워터를 먼저 바르거나 섞어서 양을 조절합니다. 마스크 후 워터는 생략해도 됩니다.</p>
-              </div>
-            </details>
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-day2.jpg" alt="필링 2일차 예시 — 퀵수딩 마스크로 진행하는 순서" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">2일차</span><b>퀵수딩 마스크</b><em>1일차와 같은 순서, 마스크만 퀵수딩으로</em></span>
+              </button>
 
-            <h3 class="h3"><small>7일 루틴</small> 일주일 예시 두 가지</h3>
-            <div class="rules">
-              <div class="rule note"><b>규칙 ①</b><span>비타민C20 앰플은 <b>필링 4일차부터</b> 사용합니다.</span></div>
-              <div class="rule note"><b>규칙 ②</b><span>미라클 골드 테라피는 <b>4~7일차 사이 원하는 때 2회</b> 진행합니다.</span></div>
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-day3.jpg" alt="필링 3일차 예시 — 햄프씨드 판테놀 마스크로 진행하는 순서" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">3일차</span><b>햄프씨드 판테놀 마스크</b><em>1일차와 같은 순서, 마스크만 햄프씨드로</em></span>
+              </button>
+
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-day4.jpg" alt="필링 4일차부터 예시 — 비타민C 앰플과 골드 테라피를 더한 순서" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">4일차~</span><b>비타민C · 골드 테라피 시작</b><em>골드 마스크 또는 햄프씨드 마스크 — 순서무관 구간 표시까지 원본 그대로</em></span>
+              </button>
+
+              <button class="tez-card" type="button">
+                <span class="shot">
+                  <img src="assets/tez-card-week.jpg" alt="7일 루틴 예시 — 골드 테라피를 목·토에 하는 예시와 목·일에 하는 예시" width="1280" height="720" loading="lazy">
+                  <span class="zoom" aria-hidden="true">＋ 크게</span>
+                </span>
+                <span class="cap"><span class="k">7일 루틴</span><b>일주일 예시 두 가지</b><em>골드 테라피 목·토 / 목·일 — 비타민C는 4일차부터</em></span>
+              </button>
             </div>
-
-            <div class="week-grid">
-              <div class="week">
-                <div class="wh"><b>예시 1</b><span>골드 테라피 목 · 토</span></div>
-                <ul>
-                  <li><span class="d">월</span><span class="r"><span class="pill peel">필링</span><span class="pill sooth">수딩마스크</span></span></li>
-                  <li><span class="d">화</span><span class="r"><span class="pill sooth">수딩마스크</span></span></li>
-                  <li><span class="d">수</span><span class="r"><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                  <li class="gold"><span class="d">목</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
-                  <li><span class="d">금</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                  <li class="gold"><span class="d">토</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
-                  <li><span class="d">일</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                </ul>
-              </div>
-              <div class="week">
-                <div class="wh"><b>예시 2</b><span>골드 테라피 목 · 일</span></div>
-                <ul>
-                  <li><span class="d">월</span><span class="r"><span class="pill peel">필링</span><span class="pill sooth">수딩마스크</span></span></li>
-                  <li><span class="d">화</span><span class="r"><span class="pill sooth">수딩마스크</span></span></li>
-                  <li><span class="d">수</span><span class="r"><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                  <li class="gold"><span class="d">목</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
-                  <li><span class="d">금</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                  <li><span class="d">토</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill hemp">햄프씨드 마스크</span></span></li>
-                  <li class="gold"><span class="d">일</span><span class="r"><span class="pill vitc">비타민C</span><span class="pill gold">골드 테라피</span></span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="legend">
-              <span>색으로 보기</span>
-              <span class="pill peel">필링</span>
-              <span class="pill sooth">수딩</span>
-              <span class="pill hemp">햄프씨드</span>
-              <span class="pill vitc">비타민C</span>
-              <span class="pill gold">골드 테라피</span>
+            <p class="tez-hint">
+              카드를 누르면 전체 화면으로 열립니다 · ← → 키나 ‘이전 · 다음’ 버튼으로 넘기고, <b>원본 크기로 보기</b>를 누르면 원본 해상도로 볼 수 있습니다.
             </p>
 
             <h3 class="h3"><small>공통 주의</small> 어느 날이든 같이 지키는 것</h3>
             <ul class="warn-list">
+              <li><b>비타민C20 앰플</b>은 필링 <b>4일차부터</b>, <b>미라클 골드 테라피</b>는 4~7일차 사이 <b>원하는 때 2회</b> 진행합니다.</li>
               <li>미스트는 <b>수시로</b> 뿌려 주세요. 미스트 순서에 <b>워터로 대체</b>해도 됩니다.</li>
               <li>열감 · 따가움 · 홍조 등 피부 자극이 있으면 <b>햄프씨드 판테놀 크림을 먼저</b> 바른 뒤 마스크를 진행합니다.</li>
               <li>단, <b>미라클 골드 테라피</b>를 진행할 때는 크림을 먼저 바르지 않아도 됩니다.</li>
@@ -1889,7 +1876,7 @@
 
             <p class="bp-note" style="margin-top:18px">
               <span aria-hidden="true">◇</span>
-              <span><b>가격은 들어왔고, 남은 건 세 가지입니다.</b> ①제품별 용량 ②HP(회원) 가격 ③아이크림 사진 — 배너와 슬라이드에 없어 확인되면 이 자리에 붙이겠습니다.</span>
+              <span><b>가격과 케어 순서는 들어왔고, 남은 건 두 가지입니다.</b> ①제품별 용량 ②HP(회원) 가격 — 배너에 적혀 있지 않아 확인되는 대로 이 자리에 붙이겠습니다.</span>
             </p>
           </div>
         </div>
@@ -2434,7 +2421,7 @@
         <li><span class="n">01</span><span class="t"><b>대문 여행 사진 5~7장</b><span>가로 16:9 · 도착하면 히어로 슬라이드에 그대로 들어갑니다</span></span></li>
         <li><span class="n">02</span><span class="t"><b>하이마스타 스쿨 · 비즈니스 전문가 과정</b><span>기간·커리큘럼·신청 링크</span></span></li>
         <li><span class="n">03</span><span class="t"><b>엔트리 아카데미 신청 링크</b><span>1/10 개강 전 연결</span></span></li>
-        <li><span class="n">04</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 제품 사진 15컷은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
+        <li><span class="n">04</span><span class="t"><b>떼즈블랑 제품별 용량·HP 가격</b><span>가격(1개월 100만· 3개월 199만)과 구성 사진·원본 케어 카드 6장은 반영 완료 — 용량·HP 가격만 확인 대기</span></span></li>
         <li><span class="n">05</span><span class="t"><b>추가 강의 · 태그 분류</b><span>시스템 강의 5편은 연결 완료 — 나머지 강의와 초보/제품/비즈니스 태그</span></span></li>
       </ul>
     </div>
@@ -2466,6 +2453,23 @@
     </div>
   </div>
 </footer>
+
+<!-- 떼즈블랑 원본 카드 라이트박스 -->
+<div class="lb" id="tezLb" role="dialog" aria-modal="true" aria-label="떼즈블랑 케어 카드 크게 보기" hidden>
+  <button class="lb-close" type="button" data-lb="close" aria-label="닫기">✕</button>
+  <div class="lb-stage" id="tezLbStage">
+    <figure class="lb-fig" id="tezLbFig">
+      <img id="tezLbImg" src="" alt="">
+      <figcaption id="tezLbCap"></figcaption>
+    </figure>
+  </div>
+  <div class="lb-bar">
+    <button class="lb-btn" type="button" data-lb="prev">‹ 이전</button>
+    <span class="lb-count" id="tezLbCount">1 / 6</span>
+    <button class="lb-btn" type="button" data-lb="next">다음 ›</button>
+    <button class="lb-btn" type="button" data-lb="zoom" id="tezLbZoom" aria-pressed="false">원본 크기로 보기</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2612,6 +2616,76 @@
       applyFilter(b.getAttribute('data-filter'));
     });
   });
+
+  /* ---------- 떼즈블랑 원본 카드 : 전체 화면 라이트박스 ---------- */
+  var tezCards = Array.prototype.slice.call(d.querySelectorAll('.tez-card'));
+  var lb = d.getElementById('tezLb');
+  if(tezCards.length && lb){
+    var lbImg = d.getElementById('tezLbImg'),
+        lbCap = d.getElementById('tezLbCap'),
+        lbFig = d.getElementById('tezLbFig'),
+        lbCount = d.getElementById('tezLbCount'),
+        lbZoom = d.getElementById('tezLbZoom'),
+        lbStage = d.getElementById('tezLbStage'),
+        lbClose = lb.querySelector('[data-lb="close"]'),
+        tIdx = 0, tFocus = null;
+
+    function tRender(){
+      var card = tezCards[tIdx];
+      var im = card.querySelector('img');
+      var cap = card.querySelector('.cap');
+      lbImg.src = im.getAttribute('src');
+      lbImg.alt = im.getAttribute('alt') || '';
+      lbCap.innerHTML = cap ? cap.innerHTML : '';
+      lbCount.textContent = (tIdx + 1) + ' / ' + tezCards.length;
+      tFit();
+      if(lbStage){ lbStage.scrollTop = 0; lbStage.scrollLeft = 0; }
+    }
+    function tFit(){
+      lbFig.classList.remove('is-zoom');
+      lbZoom.classList.remove('zoom-on');
+      lbZoom.setAttribute('aria-pressed','false');
+      lbZoom.textContent = '원본 크기로 보기';
+    }
+    function tOpen(i){
+      tIdx = i;
+      tFocus = d.activeElement;
+      tRender();
+      lb.hidden = false;
+      d.body.classList.add('lb-open');
+      lbClose.focus();
+    }
+    function tClose(){
+      lb.hidden = true;
+      d.body.classList.remove('lb-open');
+      if(tFocus && tFocus.focus) tFocus.focus();
+    }
+    function tStep(n){
+      tIdx = (tIdx + n + tezCards.length) % tezCards.length;
+      tRender();
+    }
+    tezCards.forEach(function(card, i){
+      card.addEventListener('click', function(){ tOpen(i); });
+    });
+    lbClose.addEventListener('click', tClose);
+    lb.querySelector('[data-lb="prev"]').addEventListener('click', function(){ tStep(-1); });
+    lb.querySelector('[data-lb="next"]').addEventListener('click', function(){ tStep(1); });
+    lbZoom.addEventListener('click', function(){
+      var on = !lbFig.classList.contains('is-zoom');
+      lbFig.classList.toggle('is-zoom', on);
+      lbZoom.classList.toggle('zoom-on', on);
+      lbZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+      lbZoom.textContent = on ? '화면에 맞추기' : '원본 크기로 보기';
+      if(lbStage){ lbStage.scrollTop = 0; lbStage.scrollLeft = 0; }
+    });
+    lb.addEventListener('click', function(e){ if(e.target === lb) tClose(); });
+    d.addEventListener('keydown', function(e){
+      if(lb.hidden) return;
+      if(e.key === 'Escape'){ tClose(); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); tStep(1); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); tStep(-1); }
+    });
+  }
 })();
 </script>
 </body>
