@@ -1163,6 +1163,8 @@
     color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);white-space:nowrap;
   }
   .ev-tag.t-overseas{color:#0B2A20;background:var(--gold-light);border-color:var(--gold-light)}
+  .ev-tag.t-face{color:#2A1204;background:var(--gold-light);border-color:transparent;font-weight:800}
+  .ev-tag.t-zoom{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.3)}
   .ev-tag.t-focus{color:#0B2A20;background:rgba(185,227,213,.9);border-color:transparent}
   .ev.mine .ev-b b{color:var(--gold-light)}
   .ev.mine .ev-tag.t-mine{color:#0B2A20;background:var(--gold);border-color:var(--gold)}
@@ -1185,14 +1187,46 @@
   .ev.key .ev-b b{color:var(--gold-light)}
   .ev-tag.t-key{color:#0B2A20;background:var(--gold-light);border-color:var(--gold-light);font-weight:800}
 
-  /* 줌 세미나 · 해외여행 두 칸 */
-  .cal-split{display:grid;gap:11px;margin:12px 0 20px;align-items:start}
+  /* 세미나 일정 1~12월 */
+  .sem12{
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;
+    background:rgba(255,255,255,.045);padding:14px 15px 15px;margin:12px 0 12px;min-width:0;
+  }
+  .sem12-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+  .sem12-hd span{font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .sem12-hd b{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
+  .sem12-hd i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.45);margin-left:auto;white-space:nowrap}
+  .sem12-grid{display:grid;gap:7px;grid-template-columns:1fr 1fr}
+  @media (min-width:520px){.sem12-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:880px){.sem12-grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+  .sm{
+    position:relative;border-radius:10px;padding:9px 10px 10px;min-width:0;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+  }
+  .sm.is-face{border-color:rgba(232,93,26,.5);background:rgba(232,93,26,.14)}
+  .sm-top{display:flex;align-items:baseline;gap:5px}
+  .sm-top b{font-family:var(--serif);font-size:13.5px;font-weight:600;color:#fff}
+  .sm-top i{font-style:normal;font-size:8.5px;letter-spacing:.12em;font-weight:700;color:rgba(255,255,255,.34)}
+  .sm-badge{
+    position:absolute;top:8px;right:8px;font-size:9px;font-weight:800;letter-spacing:.04em;
+    border-radius:999px;padding:2px 7px;line-height:1.5;white-space:nowrap;
+    color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.22);
+  }
+  .sm.is-face .sm-badge{color:#2A1204;background:var(--gold-light);border-color:transparent}
+  .sm-date{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.94);line-height:1.5}
+  .sm-tt{display:block;margin-top:1px;font-size:11px;color:rgba(255,255,255,.6);line-height:1.55}
+  .sm.is-face .sm-tt{color:rgba(255,255,255,.78)}
+  .sm-sub{display:block;margin-top:3px;font-size:10.5px;color:var(--gold-light);line-height:1.55;word-break:keep-all}
+
+  /* 해외여행 · 국내 워크샵 두 칸 */
+  .cal-split{display:grid;gap:11px;margin:0 0 12px;align-items:start}
   @media (min-width:760px){.cal-split{grid-template-columns:1fr 1fr;gap:14px}}
   .cal-split-col{
     border:1px solid rgba(255,255,255,.16);border-radius:14px;
     background:rgba(255,255,255,.045);padding:14px 15px 13px;min-width:0;
   }
   .cal-split-col.is-trip{border-color:rgba(232,93,26,.42);background:rgba(232,93,26,.1)}
+  .cal-split-col.is-home{border-color:rgba(185,227,213,.34);background:rgba(185,227,213,.07)}
   .cal-split-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .cal-split-hd span{font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
   .cal-split-hd b{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
@@ -1206,16 +1240,42 @@
   .cal-split-list .dd{font-family:var(--serif);font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
   .cal-split-list .dn{color:rgba(255,255,255,.62);line-height:1.6;font-size:11.5px}
   .cal-split-list .dn b{color:rgba(255,255,255,.92);font-weight:600}
-  .cal-split-list .pair{
-    display:inline-block;margin-left:5px;font-size:9.5px;font-weight:700;letter-spacing:.02em;
-    color:#2A1204;background:rgba(255,255,255,.6);border-radius:999px;padding:1px 6px;
-    vertical-align:1px;white-space:nowrap;
-  }
   .cal-split-note{
     margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.14);
     font-size:11px;line-height:1.65;color:rgba(255,255,255,.48);
   }
   .cal-split-note b{color:var(--gold-light);font-weight:600}
+
+  /* 2027년 교육과정 7개 */
+  .edu7{
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;
+    background:rgba(255,255,255,.045);padding:14px 15px 15px;margin:0 0 22px;min-width:0;
+  }
+  .edu7-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .edu7-hd span{font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .edu7-hd b{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
+  .edu7-hd i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.45);margin-left:auto;white-space:nowrap}
+  .edu7-list li{
+    display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;
+    padding:10px 0;border-top:1px solid rgba(255,255,255,.08);
+  }
+  .edu7-list li:first-child{border-top:0;padding-top:4px}
+  .e7-n{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--gold-light);padding-top:2px;letter-spacing:.02em}
+  .e7-b{min-width:0}
+  .e7-b b{display:block;font-size:13.5px;font-weight:600;color:#fff;line-height:1.5}
+  .e7-d{display:block;font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.65;margin-top:2px;word-break:keep-all}
+  .e7-d b{display:inline;font-size:inherit;color:rgba(255,255,255,.88);font-weight:600}
+  .e7-d .e7-co{color:var(--gold-light);white-space:nowrap}
+  .e7-step{
+    display:inline-block;margin-top:5px;font-size:9.5px;font-weight:800;letter-spacing:.02em;
+    color:#0B2A20;background:rgba(185,227,213,.92);border-radius:999px;padding:2px 9px;
+  }
+  .e7-step::after{content:" ↗"}
+  .edu7-note{
+    margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.14);
+    font-size:11px;line-height:1.7;color:rgba(255,255,255,.48);
+  }
+  .edu7-note b{color:var(--gold-light);font-weight:600}
 
   /* ============ 준비 중 ============ */
   .todo{display:grid;gap:10px}
@@ -2596,8 +2656,9 @@
         <h2 id="h-cal">2027년 우리그룹 연간 일정</h2>
         <p class="lede">
           받은 <b>「2027년 우리그룹 연간 일정」</b>을 그대로 옮겼습니다. 매주 금요일 스폰서미팅,
-          매월 포커스데이, 해외 3대 일정을 먼저 기억하세요. <b>줌 세미나</b>와 <b>해외여행</b>은
-          아래 두 칸으로 나눠 두었습니다.
+          매월 포커스데이, 그리고 <b>1월부터 12월까지 세미나 일정</b>을 먼저 보세요.
+          <b>1·4·8·11월은 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달은 <b>줌</b>입니다.
+          해외여행과 국내 워크샵, <b>2027년 교육과정 7개</b>도 이 자리에 모았습니다.
         </p>
       </div>
 
@@ -2627,36 +2688,166 @@
         <button type="button" data-filter="edu" aria-pressed="false">교육·아카데미</button>
       </div>
 
-      <div class="cal-split reveal" aria-label="줌 세미나 일정과 해외여행 일정 비교">
-        <section class="cal-split-col" aria-labelledby="duo-zoom">
-          <div class="cal-split-hd">
-            <span>Zoom</span><b id="duo-zoom">줌 세미나</b><i>매월 정기 · 8회</i>
-          </div>
-          <ul class="cal-split-list">
-            <li><span class="dd">2/20 토</span><span class="dn"><b>줌세미나</b> · 팀장미팅 2/14(일) 오후 6시</span></li>
-            <li><span class="dd">3/20 토</span><span class="dn"><b>줌세미나</b><span class="pair">해외 같은 날</span></span></li>
-            <li><span class="dd">5/15 토</span><span class="dn"><b>줌세미나</b><span class="pair">해외 같은 날</span></span></li>
-            <li><span class="dd">6/19 토</span><span class="dn"><b>줌세미나</b> · 팀장미팅 6/6(일) 오후 9시</span></li>
-            <li><span class="dd">7/17 토</span><span class="dn"><b>줌세미나</b> · 1시~3시</span></li>
-            <li><span class="dd">9/18 토</span><span class="dn"><b>줌세미나</b> · 1시~3시</span></li>
-            <li><span class="dd">10/16 토</span><span class="dn"><b>줌세미나</b> · 1시~3시<span class="pair">해외 같은 날</span></span></li>
-            <li><span class="dd">12/18 토</span><span class="dn"><b>줌세미나</b> · 연말 마지막 정기</span></li>
-          </ul>
-          <p class="cal-split-note">원본 표에서 1·4·8·11월에는 줌세미나 표기가 없고, 각각 <b>HF·천안·안산·대면 세미나</b>가 잡혀 있습니다.</p>
-        </section>
+      <section class="sem12 reveal" aria-labelledby="sem12-h">
+        <div class="sem12-hd">
+          <span>Monthly</span><b id="sem12-h">세미나 일정</b><i>1월~12월 한눈에 · 대면 4회 · 줌 8회</i>
+        </div>
+        <ul class="sem12-grid">
+          <li class="sm is-face">
+            <span class="sm-top"><b>1월</b><i>JAN</i></span><span class="sm-badge">대면</span>
+            <span class="sm-date">1/1 금 · 2시~5시</span>
+            <span class="sm-tt">HF세미나 · 드림스퀘어</span>
+            <span class="sm-sub">1/23 토 · 천안 소노벨 에메랄드 2시~5시</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>2월</b><i>FEB</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">2/20 토</span>
+            <span class="sm-tt">줌세미나</span>
+            <span class="sm-sub">팀장미팅 2/14(일) 오후 6시</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>3월</b><i>MAR</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">3/20 토</span>
+            <span class="sm-tt">줌세미나</span>
+          </li>
+          <li class="sm is-face">
+            <span class="sm-top"><b>4월</b><i>APR</i></span><span class="sm-badge">대면</span>
+            <span class="sm-date">4/3 토 · 1시~3시</span>
+            <span class="sm-tt">천안 소노벨 에메랄드</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>5월</b><i>MAY</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">5/15 토</span>
+            <span class="sm-tt">줌세미나</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>6월</b><i>JUN</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">6/19 토</span>
+            <span class="sm-tt">줌세미나</span>
+            <span class="sm-sub">팀장미팅 6/6(일) 오후 9시</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>7월</b><i>JUL</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">7/17 토 · 1시~3시</span>
+            <span class="sm-tt">줌세미나</span>
+          </li>
+          <li class="sm is-face">
+            <span class="sm-top"><b>8월</b><i>AUG</i></span><span class="sm-badge">대면</span>
+            <span class="sm-date">8/21 토 · 1시~3시</span>
+            <span class="sm-tt">안산 한양대</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>9월</b><i>SEP</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">9/18 토 · 1시~3시</span>
+            <span class="sm-tt">줌세미나</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>10월</b><i>OCT</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">10/16 토 · 1시~3시</span>
+            <span class="sm-tt">줌세미나</span>
+          </li>
+          <li class="sm is-face">
+            <span class="sm-top"><b>11월</b><i>NOV</i></span><span class="sm-badge">대면</span>
+            <span class="sm-date">11/20 토</span>
+            <span class="sm-tt">대면세미나 · 렐리 결산</span>
+            <span class="sm-sub">천안 소노벨 그랜드</span>
+          </li>
+          <li class="sm">
+            <span class="sm-top"><b>12월</b><i>DEC</i></span><span class="sm-badge">줌</span>
+            <span class="sm-date">12/18 토</span>
+            <span class="sm-tt">줌세미나 · 연말 마지막 정기</span>
+          </li>
+        </ul>
+      </section>
 
+      <div class="cal-split reveal" aria-label="해외여행과 국내 워크샵 일정">
         <section class="cal-split-col is-trip" aria-labelledby="duo-trip">
           <div class="cal-split-hd">
             <span>Overseas</span><b id="duo-trip">해외여행</b><i>3대 일정</i>
           </div>
           <ul class="cal-split-list">
-            <li><span class="dd">3/20 토</span><span class="dn"><b>인비테이션 · 하노이</b><span class="pair">줌 같은 날</span></span></li>
-            <li><span class="dd">5/15 토</span><span class="dn"><b>비전세미나 · 태국 방콕</b><span class="pair">줌 같은 날</span></span></li>
-            <li><span class="dd">10/16 토</span><span class="dn"><b>10월 · 체코 프라하</b><span class="pair">줌 같은 날</span></span></li>
+            <li><span class="dd">3/20 토</span><span class="dn"><b>인비테이션 · 하노이</b></span></li>
+            <li><span class="dd">5/15 토</span><span class="dn"><b>비전세미나 · 태국 방콕</b></span></li>
+            <li><span class="dd">10/16 토</span><span class="dn"><b>10월 · 체코 프라하</b></span></li>
           </ul>
-          <p class="cal-split-note">국내 여행 — <b>9/20~22 자이언트캠프</b> (제주 2박 3일)</p>
+          <p class="cal-split-note">하노이 · 방콕 · 프라하 — 공식 해외 일정입니다.</p>
+        </section>
+
+        <section class="cal-split-col is-home" aria-labelledby="duo-home">
+          <div class="cal-split-hd">
+            <span>Domestic</span><b id="duo-home">국내 워크샵</b><i>3건</i>
+          </div>
+          <ul class="cal-split-list">
+            <li><span class="dd">3/27 토</span><span class="dn"><b>리더 워크샵 · 북콘서트</b> · 드림스퀘어 1시~3시</span></li>
+            <li><span class="dd">9/20~22</span><span class="dn"><b>자이언트캠프</b> · 제주 2박 3일</span></li>
+            <li><span class="dd">10/23 토</span><span class="dn"><b>리더 워크샵 · 북콘서트</b> · 대전지사 1시~3시</span></li>
+          </ul>
+          <p class="cal-split-note">리더 워크샵 2회와 제주 자이언트캠프입니다.</p>
         </section>
       </div>
+
+      <section class="edu7 reveal" aria-labelledby="edu7-h">
+        <div class="edu7-hd">
+          <span>Curriculum</span><b id="edu7-h">우리그룹 2027년 교육과정</b><i>7개 과정</i>
+        </div>
+        <ol class="edu7-list">
+          <li>
+            <span class="e7-n">01</span>
+            <span class="e7-b">
+              <b>엔트리 아카데미</b>
+              <span class="e7-d">1/10(일) 개강 · <b>7주</b> · 매주 일요일 4시~5시 · 박향자</span>
+              <span class="e7-d"><span class="e7-co">2/7 설 연휴 휴강 · 2/28 종강</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">02</span>
+            <span class="e7-b">
+              <b>강사육성 과정</b>
+              <span class="e7-d">2/4(목) 시작 · <b>4주</b> · 이성구 대표님</span>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">03</span>
+            <span class="e7-b">
+              <b>셀프헬스케어 초급과정</b>
+              <span class="e7-d">3/11(목) 시작 · <b>4주</b> · 최호선 · 드림스퀘어 1시~4시 <span class="e7-co">(줌 혹은 대면)</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">04</span>
+            <span class="e7-b">
+              <b>하이마스타스쿨</b>
+              <span class="e7-d">3/21(일) 오후 4시 개강 · <b>6주</b> · 김남예</span>
+              <a class="e7-step" href="#track">성장 트랙 STEP 01</a>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">05</span>
+            <span class="e7-b">
+              <b>뷰티강사 전문가과정</b>
+              <span class="e7-d">4/8(목) · 드림스퀘어 1시~4시 · 최나겸 · 김민주</span>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">06</span>
+            <span class="e7-b">
+              <b>비즈니스전문가과정</b>
+              <span class="e7-d">비전과정 · 6/26(토) 개강 · <b>10주</b> · 매주 토요일 1시~4시 · 8/28 종료</span>
+              <a class="e7-step" href="#track">성장 트랙 STEP 02</a>
+            </span>
+          </li>
+          <li>
+            <span class="e7-n">07</span>
+            <span class="e7-b">
+              <b>셀프헬스케어 중급과정</b>
+              <span class="e7-d">9/19(일) · 3시~5시 · IM 정지호</span>
+            </span>
+          </li>
+        </ol>
+        <p class="edu7-note">
+          <b>10/7(목) 엔트리강사 전문가과정</b>(박향자 · 드림스퀘어 1시~4시)은 위 7개 과정과 별도로 연간 일정에 잡혀 있습니다.
+        </p>
+      </section>
 
       <div class="cal reveal" id="cal">
         <div class="mg" data-month="1">
@@ -2665,7 +2856,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>1/1</b><i>금</i></span>
               <span class="ev-b"><b>HF세미나</b><em>드림스퀘어 · 2시~5시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-face">대면</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="edu">
               <span class="ev-d"><b>1/10</b><i>일</i></span>
@@ -2675,7 +2866,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>1/23</b><i>토</i></span>
               <span class="ev-b"><b>천안 소노벨 에메랄드 세미나</b><em>2시~5시 / 220</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-face">대면</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
@@ -2696,7 +2887,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>2/20</b><i>토</i></span>
               <span class="ev-b"><b>줌세미나</b><em>팀장미팅 2/14(일) 오후 6시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
@@ -2711,12 +2902,12 @@
             </li>
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>3/20</b><i>토</i></span>
-              <span class="ev-b"><b>줌세미나</b><em>정기 줌세미나 · 해외 인비테이션과 같은 날</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-b"><b>줌세미나</b><em>정기 줌세미나</em></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="overseas">
               <span class="ev-d"><b>3/20</b><i>토</i></span>
-              <span class="ev-b"><b>인비테이션 · 하노이</b><em>해외 인비테이션 · 줌세미나와 같은 날</em></span>
+              <span class="ev-b"><b>인비테이션 · 하노이</b><em>해외 인비테이션</em></span>
               <span class="ev-tags"><span class="ev-tag t-overseas">해외</span></span>
             </li>
             <li class="ev key" data-cat="edu">
@@ -2738,7 +2929,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>4/3</b><i>토</i></span>
               <span class="ev-b"><b>천안 소노벨 에메랄드 세미나</b><em>1시~3시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-face">대면</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="edu">
               <span class="ev-d"><b>4/8</b><i>목</i></span>
@@ -2753,12 +2944,12 @@
           <ul class="evs">
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>5/15</b><i>토</i></span>
-              <span class="ev-b"><b>줌세미나</b><em>해외 비전세미나와 같은 날</em><span class="co">6/5 교육위원회 미팅 4시10분~5시 · 비전과정 토의·개선</span></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-b"><b>줌세미나</b><em>정기 줌세미나</em><span class="co">6/5 교육위원회 미팅 4시10분~5시 · 비전과정 토의·개선</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="overseas">
               <span class="ev-d"><b>5/15</b><i>토</i></span>
-              <span class="ev-b"><b>비전세미나 · 태국 방콕</b><em>해외 비전세미나 · 줌세미나와 같은 날</em></span>
+              <span class="ev-b"><b>비전세미나 · 태국 방콕</b><em>해외 비전세미나</em></span>
               <span class="ev-tags"><span class="ev-tag t-overseas">해외</span></span>
             </li>
           </ul>
@@ -2770,7 +2961,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>6/19</b><i>토</i></span>
               <span class="ev-b"><b>줌세미나</b><em>팀장미팅 6/6(일) 오후 9시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="edu">
               <span class="ev-d"><b>6/26</b><i>토</i></span>
@@ -2786,7 +2977,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>7/17</b><i>토</i></span>
               <span class="ev-b"><b>줌세미나</b><em>1시~3시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
@@ -2797,7 +2988,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>8/21</b><i>토</i></span>
               <span class="ev-b"><b>안산 한양대</b><em>1시~3시</em><span class="co">자이언트캠프는 9월(9/20~22)로 옮겨 9월 칸에 있습니다</span></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-face">대면</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
@@ -2808,7 +2999,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>9/18</b><i>토</i></span>
               <span class="ev-b"><b>줌세미나</b><em>1시~3시</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev key" data-cat="edu">
               <span class="ev-d"><b>9/19</b><i>일</i></span>
@@ -2838,12 +3029,12 @@
             </li>
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>10/16</b><i>토</i></span>
-              <span class="ev-b"><b>줌세미나</b><em>1시~3시 · 해외 체코 프라하 일정과 같은 날</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-b"><b>줌세미나</b><em>1시~3시</em></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
             <li class="ev" data-cat="overseas">
               <span class="ev-d"><b>10/16</b><i>토</i></span>
-              <span class="ev-b"><b>체코 프라하</b><em>10월 해외 일정 · 줌세미나와 같은 날</em></span>
+              <span class="ev-b"><b>체코 프라하</b><em>10월 해외 일정</em></span>
               <span class="ev-tags"><span class="ev-tag t-overseas">해외</span></span>
             </li>
             <li class="ev" data-cat="seminar">
@@ -2860,7 +3051,7 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>11/20</b><i>토</i></span>
               <span class="ev-b"><b>대면세미나 &amp; 렐리 결산</b><em>천안 소노벨 그랜드</em><span class="co warn">원본에 ‘500’ 표기 — 인원수인지 확인 필요</span></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-face">대면</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
@@ -2871,17 +3062,19 @@
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>12/18</b><i>토</i></span>
               <span class="ev-b"><b>줌세미나</b><em>표의 마지막 일정</em></span>
-              <span class="ev-tags"><span class="ev-tag">세미나</span></span>
+              <span class="ev-tags"><span class="ev-tag t-zoom">줌</span><span class="ev-tag">세미나</span></span>
             </li>
           </ul>
         </div>
       </div>
 
       <p class="cal-note reveal">
-        <b>원본 사진(2026. 12. 11.)을 기준으로 옮기고, 지시받은 여섯 가지를 반영했습니다.</b>
+        <b>원본 사진(2026. 12. 11.)을 기준으로 옮겼습니다.</b>
+        세미나는 <b>1·4·8·11월이 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달이 <b>줌</b>입니다.
+        해외여행 3건과 국내 워크샵 3건(3/27 · 9/20~22 · 10/23)을 나눈 뒤,
+        <b>2027년 교육과정 7개</b>를 일정 순서대로 세웠습니다.
         3/7 중강 표기는 지웠고, HMS 6주는 4/3 칸에서 떼어 <b>3/21 개강</b>으로 따로 세웠습니다(중요 표시).
         자이언트캠프는 8월에서 <b>9/20~22</b>로 옮겼고, 셀프헬스케어 중급과정은 원본 날짜대로 <b>9/19</b>에 따로 세웠습니다(중요 표시).
-        줌 세미나와 해외여행은 표 위 <b>두 칸</b>에서 나란히 비교할 수 있습니다.
         확인이 필요한 두 곳 — <b>2/13 포커스데이(2/6 여부)</b>, <b>11/20 ‘500’</b>.
       </p>
     </div>
