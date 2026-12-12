@@ -1,4 +1,4 @@
-/* 쌍송유기농딸기체험농장 — style.css */
+/* 쌍송 무농약 딸기체험농장 — style.css */
 :root{
   --cream:#FFF9F1;
   --cream-2:#FDF2E6;
@@ -110,8 +110,8 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
 }
 .chips b{color:var(--red);font-weight:700;font-size:13.5px;letter-spacing:.02em}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.micro{margin-top:14px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
-.micro::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.micro{margin-top:14px;font-size:14px;color:var(--ink-soft);display:flex;align-items:flex-start;gap:8px}
+.micro::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none;margin-top:.62em}
 
 .hero-visual{position:relative}
 .hero-fig{margin:0;position:relative;border-radius:200px 200px var(--r-lg) var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:5/6;background:var(--cream-2)}
@@ -420,3 +420,50 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
 @media print{.callbar,.site-head{display:none}}
+
+/* ── story (쌍송 이야기) ── */
+.story-wide{margin:0 0 38px;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);position:relative;background:#E9E3D6}
+.story-wide img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:64% 40%}
+.story-wide figcaption{
+  position:absolute;left:16px;bottom:16px;background:rgba(255,249,241,.94);color:var(--green);
+  font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.story-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:start}
+.story-body{display:grid;gap:14px;font-size:16.5px;color:#454C42;line-height:1.8}
+.story-body strong{color:var(--green);font-weight:700}
+.story-visit{margin:0;border-radius:var(--r-md);overflow:hidden;background:#fff;border:1px solid var(--line-soft);box-shadow:var(--shadow-sm)}
+.story-visit img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 32%}
+.story-visit figcaption{padding:13px 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.story-points{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story-points li{padding:20px 20px;border-left:1px solid var(--line)}
+.story-points li:first-child{border-left:0;padding-left:0}
+.story-points b{display:block;font-size:12.5px;letter-spacing:.1em;color:var(--red);font-weight:700}
+.story-points span{display:block;margin-top:7px;font-size:14.5px;color:#454C42;line-height:1.6}
+
+/* ── reviews (손님 후기) ── */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.review{
+  background:#fff;border:1px solid var(--line-soft);border-radius:var(--r-md);padding:28px 26px 22px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.review-quote{font-family:var(--serif);font-size:17.5px;line-height:1.75;color:#333A30;letter-spacing:-0.02em}
+.review-meta{margin-top:auto;font-size:13.5px;color:var(--ink-soft)}
+.review-note{margin-top:24px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+
+@media (max-width:1020px){
+  .story-grid{grid-template-columns:1fr;gap:28px}
+  .story-points{grid-template-columns:1fr 1fr}
+  .story-points li:nth-child(odd){border-left:0;padding-left:0}
+  .story-points li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .story-wide{margin-bottom:26px}
+  .story-wide img{aspect-ratio:4/3}
+  .story-wide figcaption{left:12px;bottom:12px;font-size:12px}
+  .story-body{font-size:16px}
+  .story-points{grid-template-columns:1fr;margin-top:32px}
+  .story-points li{padding:16px 0;border-left:0}
+  .story-points li + li{border-top:1px solid var(--line)}
+  .reviews{grid-template-columns:1fr}
+  .review{padding:24px 22px 20px}
+}

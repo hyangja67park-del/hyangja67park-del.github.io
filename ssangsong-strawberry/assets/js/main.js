@@ -1,4 +1,4 @@
-/* 쌍송유기농딸기체험농장 — main.js */
+/* 쌍송 무농약 딸기체험농장 — main.js */
 (function () {
   'use strict';
 
@@ -67,6 +67,8 @@
     date: document.getElementById('fDate'),
     adults: document.getElementById('fAdults'),
     kids: document.getElementById('fKids'),
+    babies: document.getElementById('fBabies'),
+    jam: document.getElementById('fJam'),
     memo: document.getElementById('fMemo'),
     hp: document.getElementById('fHp'),
     err: document.getElementById('formError')
@@ -92,11 +94,10 @@
 
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
 
-  // 철별 요금 (12월 · 2~4월 · 5월). 1월은 농장 확인 필요.
+  // 1월(과 12월) 요금만 확정. 2~6월은 철에 따라 달라 전화 확인.
+  var JAM_PRICE = 9000;
   function priceFor(month) {
-    if (month === 12) return { adult: 18000, kid: 15000 };
-    if (month >= 2 && month <= 4) return { adult: 15000, kid: 13000 };
-    if (month === 5) return { adult: 10000, kid: 10000 };
+    if (month === 12 || month === 1) return { adult: 18000, kid: 15000 };
     return null;
   }
 
@@ -130,13 +131,15 @@
     var dateVal = el.date.value;
     var adults = Math.max(0, parseInt(el.adults.value || '0', 10) || 0);
     var kids = Math.max(0, parseInt(el.kids.value || '0', 10) || 0);
+    var babies = Math.max(0, parseInt(el.babies.value || '0', 10) || 0);
+    var jams = Math.max(0, parseInt(el.jam.value || '0', 10) || 0);
     var time = form.querySelector('input[name="time"]:checked').value;
     var memo = el.memo.value.trim();
 
     if (name.length < 2) return showError('예약자 성함을 두 글자 이상 적어 주세요.');
     if (phone.length < 9 || phone.length > 11) return showError('연락처를 확인해 주세요. 숫자만으로 9~11자리여야 합니다.');
     if (!dateVal) return showError('체험 날짜를 골라 주세요.');
-    if (adults + kids === 0) return showError('인원을 한 명 이상 적어 주세요.');
+    if (adults + kids + babies === 0) return showError('인원을 한 명 이상 적어 주세요.');
 
     var parts = dateVal.split('-');
     var month = Number(parts[1]);
@@ -144,25 +147,26 @@
     var todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     if (picked < todayMid) return showError('지난 날짜는 신청할 수 없습니다. 다른 날짜를 골라 주세요.');
 
+    var closed = (month >= 7 && month <= 11);
     var rates = priceFor(month);
     var priceLine, warnLine = '';
 
-    if (!rates) {
+    if (closed) {
       priceLine = '전화 확인';
-      warnLine = '1월 요금은 그해 수확 상황에 따라 달라집니다. 농장에서 전화로 안내드립니다.';
-    } else if ((month >= 6 && month <= 11)) {
+      warnLine = '체험 시즌은 12월부터 6월까지입니다. 이 날짜는 농장에 먼저 확인해 주세요.';
+    } else if (!rates) {
       priceLine = '전화 확인';
-      warnLine = '체험은 12월부터 5월까지입니다. 이 날짜로 문의하시면 농장에서 안내드립니다.';
+      warnLine = '2월~6월 요금은 철에 따라 다릅니다. 예약 전에 전화로 확인해 주세요.';
     } else {
-      priceLine = won(adults * rates.adult + kids * rates.kid);
-    }
-    if (month >= 6 && month <= 11) {
-      warnLine = '체험 시즌은 12월~5월입니다. 이 날짜는 농장에 먼저 확인해 주세요.';
+      priceLine = won(adults * rates.adult + kids * rates.kid + jams * JAM_PRICE);
+      if (jams) warnLine = '딸기잼 ' + jams + '병(9,000원)이 포함된 금액입니다.';
     }
 
     var people = [];
     if (adults) people.push('어린이·성인 ' + adults + '명');
     if (kids) people.push('유아 ' + kids + '명');
+    if (babies) people.push('24개월 미만 ' + babies + '명(무료)');
+    if (jams) people.push('딸기잼 ' + jams + '병');
     var peopleLine = people.join(', ');
 
     sDate.textContent = formatDate(dateVal);
@@ -187,7 +191,7 @@
       '연락처: ' + phoneRaw + '\n' +
       '예상 금액: ' + priceLine + '\n' +
       (memo ? '남길 말: ' + memo + '\n' : '') +
-      '\n예약금 1만 원(또는 전액)을 2일 안에 입금하겠습니다.\n' +
+      '\n예약금 1만 원(또는 전액)을 예약일 하루 전까지 입금하겠습니다.\n' +
       '농협 204041-52-022339 이향교';
 
     sSms.href = 'sms:+821053508245?body=' + encodeURIComponent(lastText);
