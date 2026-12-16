@@ -1,6 +1,6 @@
 # 쌍송 무농약 딸기체험농장 공식 홈페이지
 
-경기도 남양주시 조안면 북한강로 585, 쌍송 무농약 딸기체험농장(대표 이향교)의 홈페이지입니다.
+경기도 남양주시 조안면 북한강로 585(지번 송촌리 98-4), 쌍송 무농약 딸기체험농장(대표 이향교)의 홈페이지입니다.
 
 - 주소: https://hyangja67park-del.github.io/ssangsong-strawberry/
 - 구성: `index.html` + `assets/css/style.css` + `assets/js/main.js` (정적 페이지, GitHub Pages)
@@ -26,10 +26,14 @@
 
 ## 사진 출처
 
-- `assets/img/girl-berry.webp` — 옛 홈페이지 메인 배너(사장님 허락 사진)
 - `assets/img/visitors-2013.webp` — 옛 체험갤러리 2013년 게시물(박준형·김지혜 부부 방문)
 - 나머지 `hero-aisle`·`pack-500g`·`berry-macro`·`picking`·`flower`·`rows`·`growing`·`hand` — 2026년 12월 농장 촬영
 
 ## 제작
 
 온기웹 스튜디오 (2026-12)
+
+## 2026-12-16 수정
+
+- 주소를 `송촌리 98-4`(지번)로 통일 — 도로명 `북한강로 585`와 함께 표기
+- 옛 홈페이지 메인 배너 아이 사진(`girl-berry.webp`) 삭제 — 사장님 확인 결과 손녀가 아니어서 사이트에서 뺌
