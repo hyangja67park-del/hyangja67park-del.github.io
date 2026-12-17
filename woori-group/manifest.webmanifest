@@ -1,0 +1,58 @@
+{
+  "id": "/woori-group/",
+  "name": "우리그룹 시스템 허브",
+  "short_name": "우리그룹",
+  "description": "하이리빙 최대 모그룹 우리그룹의 공식 시스템 허브 — 53235 후원시스템, 성공 시스템, 성장 트랙, 엔트리 아카데미·제품, 영상실, AI 전문위원회, 2027 연간 일정.",
+  "start_url": "/woori-group/",
+  "scope": "/woori-group/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0D3529",
+  "theme_color": "#0D3529",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["productivity", "business", "education"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "53235 성공 시스템",
+      "short_name": "성공 시스템",
+      "url": "/woori-group/#system"
+    },
+    {
+      "name": "성장 트랙",
+      "short_name": "성장 트랙",
+      "url": "/woori-group/#track"
+    },
+    {
+      "name": "2027 연간 일정",
+      "short_name": "연간 일정",
+      "url": "/woori-group/#calendar"
+    }
+  ]
+}

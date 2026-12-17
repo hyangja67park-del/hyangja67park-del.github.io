@@ -1,0 +1,395 @@
+/* ==========================================================================
+   홈 화면에 앱으로 추가 — 우리그룹 시스템 허브
+   색은 허브 그대로: 딥그린 #0D3529 · 하이리빙 주황 #E85D1A · 아이보리 #FBF8F1
+   허브 화면(내용·구조·디자인)은 건드리지 않고,
+   아래쪽 작은 알약 버튼 · 안내 창 · 짧은 알림만 더합니다.
+   ========================================================================== */
+
+/* ── 화면 아래 작은 알약 버튼 ─────────────────────────────────────────── */
+.pwa-pill {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #16493A 0%, #0D3529 62%, #08271D 100%);
+  border: 1px solid rgba(232, 93, 26, .55);
+  box-shadow: 0 16px 36px -14px rgba(8, 39, 29, .72), 0 2px 0 rgba(255, 255, 255, .06) inset;
+  overflow: hidden;
+  animation: pwaRise .45s cubic-bezier(.2, .7, .2, 1) both;
+}
+.pwa-pill[hidden] { display: none !important; }
+
+@keyframes pwaRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pwa-pill-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px 10px 12px;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pwa-pill-go:hover { background: rgba(255, 255, 255, .07); }
+.pwa-pill-go:active { background: rgba(255, 255, 255, .12); }
+.pwa-pill-go:focus-visible { outline: 2px solid #FFB27A; outline-offset: -3px; }
+
+.pwa-pill-ico {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(232, 93, 26, .2);
+  border: 1px solid rgba(232, 93, 26, .45);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.pwa-pill-x {
+  flex: none;
+  width: 34px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  background: transparent;
+  color: rgba(255, 255, 255, .5);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pwa-pill-x:hover { color: #FFFFFF; background: rgba(255, 255, 255, .08); }
+.pwa-pill-x:focus-visible { outline: 2px solid #FFB27A; outline-offset: -3px; }
+
+/* 휴대폰: 한 줄 전체 폭으로 넓게 — 어른들이 찾기 쉽게 */
+@media (max-width: 559px) {
+  .pwa-pill {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    border-radius: 16px;
+  }
+  .pwa-pill-go {
+    flex: 1;
+    justify-content: center;
+    min-height: 50px;
+    font-size: 14.5px;
+    padding: 10px 12px;
+  }
+  .pwa-pill-ico { width: 30px; height: 30px; font-size: 16px; }
+  .pwa-pill-x { width: 44px; font-size: 13px; }
+}
+
+/* ── 허브 아래(푸터) 안내 카드 ────────────────────────────────────────── */
+.pwa-foot {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 93, 26, .28);
+  background: rgba(255, 255, 255, .045);
+}
+.pwa-foot .pfa-ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(232, 93, 26, .16);
+  border: 1px solid rgba(232, 93, 26, .34);
+  font-size: 19px;
+  line-height: 1;
+}
+.pwa-foot .pfa-tx { flex: 1 1 180px; min-width: 0; }
+.pwa-foot .pfa-tx b {
+  display: block;
+  font-family: var(--serif, 'Noto Serif KR', serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -.01em;
+}
+.pwa-foot .pfa-tx p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .62);
+  word-break: keep-all;
+}
+.pwa-foot .pfa-btn {
+  flex: none;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold, #E85D1A);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pwa-foot .pfa-btn:hover { background: #C84B10; }
+.pwa-foot .pfa-btn:focus-visible { outline: 2px solid #FFB27A; outline-offset: 2px; }
+.pwa-foot .pfa-btn[disabled] {
+  background: rgba(255, 255, 255, .09);
+  color: rgba(255, 255, 255, .72);
+  cursor: default;
+}
+.pwa-foot.is-on { border-color: rgba(232, 93, 26, .45); background: rgba(232, 93, 26, .1); }
+
+/* ── 안내 창(모달) ────────────────────────────────────────────────────── */
+body.pwa-modal-open { overflow: hidden; }
+
+.pwa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.pwa-modal[hidden] { display: none !important; }
+
+.pwa-modal-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 30, 23, .68);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.pwa-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: 88vh;
+  overflow: auto;
+  padding: 22px 18px 16px;
+  border-radius: 20px;
+  border: 1px solid #E6DECC;
+  background: #FFFFFF;
+  color: var(--ink, #15231C);
+  box-shadow: 0 30px 70px -30px rgba(8, 30, 23, .62);
+  animation: pwaPop .18s ease-out;
+}
+@media (min-width: 560px) {
+  .pwa-modal-card { padding: 26px 24px 18px; }
+}
+
+@keyframes pwaPop {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pwa-modal-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #5C6A61;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pwa-modal-x:hover { background: #F4EEE2; color: #15231C; }
+.pwa-modal-x:focus-visible { outline: 2px solid #0D3529; outline-offset: -3px; }
+
+.pwa-modal-kicker {
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold, #E85D1A);
+}
+.pwa-modal-title {
+  margin: 0 0 15px;
+  padding-right: 30px;
+  font-family: var(--serif, 'Noto Serif KR', serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -.02em;
+  color: var(--navy, #0D3529);
+}
+
+/* 한국어는 단어 중간에서 줄바꿈되지 않게 */
+.pwa-modal-title, .pwa-big, .pwa-done, .pwa-steps li, .pwa-modal-note {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 카카오톡처럼 '먼저 이것부터' 큰 글씨로 알려야 하는 안내 */
+.pwa-big {
+  margin: 0 0 15px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid var(--gold, #E85D1A);
+  background: var(--orange-soft, #FFF1E7);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #7A2F06;
+}
+.pwa-big .pwa-kbd {
+  background: #FFFFFF;
+  border-color: var(--gold, #E85D1A);
+  color: #7A2F06;
+}
+.pwa-big small { display: block; margin-top: 7px; font-size: 14px; font-weight: 600; color: #8A4415; }
+
+/* 설치 후 안내 — 큰 글씨 한 줄 */
+.pwa-done {
+  margin: 0 0 8px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: #EAF2EE;
+  border: 1px solid #0D3529;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0D3529;
+}
+
+.pwa-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pwa;
+}
+.pwa-steps li {
+  counter-increment: pwa;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-top: 1px solid #EFE8DA;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #2B3A32;
+}
+.pwa-steps li:first-child { border-top: 0; padding-top: 2px; }
+.pwa-steps b { color: var(--navy, #0D3529); font-weight: 700; }
+
+.pwa-num {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--navy, #0D3529);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 25px;
+  text-align: center;
+}
+.pwa-num::before { content: counter(pwa); }
+
+.pwa-kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 7px;
+  margin: 0 1px;
+  border-radius: 7px;
+  border: 1px solid #D3C8B0;
+  background: #F4EEE2;
+  color: #15231C;
+  font-size: .93em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pwa-modal-note {
+  margin: 14px 0 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #FBF8F1;
+  border: 1px solid #E6DECC;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4B584F;
+}
+.pwa-modal-note[hidden] { display: none !important; }
+
+.pwa-modal-ok {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--navy, #0D3529);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pwa-modal-ok:hover { background: #16493A; }
+.pwa-modal-ok:active { transform: translateY(1px); }
+.pwa-modal-ok:focus-visible { outline: 3px solid var(--gold, #E85D1A); outline-offset: 2px; }
+
+/* ── 짧은 알림 ─────────────────────────────────────────────────────────── */
+.pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 330;
+  max-width: min(92vw, 430px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #08271D;
+  border: 1px solid rgba(232, 93, 26, .4);
+  color: #FBF8F1;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.pwa-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 앱처럼 열렸을 때: 아이폰 상태 표시줄이 위쪽 메뉴를 가리지 않게 ────── */
+@media all and (display-mode: standalone), all and (display-mode: minimal-ui) {
+  .nav { padding-top: env(safe-area-inset-top); }
+  .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top)); }
+}
+
+/* ── 인쇄에는 나오지 않음 ──────────────────────────────────────────────── */
+@media print {
+  .pwa-pill, .pwa-modal, .pwa-toast, .pwa-foot { display: none !important; }
+}
+
+/* ── 움직임 줄이기 설정 ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pwa-pill, .pwa-modal-card { animation: none; }
+  .pwa-toast { transition: none; }
+}
