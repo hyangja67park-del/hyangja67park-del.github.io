@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="우리그룹">
-<link rel="stylesheet" href="pwa-install.css?v=1">
+<link rel="stylesheet" href="pwa-install.css?v=2">
 <script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;try{window.dispatchEvent(new Event('pwa-prompt-ready'));}catch(err){}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3186,7 +3186,9 @@
   </div>
   <div class="wrap">
     <div class="pwa-foot" id="pwaFoot">
-      <span class="pfa-ico" aria-hidden="true">📱</span>
+      <span class="pfa-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.8"/><path d="M12 8.4v5.4"/><path d="M9.7 11.4 12 13.7l2.3-2.3"/></svg>
+      </span>
       <div class="pfa-tx">
         <b id="pwaFootTitle">홈 화면에 앱으로 추가</b>
         <p id="pwaFootDesc">아이콘만 누르면 허브가 앱처럼 바로 열립니다. (카카오톡 안에서는 먼저 브라우저로 열어 주세요)</p>
@@ -3199,7 +3201,9 @@
 <!-- 홈 화면에 앱으로 추가 — 아래쪽 알약 버튼 -->
 <div class="pwa-pill" id="pwaPill" hidden>
   <button type="button" class="pwa-pill-go" id="pwaPillGo">
-    <span class="pwa-pill-ico" aria-hidden="true">📱</span>
+    <span class="pwa-pill-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.8"/><path d="M12 8.4v5.4"/><path d="M9.7 11.4 12 13.7l2.3-2.3"/></svg>
+    </span>
     <span>홈 화면에 앱으로 추가</span>
   </button>
   <button type="button" class="pwa-pill-x" id="pwaPillClose" aria-label="설치 안내 닫기">✕</button>
@@ -3560,6 +3564,6 @@
   }
 })();
 </script>
-<script src="pwa-install.js?v=1" defer></script>
+<script src="pwa-install.js?v=2" defer></script>
 </body>
 </html>

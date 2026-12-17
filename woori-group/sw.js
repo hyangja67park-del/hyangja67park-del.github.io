@@ -10,7 +10,7 @@
    · 내용을 크게 고쳐 배포할 때는 아래 VERSION 날짜만 바꾸면 옛 캐시가 지워집니다.
    ========================================================================== */
 
-const VERSION = 'woori-group-2026-12-17-1';
+const VERSION = 'woori-group-2026-12-17-2';
 const CACHE_NAME = VERSION;
 const SCOPE_PATH = '/woori-group/';
 
@@ -25,8 +25,8 @@ const CORE = [
   './assets/icon-maskable-512.png',
   './assets/apple-touch-icon-180.png',
   './assets/woori-logo-mark.png',
-  './pwa-install.css?v=1',
-  './pwa-install.js?v=1'
+  './pwa-install.css?v=2',
+  './pwa-install.js?v=2'
 ];
 
 /* 동영상처럼 큰 파일은 저장하지 않습니다(휴대폰 저장 공간 보호) */

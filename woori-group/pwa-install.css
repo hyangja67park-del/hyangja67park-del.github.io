@@ -36,7 +36,7 @@
   background: transparent;
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -.01em;
   line-height: 1.2;
@@ -49,16 +49,17 @@
 
 .pwa-pill-ico {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border-radius: 9px;
   background: rgba(232, 93, 26, .2);
   border: 1px solid rgba(232, 93, 26, .45);
-  font-size: 15px;
+  color: #FFB27A;
   line-height: 1;
 }
+.pwa-pill-ico svg { width: 17px; height: 17px; display: block; }
 
 .pwa-pill-x {
   flex: none;
@@ -66,7 +67,7 @@
   border: 0;
   border-left: 1px solid rgba(255, 255, 255, .12);
   background: transparent;
-  color: rgba(255, 255, 255, .5);
+  color: rgba(255, 255, 255, .62);
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
@@ -88,7 +89,8 @@
     font-size: 14.5px;
     padding: 10px 12px;
   }
-  .pwa-pill-ico { width: 30px; height: 30px; font-size: 16px; }
+  .pwa-pill-ico { width: 32px; height: 32px; }
+  .pwa-pill-ico svg { width: 18px; height: 18px; }
   .pwa-pill-x { width: 44px; font-size: 13px; }
 }
 
@@ -113,9 +115,10 @@
   border-radius: 12px;
   background: rgba(232, 93, 26, .16);
   border: 1px solid rgba(232, 93, 26, .34);
-  font-size: 19px;
+  color: #FFB27A;
   line-height: 1;
 }
+.pwa-foot .pfa-ico svg { width: 21px; height: 21px; display: block; }
 .pwa-foot .pfa-tx { flex: 1 1 180px; min-width: 0; }
 .pwa-foot .pfa-tx b {
   display: block;
