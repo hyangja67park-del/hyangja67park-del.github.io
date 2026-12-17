@@ -85,10 +85,14 @@
   /* ── 알약 버튼 · 푸터 카드 상태 ───────────────────────────────── */
   function showPill() {
     if (!pill) return;
-    if (isStandalone() || hiddenByUser()) { pill.hidden = true; return; }
+    if (isStandalone() || hiddenByUser()) { pill.hidden = true; document.body.classList.remove('pwa-pill-on'); return; }
     pill.hidden = false;
+    document.body.classList.add('pwa-pill-on');
   }
-  function hidePill() { if (pill) pill.hidden = true; }
+  function hidePill() {
+    if (pill) pill.hidden = true;
+    document.body.classList.remove('pwa-pill-on');
+  }
 
   function syncFoot() {
     if (!foot) return;

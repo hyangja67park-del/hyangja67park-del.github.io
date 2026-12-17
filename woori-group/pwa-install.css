@@ -386,6 +386,9 @@ body.pwa-modal-open { overflow: hidden; }
   .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top)); }
 }
 
+/* ── 아래쪽 알약 버튼이 푸터 마지막 내용을 가리지 않게 ────────────────── */
+body.pwa-pill-on .foot { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
 /* ── 인쇄에는 나오지 않음 ──────────────────────────────────────────────── */
 @media print {
   .pwa-pill, .pwa-modal, .pwa-toast, .pwa-foot { display: none !important; }
