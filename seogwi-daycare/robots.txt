@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://seogwi-daycare.pages.dev/sitemap.xml
