@@ -229,12 +229,12 @@ section[id],main[id]{scroll-margin-top:96px}
 .ribbon li:nth-child(4){background:var(--lilac-d)}
 
 /* ============ 인사말 ============ */
-.greet{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(24px,4.2vw,60px);align-items:center}
-.greet__photo{position:relative}
+.greet{display:grid;grid-template-columns:.74fr 1.26fr;gap:clamp(22px,3.8vw,54px);align-items:center}
+.greet__photo{position:relative;width:100%;max-width:330px;justify-self:center}
 .greet__photo img{
-  width:100%;aspect-ratio:3/3.6;object-fit:cover;
-  border-radius:190px 190px 34px 34px;border:10px solid #fff;
-  box-shadow:0 18px 0 -6px rgba(111,195,240,.55), 0 28px 54px -32px rgba(70,50,30,.5);
+  display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;
+  border-radius:140px 140px 26px 26px;border:9px solid #fff;
+  box-shadow:0 14px 0 -5px rgba(111,195,240,.55), 0 24px 46px -28px rgba(70,50,30,.5);
 }
 .greet__body blockquote{
   margin:22px 0 18px;position:relative;
@@ -555,7 +555,7 @@ figcaption i{width:8px;height:8px;border-radius:50%;background:var(--c);display:
   .header__toggle span::before{top:-6.5px}.header__toggle span::after{top:6.5px}
   .header__tel{margin-left:6px;padding:11px 15px;font-size:.88rem}
   .space__side{grid-template-rows:none;grid-template-columns:1fr 1fr}
-  .greet__photo{max-width:420px;margin:0 auto;width:100%}
+  .greet__photo{max-width:300px;margin:0 auto;width:100%}
   .mobilebar{display:flex}
   .footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .cta__art{order:2}
@@ -603,6 +603,8 @@ figcaption i{width:8px;height:8px;border-radius:50%;background:var(--c);display:
   .doodle{display:none}
   .space__side{grid-template-columns:1fr 1fr}
   .cta__tel{font-size:1.5rem;padding:7px 16px}
+  .greet__photo{max-width:268px}
+  .greet__photo img{border-radius:118px 118px 22px 22px}
 }
 @media (max-width:430px){
   .info-list li{grid-template-columns:76px 1fr}
@@ -702,8 +704,8 @@ figcaption i{width:8px;height:8px;border-radius:50%;background:var(--c);display:
 .poem p{margin-top:15px;font-size:.94rem;font-weight:800;color:var(--lilac-d);line-height:1.8}
 
 /* 인사말 사진 캡션 */
-.greet__cap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border-radius:999px;
-  padding:8px 18px;white-space:nowrap;font-size:.84rem;font-weight:800;color:var(--ink);box-shadow:0 4px 0 rgba(36,26,18,.13)}
+.greet__cap{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);background:#fff;border-radius:999px;
+  padding:7px 15px;white-space:nowrap;font-size:.8rem;font-weight:800;color:var(--ink);box-shadow:0 4px 0 rgba(36,26,18,.13)}
 
 /* 문서 목록 */
 .docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.3vw,14px);margin-top:16px}
@@ -871,7 +873,7 @@ figcaption i{width:8px;height:8px;border-radius:50%;background:var(--c);display:
     <div class="wrap">
       <div class="greet">
         <div class="greet__photo reveal">
-          <img src="assets/principal.jpg" alt="서귀어린이집 구은숙 원장님" loading="lazy" />
+          <img src="assets/principal.jpg" alt="서귀어린이집 구은숙 원장님" width="800" height="960" loading="lazy" decoding="async" />
           <span class="greet__cap">구은숙 원장 · 1996년부터</span>
         </div>
         <div class="greet__body reveal">
