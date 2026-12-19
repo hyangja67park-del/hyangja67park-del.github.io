@@ -48,6 +48,12 @@ window.SUPERAGER_BOOK = {
           status: "다듬는 중",
           url: "./book/part1-wakamiya/",
           note: "와카미야 마사코·AI 첫 만남·도서관 배움 이야기 · 유튜브 영상 수록"
+        },
+        {
+          title: "마사 스튜어트의 책과 나의 앱 사이에 있는 것",
+          status: "다듬는 중",
+          url: "./book/part1-martha/",
+          note: "마사 스튜어트·배움의 하루·거절 챌린지 앱 이야기 · 유튜브 영상 수록"
         }
       ]
     },
