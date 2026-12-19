@@ -42,7 +42,14 @@ window.SUPERAGER_BOOK = {
       id: "brain",
       label: "1부 뇌",
       line: "배우고, 기억하고, 호기심을 잃지 않는 삶",
-      chapters: []
+      chapters: [
+        {
+          title: "60세에 컴퓨터를 배우고 81세에 앱을 만든 여자",
+          status: "다듬는 중",
+          url: "./book/part1-wakamiya/",
+          note: "와카미야 마사코·AI 첫 만남·도서관 배움 이야기 · 유튜브 영상 수록"
+        }
+      ]
     },
     {
       id: "body",
