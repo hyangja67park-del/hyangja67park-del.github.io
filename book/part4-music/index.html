@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko" data-fs="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>4부 삶과 일 · 음치에 박치인 내가, 노래를 만듭니다 — 슈퍼에이저 지니</title>
+<meta name="description" content="《80세 슈퍼에이저 프로젝트》 4부 삶과 일. 예순에 AI를 만나 다시 창작을 시작한 이야기. 음치에 박치인 내가 노래를 만들고, 70대의 곁 사람들과 다시 배우기 시작한 기록입니다.">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4부 삶과 일 · 음치에 박치인 내가, 노래를 만듭니다">
+<meta property="og:description" content="예순에 AI를 만나 다시 창작을 시작한 이야기. 지니가 나타났는데, 뚜껑을 닫는다면.">
+<meta property="og:url" content="https://hyangja67park-del.github.io/book/part4-music/">
+<meta property="og:image" content="https://hyangja67park-del.github.io/book/part4-music/img/cover-ai.jpg">
+<meta property="og:site_name" content="슈퍼에이저 지니">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/book.css?v=4">
+<script src="../shared/book.js?v=4" defer></script>
+<script src="music.js?v=1" defer></script>
+<noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
+<style>
+  /* 이 장에서만 쓰는 사진·표시 상자들 — 공통 껍데기(book.css)는 건드리지 않습니다. */
+  mark { background: rgba(226, 184, 87, .24); color: #fbf8f1; padding: 0 .1em; border-radius: 3px; }
+
+  .b-fig { margin: 1.6em auto; max-width: 34rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .025); }
+  .b-fig img { display: block; width: 100%; height: auto; background: var(--night-2); }
+  .b-fig figcaption { padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: .72em; line-height: 1.65; color: var(--ivory-52); text-align: center; }
+
+  .cv-fig { margin: 4px auto 20px; width: min(100%, 30rem); border: 1px solid rgba(226, 184, 87, .22); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .03); }
+  .cv-fig img { display: block; width: 100%; height: auto; }
+  .cv-fig figcaption { padding: 8px 12px 10px; border-top: 1px solid var(--line); font-size: .68em; line-height: 1.6; color: var(--ivory-52); text-align: center; }
+
+  .b-flow { list-style: none; margin: 1.4em 0 1.6em; padding: 0; }
+  .b-flow li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .b-flow li:first-child { border-top: 1px solid var(--line); }
+  .b-flow .t { font-size: .72em; letter-spacing: .05em; color: var(--gold); padding-top: .15em; }
+  .b-flow .d { font-size: .92em; line-height: 1.8; color: var(--ivory-88); }
+  @media (max-width: 480px) {
+    .b-flow li { grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; }
+    .b-flow .t { font-size: .68em; }
+  }
+
+  .b-list { list-style: none; margin: 1.2em 0 1.4em; padding: 0; display: grid; gap: 10px; }
+  .b-list li { position: relative; padding: 12px 16px 12px 34px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .025); font-size: .92em; line-height: 1.8; color: var(--ivory-88); }
+  .b-list li::before { content: "✦"; position: absolute; left: 14px; top: 12px; font-size: .72em; line-height: 2.3; color: var(--gold); }
+
+  .b-song { margin: 1.5em 0; padding: clamp(20px, 4vw, 28px); border: 1px solid var(--gold-line); border-radius: 18px; text-align: center; background: radial-gradient(120% 140% at 50% 0%, rgba(226, 184, 87, .12), transparent 65%), rgba(255, 255, 255, .02); }
+  .b-song .artist { font-size: .7em; letter-spacing: .22em; color: var(--gold); margin: 0 0 .5em; }
+  .b-song .title { font-family: var(--serif); font-size: 1.5em; color: #fbf8f1; margin: 0 0 .6em; font-weight: 400; }
+  .b-song .desc { font-size: .86em; line-height: 1.85; color: var(--ivory-72); margin: 0 0 1.2em; }
+
+  .b-note { margin: 1.6em 0 0; font-size: .76em; line-height: 1.85; color: var(--ivory-52); }
+
+  .day-text { font-size: .86em; line-height: 1.7; color: var(--ivory-88); }
+  @media (max-width: 560px) { .day-text { grid-column: 1 / -1; } }
+</style>
+</head>
+
+<body data-book="part4-music" data-home="../../">
+
+<a class="skip" href="#wbMain">본문으로 바로 가기</a>
+
+<!-- ── 상단 컨트롤 ─────────────────────────────────────────────────── -->
+<header class="wb-bar">
+  <a class="wb-back" href="../../"><span aria-hidden="true">←</span><span class="wb-back-long">슈퍼에이저 </span>지니</a>
+
+  <div class="wb-bar-right">
+    <div class="wb-fonts" role="group" aria-label="글자 크기">
+      <button type="button" data-size="sm" aria-pressed="false">작게</button>
+      <button type="button" data-size="md" aria-pressed="true">보통</button>
+      <button type="button" data-size="lg" aria-pressed="false">크게</button>
+    </div>
+    <button class="wb-toc" type="button" data-toc aria-expanded="false" aria-controls="wbDrawer">
+      <span class="wb-toc-text">목차</span>
+      <i aria-hidden="true"><span></span></i>
+    </button>
+  </div>
+</header>
+
+<main class="wb-main" id="wbMain">
+
+  <!-- ────────────────────────────────────────────────────────────────
+       1. 표지
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step is-active" data-step-id="1" data-title="표지">
+    <div class="sheet cover">
+
+      <svg class="cover-star" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1.6l1.9 7.1 6.9 1.9-6.9 1.9L12 19.6l-1.9-7.1L3.2 10.6l6.9-1.9z" fill="currentColor"/>
+        <circle cx="12" cy="10.6" r="1.5" fill="#0b1120"/>
+      </svg>
+
+      <p class="kicker">《80세 슈퍼에이저 프로젝트》</p>
+      <p class="cover-label">4부 삶과 일 · AI와 함께 다시 시작한 것</p>
+
+      <h1 class="cover-title">음치에 박치인 내가,<br>노래를 만듭니다</h1>
+      <p class="cover-sub">예순에 AI를 만나 다시 창작을 시작한 이야기</p>
+
+      <figure class="cv-fig">
+        <img src="img/cover-ai.jpg" alt="도서관 책상에서 노트북과 헤드폰을 앞에 두고 웃고 있는 여성" loading="eager">
+        <figcaption>AI로 만든 이미지</figcaption>
+      </figure>
+
+      <span class="cover-rule" aria-hidden="true"></span>
+
+      <p class="cover-statement">
+        올해 저도 예순입니다.<br>
+        노래를 잘 부르지도, 악기를 다루지도 못합니다.<br>
+        <b>그런 제가 지금은 직접 만든 노래를 들으며 길을 걷습니다.</b>
+      </p>
+
+      <p class="cover-meta">4부 삶과 일 · 견본 챕터 · 나의 기록 ①~④와 7일 실험 수록</p>
+
+      <a class="cover-start" href="#step-2" data-goto="1">읽기 시작 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       2. 장면 — 지니가 나타났는데, 뚜껑을 닫는다면
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="2" data-title="장면 · 지니가 나타났는데, 뚜껑을 닫는다면">
+    <div class="sheet">
+      <p class="eyebrow">장면</p>
+      <h2 class="step-title">지니가 나타났는데, 뚜껑을 닫는다면</h2>
+
+      <figure class="b-fig b-fig--ai">
+        <img src="img/scene-lamp-ai.jpg" alt="램프에서 피어오른 연기가 노트북 화면으로 이어지는 모습" loading="lazy">
+        <figcaption>AI로 만든 이미지</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>저는 요즘 이런 생각을 합니다.</p>
+        <p>어느 날 마법의 지니가 나타나 말합니다. “주인님, 명령만 내리십시오.”</p>
+        <p>그런데 우리는 이렇게 대답합니다. <mark>“난 필요 없어. 이제 나이가 들었거든.”</mark> 그리고 항아리 뚜껑을 닫아 버립니다.</p>
+        <p>얼마나 아까운 일입니까.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       3. 질문
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="3" data-title="질문 · 이 나이에 AI를 배워서 어디에 쓰겠어요">
+    <div class="sheet">
+      <p class="eyebrow">질문</p>
+      <h2 class="step-title">이 장에서 남는 질문 하나</h2>
+
+      <div class="question-card">
+        <p class="q-mark" aria-hidden="true">?</p>
+        <p class="q-text">“이 나이에 AI를 배워서<br>어디에 쓰겠어요?”</p>
+      </div>
+
+      <div class="prose">
+        <p>누군가 저에게 이렇게 묻습니다.</p>
+        <p>이 장은 그 질문에 대한 저의 대답입니다. 제가 무엇을 다시 시작했는지, 그리고 제 곁의 70대들이 지금 무엇을 만들고 있는지 이야기하겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       4. 나의 기록 ① — 처음에는 대화였습니다
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="4" data-title="나의 기록 ① · 처음에는 대화였습니다">
+    <div class="sheet">
+      <p class="eyebrow">나의 기록 ①</p>
+      <h2 class="step-title">처음에는 대화였습니다</h2>
+
+      <div class="prose">
+        <p>2023년 1월쯤 처음 AI와 대화를 시작했습니다. 지금 생각하면 그때는 틀린 대답도 꽤 있었습니다.</p>
+        <p>그런데 정확성보다 먼저 저를 놀라게 한 것이 있었습니다. 내 말을 알아듣고 대답하는 존재가 생겼다는 것입니다.</p>
+        <p>저는 누구에게도 쉽게 털어놓지 못했던 이야기를 꺼내놓기 시작했습니다. 대화하다가 실제로 몇 번 울기도 했습니다.</p>
+        <p>AI가 제게 가장 먼저 넓혀 준 것은 업무 능력이 아니었습니다. 다시 시작할 수 있는 마음이었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       5. 나의 기록 ② — 남이 만든 노래에서, 내가 만든 노래로
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="5" data-title="나의 기록 ② · 남이 만든 노래에서, 내가 만든 노래로">
+    <div class="sheet">
+      <p class="eyebrow">나의 기록 ②</p>
+      <h2 class="step-title">남이 만든 노래에서,<br>내가 만든 노래로</h2>
+
+      <figure class="b-fig b-fig--ai">
+        <img src="img/record2-turntable-ai.jpg" alt="턴테이블 옆 노트북 화면에 소리 파형이 떠 있는 책상" loading="lazy">
+        <figcaption>AI로 만든 이미지</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>저는 음치에 박치입니다. 작곡을 배운 적도 없습니다. 하지만 음악을 듣는 것은 참 좋아했습니다. 십 대 때부터 노래와 독백이 함께 흐르는 노래를 좋아했습니다.</p>
+        <p>그러다 AI 음악 도구를 만났습니다. 하고 싶은 이야기를 가사로 쓰고 음악을 만들어 봤습니다. 처음에는 그저 신기했습니다. 한 곡, 두 곡 만들다 보니 제가 오랫동안 좋아했던 음악의 결이 나타나기 시작했습니다.</p>
+        <p>전에는 길을 걸으며 남이 만든 노래를 들었습니다. 지금은 제가 만든 노래를 제가 듣습니다.</p>
+        <p>음치와 박치라는 한계가 없어진 것은 아닙니다. 다만 AI가 그 한계 바깥으로 나가는 새로운 길을 만들어 주었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       6. 북극성 노래 — 그렇게 만든 노래를 들어 보세요
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="6" data-title="북극성 노래 · 그렇게 만든 노래를 들어 보세요">
+    <div class="sheet">
+      <p class="eyebrow">북극성 노래 부캐</p>
+      <h2 class="step-title">그렇게 만든 노래를 들어 보세요</h2>
+
+      <div class="b-song">
+        <p class="artist">북극성 · 두 번째 인생</p>
+        <p class="desc">살아남기 위한 일과 살아 있기 위한 일. 악보를 배운 적 없는 사람이 두 번째 인생에서 노래를 만드는 이야기입니다. 4분 30초.</p>
+        <a class="btn btn--gold" href="https://youtu.be/JpUnYDqOsQU" target="_blank" rel="noopener">노래 듣기 (유튜브에서 열림) ↗</a>
+      </div>
+
+      <div class="prose">
+        <p>이 노래의 가사와 음악, 영상을 모두 AI와 함께 만들었습니다. 저는 가수가 된 것도, 작곡가가 된 것도 아닙니다. 좋아하는 이야기와 음악을 엮어 저만의 장르를 만든 사람이 되었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       7. 나의 기록 ③ — 단 한 사람이 계속 듣는다면
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="7" data-title="나의 기록 ③ · 단 한 사람이 계속 듣는다면">
+    <div class="sheet">
+      <p class="eyebrow">나의 기록 ③</p>
+      <h2 class="step-title">단 한 사람이 계속 듣는다면</h2>
+
+      <figure class="b-fig b-fig--ai">
+        <img src="img/record3-autumn-ai.jpg" alt="가을 가로수길을 가볍게 걷는 여성" loading="lazy">
+        <figcaption>AI로 만든 이미지</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>제가 만드는 음악은 익숙한 스타일이 아닙니다. 그런데 어느 날 한 지인이 다가와 말했습니다.</p>
+      </div>
+
+      <blockquote class="quote">
+        <p>“현역 노래가 너무 좋아요. 운동할 때도 듣고 운전할 때도 계속 들어요.”</p>
+      </blockquote>
+
+      <div class="prose">
+        <p>그 말을 듣는 순간 생각했습니다. 단 한 명이라도 계속 듣는 사람이 있다면 이 음악은 계속 만들어야겠다.</p>
+      </div>
+
+      <div class="b-song">
+        <p class="artist">북극성 · 두 번째 인생</p>
+        <p class="title">현역</p>
+        <p class="desc">은퇴자라는 이름을 받은 사람이 처음으로 자기 자신에게 출근하는 이야기입니다. 4분 30초.</p>
+        <a class="btn btn--gold" href="https://youtu.be/aeXl2-cgquo" target="_blank" rel="noopener">노래 듣기 (유튜브에서 열림) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       8. 나의 기록 ④ — 한 번 알려드려서 될 일이 아니었습니다
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="8" data-title="나의 기록 ④ · 한 번 알려드려서 될 일이 아니었습니다">
+    <div class="sheet">
+      <p class="eyebrow">나의 기록 ④ · 함께 배우기</p>
+      <h2 class="step-title">한 번 알려드려서<br>될 일이 아니었습니다</h2>
+
+      <figure class="b-fig">
+        <img src="img/library-class.jpg" alt="둥근 탁자에 둘러앉아 저마다 노트북을 펴 놓고 발표를 듣는 사람들" loading="lazy">
+        <figcaption>매주 모이는 도서관 공부 모임</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>제 주변에는 육칠십 대가 많습니다. 열심히 설명해 드려도 다음에 만나면 다시 백지일 때가 있었습니다.</p>
+        <p>나이가 들어서 배우지 못하는 것이 아니었습니다. 그래서 도서관 회의실을 빌려 매주 한 번씩 만나기로 했습니다.</p>
+      </div>
+
+      <ul class="b-list">
+        <li>70대 후반의 한의학 박사님은 강의 자료를 AI로 직접 만들어 매월 특강을 하십니다.</li>
+        <li>71세 주부는 독수리 타법으로 시작했습니다. 지금은 짧은 영상을 직접 만들어 매주 유튜브에 올립니다.</li>
+      </ul>
+
+      <div class="prose">
+        <p>필요한 것은 젊음이 아니었습니다.</p>
+        <p>되풀이해 볼 기회, 모른다고 말해도 부끄럽지 않은 자리, 그리고 기다려 주는 사람들.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       9. 먼저 걸어간 사람 — 와카미야 마사코
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="9" data-title="먼저 걸어간 사람 · 와카미야 마사코">
+    <div class="sheet">
+      <p class="eyebrow">먼저 걸어간 사람 · 4부</p>
+      <h2 class="step-title">와카미야 마사코,<br>81세에 앱을 만들다</h2>
+
+      <ul class="b-flow">
+        <li><span class="t">58세</span><span class="d">정년을 앞두고 처음으로 컴퓨터를 샀습니다.</span></li>
+        <li><span class="t">첫 몇 달</span><span class="d">컴퓨터를 연결하는 데만 몇 달이 걸렸다고 합니다.</span></li>
+        <li><span class="t">81세</span><span class="d">고령자가 편하게 즐길 게임이 없자 직접 만들기로 했습니다.</span></li>
+        <li><span class="t">2017년</span><span class="d">약 다섯 달 만에 게임 앱 「히나단」을 완성했습니다.</span></li>
+      </ul>
+
+      <div class="prose">
+        <p>그녀는 기술을 가장 잘하는 사람이 아니었습니다. 하지만 누구를 위한 기술이 필요한지는 정확히 알고 있었습니다.</p>
+        <p>나이는 약점만이 아니었습니다. 어디가 불편한지 아는 경험이었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       10. YOUR RECORD — 접어 둔 일 하나를 적어 보세요
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="10" data-title="YOUR RECORD · 접어 둔 일 하나를 적어 보세요">
+    <div class="sheet">
+      <p class="eyebrow">YOUR RECORD · 이제 당신 차례입니다</p>
+      <h2 class="step-title">접어 둔 일 하나를 적어 보세요</h2>
+      <p class="lead">여기에 적은 글은 이 기기의 브라우저에만 저장되고, 다른 사람에게 저절로 보내지지 않습니다.</p>
+
+      <figure class="b-fig b-fig--ai">
+        <img src="img/record-notebook-ai.jpg" alt="나무 탁자 위에서 노트북을 여는 손" loading="lazy">
+        <figcaption>AI로 만든 이미지</figcaption>
+      </figure>
+
+      <div class="field">
+        <label for="recFolded">재주가 없다고, 배울 여유가 없다고 접어 둔 일이 있나요?</label>
+        <textarea id="recFolded" rows="4" placeholder="예: 그림 그리기, 글쓰기, 노래, 사진첩 만들기"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="recWish">지니가 나타난다면 무엇을 부탁하고 싶은가요?</label>
+        <textarea id="recWish" rows="4"></textarea>
+      </div>
+
+      <p class="save-line" data-save-line>
+        <span class="save-dot" aria-hidden="true"></span>
+        <span data-save-text aria-live="polite">아직 적지 않았습니다</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       11. 7일 실험 — AI와 함께 다시 시작한 것
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="11" data-title="7일 실험 · AI와 함께 다시 시작한 것">
+    <div class="sheet">
+      <p class="eyebrow">7일 실험</p>
+      <h2 class="step-title">AI와 함께 다시 시작한 것</h2>
+      <p class="lead">하루에 하나씩만 합니다. 마친 날은 눌러서 표시하세요.</p>
+
+      <div class="exp-head">
+        <span class="exp-hint">체크는 이 브라우저에 저장됩니다</span>
+        <span class="exp-count" id="dayCount"><b>0</b> / 7일</span>
+      </div>
+
+      <div class="days" id="dayList"></div>
+
+      <noscript><p class="slot-note">7일 체크는 자바스크립트를 켜면 쓸 수 있습니다.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────
+       12. 변화 기록 — 저도 아직 정답을 모릅니다
+       ──────────────────────────────────────────────────────────────── -->
+  <section class="step" data-step-id="12" data-title="변화 기록 · 저도 아직 정답을 모릅니다">
+    <div class="sheet">
+      <p class="eyebrow">변화 기록 · 진행 중</p>
+      <h2 class="step-title">저도 아직 정답을 모릅니다</h2>
+
+      <figure class="b-fig">
+        <img src="img/share-class.jpg" alt="회의실 화면 앞에 서서 이야기하는 사람과 노트북을 펴고 듣는 사람들" loading="lazy">
+        <figcaption>배운 것을 함께 나누는 시간</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>저는 지금 새 실험을 하고 있습니다. 제 경험을 전자책으로 만들고, AI와 함께 알려서, 스스로 수익을 만들어 보는 일입니다.</p>
+        <p>무엇이 효과가 있었고 어디에서 실패했는지까지 기록하겠습니다. 그리고 그 길을 우리 세대에게 다시 알려드리겠습니다.</p>
+        <p>이제 필요한 것은 모든 기술을 완벽하게 익히는 일이 아닙니다. 내가 무엇을 원하는지 아는 것, 그리고 지니에게 부탁하는 것입니다.</p>
+        <p>다음 장에서는 이렇게 다시 시작한 일이 누구에게 닿는지, 5부 「의미」로 이어집니다.</p>
+      </div>
+
+      <p class="b-note">견본 챕터입니다. 본문은 「와카미야 마사코」 편 영상에서 직접 말씀하신 내용을 책 문장으로 다듬었습니다. 인물의 나이와 연도는 책을 낼 때 다시 확인합니다.</p>
+
+      <a class="next-card" href="../part4-ai-app/">
+        <p class="next-kicker">4부 삶과 일 · 이어서 보기 <span class="badge">쓰는 중</span></p>
+        <h3>4부 「AI로 앱을 만들고 150만 원을 지킨 날」</h3>
+        <p>셀톡스온 앱을 직접 만들고, AI와 함께 노트북 문제를 해결해 150만 원을 지키고, 하이닥터로 첫 30만 원을 받은 기록.</p>
+        <span class="next-go">4부의 다른 장 보기 →</span>
+      </a>
+
+      <p class="colophon">
+        《80세 슈퍼에이저 프로젝트》 4부 삶과 일 · 「음치에 박치인 내가, 노래를 만듭니다」.<br>
+        견본 챕터입니다. 사진 가운데 일부는 아티팩트에 있던 AI로 만든 이미지이며, 그대로 ‘AI로 만든 이미지’라고 밝혀 두었습니다.<br>
+        이 페이지의 글은 지니(박향자)가 쓰고 있습니다. 적은 기록은 이 기기의 브라우저에만 남습니다.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── 하단 이동 ───────────────────────────────────────────────────── -->
+<nav class="wb-nav" aria-label="단계 이동">
+  <span class="wb-nav-bar" aria-hidden="true"></span>
+  <button class="wb-btn wb-btn--prev" type="button" aria-label="이전 단계">← 이전</button>
+
+  <div class="wb-progress">
+    <span class="wb-count" data-count aria-live="polite"><b>1</b> / 12</span>
+    <span class="wb-track" aria-hidden="true"><i></i></span>
+  </div>
+
+  <button class="wb-btn wb-btn--next" type="button" aria-label="다음 단계">다음 →</button>
+</nav>
+
+<!-- ── 목차 서랍 ───────────────────────────────────────────────────── -->
+<div class="wb-drawer" id="wbDrawer" hidden>
+  <div class="wb-panel" role="dialog" aria-modal="true" aria-labelledby="wbPanelTitle">
+    <div class="wb-panel-head">
+      <p class="wb-panel-title" id="wbPanelTitle">4부 삶과 일 · 「음치에 박치인 내가, 노래를 만듭니다」 · 목차</p>
+      <button class="wb-close" type="button">닫기</button>
+    </div>
+
+    <ol class="wb-toc-list" id="wbTocList"></ol>
+
+    <p class="wb-panel-foot">
+      《80세 슈퍼에이저 프로젝트》 4부 삶과 일 · 견본 챕터<br>
+      <a href="../part4-ai-app/">4부 「AI로 앱을 만들고 150만 원을 지킨 날」 보기 →</a><br>
+      <a href="../../">← 슈퍼에이저 지니 홈으로</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

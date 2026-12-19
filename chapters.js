@@ -52,7 +52,7 @@ window.SUPERAGER_BOOK = {
         {
           title: "일주일, 숫자는 거의 그대로였습니다",
           status: "다듬는 중",
-          url: "https://claude.ai/artifact/HNeAoBymUsSgAZ1X4xbAea"
+          url: "./book/part2-fasting/"
         }
       ]
     },
@@ -70,7 +70,7 @@ window.SUPERAGER_BOOK = {
         {
           title: "일곱 명이면 충분합니다",
           status: "12월에 채움",
-          url: "https://claude.ai/artifact/ED5tb2JvTj9cMfP7xwccue"
+          url: "./book/part3-seven/"
         },
         {
           title: "관계의 양과 질 점검표",
@@ -100,7 +100,7 @@ window.SUPERAGER_BOOK = {
         {
           title: "음치에 박치인 내가, 노래를 만듭니다",
           status: "견본 완성",
-          url: "https://claude.ai/artifact/SKhHB3hxpBDVHBoTvgFN8i"
+          url: "./book/part4-music/"
         }
       ]
     },
