@@ -62,6 +62,12 @@ window.SUPERAGER_BOOK = {
       line: "친구, 가족, 새로운 만남과 함께 늙어 가는 삶",
       chapters: [
         {
+          title: "사람을 채우는 일, 나를 채우는 일",
+          status: "다듬는 중",
+          url: "./book/part3-jeju/",
+          note: "제주 2박 3일 · 북두칠성 일곱 명과의 관계편 · 사진 17컷과 3주차 롱폼 영상"
+        },
+        {
           title: "일곱 명이면 충분합니다",
           status: "12월에 채움",
           url: "https://claude.ai/artifact/ED5tb2JvTj9cMfP7xwccue"
