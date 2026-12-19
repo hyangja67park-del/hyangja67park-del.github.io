@@ -1340,53 +1340,6 @@ body.menu-open .menu-btn span:nth-child(2) { transform: translateY(-3.5px) rotat
 .shop h3 { font-size: 1.28rem; margin-bottom: .6rem; }
 .shop p { font-size: .9rem; line-height: 1.85; color: var(--ink-62); max-width: 62ch; }
 
-/* ── nots ─────────────────────────────────────────────────────────────── */
-.nots {
-  background: var(--ink);
-  color: var(--ivory);
-  padding: clamp(3.8rem, 6.5vw, 6rem) 0;
-}
-.nots h2 {
-  color: var(--ivory);
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  margin-bottom: 2.4rem;
-}
-.nots-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.1rem clamp(1.8rem, 4vw, 3.4rem);
-  padding-top: 2.2rem;
-  border-top: 1px solid rgba(250, 248, 245, .16);
-}
-.nots-list li {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  font-family: var(--serif);
-  font-size: clamp(1.16rem, 1.9vw, 1.55rem);
-  letter-spacing: .01em;
-  color: rgba(250, 248, 245, .9);
-}
-.nots-list li span {
-  position: relative;
-  width: 11px;
-  height: 11px;
-  flex: none;
-  align-self: center;
-  transform: translateY(-1px);
-}
-.nots-list li span::before,
-.nots-list li span::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 5px;
-  width: 12px;
-  height: 1.2px;
-  background: var(--gold);
-}
-.nots-list li span::before { transform: rotate(45deg); }
-.nots-list li span::after { transform: rotate(-45deg); }
-
 /* ── footer ───────────────────────────────────────────────────────────── */
 .site-footer {
   background: #EFE8DC;
@@ -1472,7 +1425,6 @@ body.menu-open .menu-btn span:nth-child(2) { transform: translateY(-3.5px) rotat
   .songs { grid-template-columns: minmax(0, 1fr); }
   .rules { grid-template-columns: minmax(0, 1fr); }
   .picks { grid-template-columns: minmax(0, 1fr); }
-  .nots-list { gap: .8rem 1.6rem; }
   .footer-inner { flex-direction: column; gap: 1.8rem; }
 }
 
@@ -1515,7 +1467,6 @@ body.menu-open .menu-btn span:nth-child(2) { transform: translateY(-3.5px) rotat
   .shop { flex-direction: column; align-items: flex-start; }
   .shop .btn { width: 100%; }
   .br-wide { display: none; }
-  .nots-list { flex-direction: column; gap: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

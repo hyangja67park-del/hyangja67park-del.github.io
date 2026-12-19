@@ -352,7 +352,7 @@
       ".book-card", ".chapters-head", ".part",
       ".studio-grid > *", ".project",
       ".song", ".episodes li", ".split-media", ".split-copy > *",
-      ".rule", ".pick-card", ".shop", ".step", ".nots-list li"
+      ".rule", ".pick-card", ".shop", ".step"
     ].join(","));
 
     var obs = new IntersectionObserver(function (entries) {
