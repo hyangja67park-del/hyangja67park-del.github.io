@@ -92,6 +92,12 @@ window.SUPERAGER_BOOK = {
           note: "셀톡스온·노트북 150만 원·하이닥터 30만 원 기록 수록 · 빈칸 채우는 중"
         },
         {
+          title: "온기웹의 시작 — 사랑하는 사람에게 해줄 수 있는 것",
+          status: "쓰는 중",
+          url: "./book/part4-ongiweb/",
+          note: "샛별조명·서귀어린이집 선물에서 시작된 온기웹 이야기"
+        },
+        {
           title: "음치에 박치인 내가, 노래를 만듭니다",
           status: "견본 완성",
           url: "https://claude.ai/artifact/SKhHB3hxpBDVHBoTvgFN8i"
