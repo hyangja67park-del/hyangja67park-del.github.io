@@ -108,7 +108,10 @@
           if (ch.note) title.appendChild(el("span", "chap-note", ch.note));
           wrap.appendChild(title);
 
-          var badge = el("span", "badge badge--" + toneOf(ch), ch.status || "준비 중");
+          /* 공개된 글은 '다듬는 중' 같은 과정 표시를 살리되, 눌러서 읽을 수 있음을 함께 보여 줍니다 */
+          var badge = el("span", "badge badge--" + toneOf(ch) + (ch.url ? " badge--link" : ""));
+          badge.appendChild(document.createTextNode(ch.status || "준비 중"));
+          if (ch.url) badge.appendChild(el("span", "badge-go", " · 읽기 ↗"));
           wrap.appendChild(badge);
 
           wrap.appendChild(el("span", "chap-arrow", "↗"));
