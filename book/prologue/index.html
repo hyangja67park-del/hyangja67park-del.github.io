@@ -22,6 +22,20 @@
 <script src="../shared/book.js?v=3" defer></script>
 <script src="prologue.js?v=3" defer></script>
 <noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
+<style>
+  /* 이 장에서만 쓰는 사진·영상 상자들 — 공통 껍데기(book.css)는 건드리지 않습니다. */
+  .b-fig { margin: 1.6em auto; max-width: 34rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .025); }
+  .b-fig img { display: block; width: 100%; height: auto; background: var(--night-2); }
+  .b-fig figcaption { padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: .72em; line-height: 1.65; color: var(--ivory-52); text-align: center; }
+  .b-fig--book { max-width: 21rem; }
+
+  .b-video { margin: 1.9em 0 1.7em; }
+  .b-video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold-line); background: #000; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9); }
+  .b-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .b-video figcaption { margin-top: .85em; text-align: center; font-size: .78em; line-height: 1.7; color: var(--ivory-72); }
+  .b-video figcaption a { display: inline-block; margin-top: .35em; font-size: .86em; color: var(--gold-soft); text-decoration: none; border-bottom: 1px solid rgba(226, 184, 87, .3); padding-bottom: 2px; }
+  .b-video figcaption a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+</style>
 </head>
 
 <body data-book="prologue" data-home="../../">
@@ -245,6 +259,11 @@
           <p>첫 번째는 마음이 무너지지 않도록 지키는 일이었다.</p>
           <p>나는 매일 동네 도서관 카페로 출근했다. 한쪽 벽면 전체가 책으로 가득한 곳이었다. 어떤 날은 하루에 한 권을 읽었다. 동서고금을 가리지 않고 손에 잡히는 대로 읽으며, 무너져가는 마음에 새로운 생각을 채워 넣었다.</p>
           <p>그때 만난 책 가운데 하나가 《호오포노포노의 지혜》였다. 책은 지금의 상황에 대한 책임을 계속 외부로 돌리는 한, 답을 발견하기 어렵다고 말했다. 해결의 실마리를 내 안에서 찾아야 한다는 내용이었다.</p>
+
+          <figure class="b-fig b-fig--book">
+            <img src="img/hooponopono-cover.jpg" alt="《호오포노포노의 지혜》 책 표지. 노을이 진 바다 위에 야자수 섬이 보인다." width="860" height="1218" loading="lazy">
+            <figcaption>《호오포노포노의 지혜》 · 이하레아카라 휴 렌, 사쿠라바 마사후미 지음</figcaption>
+          </figure>
           <p>그전까지 내 마음은 원망으로 가득했다.<br>누군가를 탓하고, 상황을 탓하고, 운명을 탓했다.</p>
           <p>그런데 그 문장을 읽는 순간, 원망이 거짓말처럼 사라졌다.</p>
           <blockquote class="quote">
@@ -338,14 +357,17 @@
     <div class="sheet">
       <p class="eyebrow">북극성 노래</p>
       <h2 class="step-title">프롤로그의 사운드트랙</h2>
-      <p class="lead">이 장면에 어울리는 곡은 아직 고르는 중입니다. 북극성 시리즈에서 고르거나 Suno로 새로 만들 곡이 정해지면, 가사와 함께 이 자리에 놓습니다.</p>
+      <p class="lead">이 장면에 어울리는 북극성의 영상 「인생2막 — 예순에 드디어 나로 살아본다」를 이 자리에 놓았습니다. 예순에 드디어 나로 살아보는 두 번째 인생의 이야기를, 이 자리에서 말과 음악으로 바로 만나실 수 있습니다.</p>
 
-      <div class="slot slot--tall">
-        <span class="slot-icon" aria-hidden="true">♪</span>
-        <p class="slot-kicker">채울 자리 · 노래</p>
-        <p class="slot-title">프롤로그의 노래 — 제목 미정</p>
-        <p class="slot-note">곡이 완성되면 이 자리에서 바로 들을 수 있게 합니다. 지금은 비워 둡니다.<br>없는 음악을 있는 것처럼 두지 않습니다.</p>
-      </div>
+      <figure class="b-video">
+        <div class="b-video-frame">
+          <iframe src="https://www.youtube.com/embed/JrnW56qKrEw" title="인생2막 — 예순에 드디어 나로 살아본다 (북극성)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption>
+          북극성 · 「인생2막 — 예순에 드디어 나로 살아본다」<br>
+          <a href="https://youtu.be/JrnW56qKrEw" target="_blank" rel="noopener">유튜브에서 바로 듣기 ↗</a>
+        </figcaption>
+      </figure>
 
       <p class="text-link"><a href="../../#music">북극성 음악은 홈페이지 음악 방에서 먼저 들을 수 있습니다 →</a></p>
     </div>
