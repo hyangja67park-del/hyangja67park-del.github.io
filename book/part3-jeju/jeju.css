@@ -121,3 +121,9 @@
   .j-gallery { gap: 9px; }
   .j-fig figcaption { padding: 8px 9px 10px; font-size: .66em; }
 }
+
+@media (max-width: 560px) {
+  .cover-photos { width: min(100%, 16rem); margin-bottom: 12px; }
+  .cover .cover-statement { line-height: 1.8; }
+  .cover .cover-meta { margin: 10px 0 16px; }
+}
