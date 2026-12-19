@@ -4,12 +4,22 @@
    ========================================================================== */
 
 /* ── 표지 위 세 장의 사진 ─────────────────────────────────────────────── */
+.sheet.cover {
+  padding-top: clamp(16px, 3vw, 30px);
+  padding-bottom: clamp(20px, 3vw, 34px);
+}
+.cover .cover-star { margin-bottom: 12px; }
+.cover .cover-title { margin-bottom: 12px; }
+.cover .cover-sub { margin-bottom: 16px; }
+.cover .cover-rule { margin-bottom: 16px; }
+.cover .cover-meta { margin: 14px 0 20px; }
+
 .cover-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  width: min(100%, 24rem);
-  margin: 0 auto 26px;
+  gap: 6px;
+  width: min(100%, 19rem);
+  margin: 0 auto 16px;
 }
 .cover-photos img {
   display: block;
