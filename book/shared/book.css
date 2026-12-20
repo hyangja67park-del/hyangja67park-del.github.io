@@ -156,6 +156,13 @@ img, svg { max-width: 100%; }
   border-bottom: 1px solid rgba(226, 184, 87, .12);
 }
 
+.wb-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
 .wb-back {
   display: inline-flex;
   align-items: center;
@@ -171,6 +178,22 @@ img, svg { max-width: 100%; }
 }
 .wb-back span[aria-hidden] { color: var(--gold); font-size: 1.05em; }
 .wb-back:hover, .wb-back:focus-visible { color: var(--gold-soft); }
+
+/* 상단 바 — 책 밖으로 (웹책 대문 · 대표 홈페이지) */
+.wb-home {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px 8px 10px;
+  margin-left: 2px;
+  border-left: 1px solid rgba(226, 184, 87, .2);
+  color: var(--ivory-52);
+  text-decoration: none;
+  font-size: .74em;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .2s var(--ease);
+}
+.wb-home:hover, .wb-home:focus-visible { color: var(--gold-soft); }
 
 .wb-bar-right {
   display: flex;
@@ -1225,8 +1248,12 @@ blockquote.quote p { margin: 0; }
 @media (max-width: 420px) {
   :root { --bar-h: 58px; --nav-h: 82px; }
   .wb-back-long { display: none; }
-  .wb-fonts button { padding: 7px 8px; }
-  .wb-toc { padding: 7px 10px; gap: .35em; }
+  .wb-back { font-size: .74em; gap: .3em; padding-right: 2px; }
+  .wb-home { font-size: .68em; padding: 8px 2px 8px 7px; }
+  .wb-bar { gap: 4px; padding: 0 12px; }
+  .wb-bar-right { gap: 5px; }
+  .wb-fonts button { padding: 7px 7px; }
+  .wb-toc { padding: 7px 8px; gap: .3em; }
   .wb-toc-text { font-size: .95em; }
   .wb-btn { min-width: 82px; padding: 10px 14px; font-size: .8em; }
   .wb-count { font-size: .64em; }

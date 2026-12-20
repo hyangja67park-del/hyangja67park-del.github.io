@@ -566,7 +566,7 @@
     if (!people.length) {
       h += '<tr><td class="m-empty" colspan="' + (DOMAINS.length + 1) + '">' +
         "아직 사람을 적지 않았습니다. " +
-        '<a href="#step-3" data-goto="2">STEP A에서 사람과 점수를 넣어 주세요</a>.' +
+        '<a href="#step-4" data-goto="3">STEP A에서 사람과 점수를 넣어 주세요</a>.' +
         "</td></tr>";
     } else {
       people.forEach(function (p) {
@@ -749,7 +749,7 @@
       dashEl.innerHTML =
         '<div class="dash-empty">' +
         "<p>아직 점수가 없습니다. STEP A에서 사람과 점수를 넣으면 이 자리에 나의 관계망이 나타납니다.</p>" +
-        '<button class="btn" type="button" data-goto="2">질문으로 가서 넣어 보기 →</button>' +
+        '<button class="btn" type="button" data-goto="3">질문으로 가서 넣어 보기 →</button>' +
         "</div>";
       return;
     }

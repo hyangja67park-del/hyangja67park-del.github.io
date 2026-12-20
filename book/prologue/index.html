@@ -18,8 +18,8 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/book.css?v=3">
-<script src="../shared/book.js?v=3" defer></script>
+<link rel="stylesheet" href="../shared/book.css?v=5">
+<script src="../shared/book.js?v=5" defer></script>
 <script src="prologue.js?v=3" defer></script>
 <noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
 <style>
@@ -45,7 +45,10 @@
 
 <!-- ── 상단 컨트롤 ─────────────────────────────────────────────────── -->
 <header class="wb-bar">
-  <a class="wb-back" href="../../"><span aria-hidden="true">←</span><span class="wb-back-long">슈퍼에이저 </span>지니</a>
+  <nav class="wb-bar-left" aria-label="책 밖으로">
+    <a class="wb-back" href="../"><span aria-hidden="true">←</span> 웹책 대문</a>
+    <a class="wb-home" href="../../">대표 홈페이지</a>
+  </nav>
 
   <div class="wb-bar-right">
     <div class="wb-fonts" role="group" aria-label="글자 크기">
@@ -62,9 +65,7 @@
 
 <main class="wb-main" id="wbMain">
 
-  <!-- ────────────────────────────────────────────────────────────────
-       1. 표지
-       ──────────────────────────────────────────────────────────────── -->
+  <!-- 1. 표지 -->
   <section class="step is-active" data-step-id="1" data-title="표지">
     <div class="sheet cover">
 
@@ -94,12 +95,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       2. 장면 — 2046년, 80세의 나 (원문 수록)
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="2" data-title="장면 · 2046년의 하루">
+  <!-- 2. ① 장면 · 2046년의 하루 -->
+  <section class="step" data-step-id="2" data-title="① 장면 · 2046년의 하루">
     <div class="sheet">
-      <p class="eyebrow">장면</p>
+      <p class="eyebrow">① 장면</p>
       <h2 class="step-title">2046년, 80세의 나</h2>
       <p class="lead">먼저 20년 뒤의 어느 아침을 그려 봅니다. 아직 오지 않은 하루지만, 오늘부터 조금씩 살아보는 하루입니다.</p>
 
@@ -198,12 +197,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       3. 질문
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="3" data-title="질문 · 오늘 무엇을 시작할 것인가">
+  <!-- 3. ② 질문 · 오늘 무엇을 시작할 것인가 -->
+  <section class="step" data-step-id="3" data-title="② 질문 · 오늘 무엇을 시작할 것인가">
     <div class="sheet">
-      <p class="eyebrow">질문</p>
+      <p class="eyebrow">② 질문</p>
       <h2 class="step-title">이 장면에서 남는 질문 하나</h2>
 
       <div class="question-card">
@@ -220,12 +217,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       4. 나의 기록 ①~④ (원문 수록)
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="4" data-title="나의 기록 ①~④">
+  <!-- 4. ③ 나의 기록 ①~④ -->
+  <section class="step" data-step-id="4" data-title="③ 나의 기록 ①~④">
     <div class="sheet">
-      <p class="eyebrow">나의 기록 ①~④</p>
+      <p class="eyebrow">③ 나의 기록 ①~④</p>
       <h2 class="step-title">갱년기라는 이름을 다시 쓰다</h2>
       <p class="lead">갱년기, 실패, 빚, 그리고 산. 프롤로그의 뼈대가 된 네 편의 기록입니다. 읽으면서 떠오르는 나의 장면은 마지막 칸에 적어 두시면 됩니다.</p>
 
@@ -316,9 +311,7 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       5. 먼저 걸어간 사람 — 에이미 멀린스
-       ──────────────────────────────────────────────────────────────── -->
+  <!-- 5. 먼저 걸어간 사람 · 에이미 멀린스 -->
   <section class="step" data-step-id="5" data-title="먼저 걸어간 사람 · 에이미 멀린스">
     <div class="sheet">
       <p class="eyebrow">먼저 걸어간 사람 · 0번</p>
@@ -351,12 +344,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       6. 북극성 노래
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="6" data-title="북극성 노래">
+  <!-- 6. 사운드트랙 · 북극성 노래 -->
+  <section class="step" data-step-id="6" data-title="사운드트랙 · 북극성 노래">
     <div class="sheet">
-      <p class="eyebrow">북극성 노래</p>
+      <p class="eyebrow">사운드트랙 · 북극성 노래</p>
       <h2 class="step-title">프롤로그의 사운드트랙</h2>
       <p class="lead">이 장면에 어울리는 북극성의 영상 「인생2막 — 예순에 드디어 나로 살아본다」를 이 자리에 놓았습니다. 예순에 드디어 나로 살아보는 두 번째 인생의 이야기를, 이 자리에서 말과 음악으로 바로 만나실 수 있습니다.</p>
 
@@ -374,9 +365,7 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       7. YOUR RECORD
-       ──────────────────────────────────────────────────────────────── -->
+  <!-- 7. YOUR RECORD · 독자가 쓰는 칸 -->
   <section class="step" data-step-id="7" data-title="YOUR RECORD · 독자가 쓰는 칸">
     <div class="sheet">
       <p class="eyebrow">YOUR RECORD</p>
@@ -407,12 +396,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       8. 7일 실험
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="8" data-title="7일 실험">
+  <!-- 8. ④ 7일 실험 · 7일 동안, 하루 한 줄 -->
+  <section class="step" data-step-id="8" data-title="④ 7일 실험 · 7일 동안, 하루 한 줄">
     <div class="sheet">
-      <p class="eyebrow">7일 실험</p>
+      <p class="eyebrow">④ 7일 실험</p>
       <h2 class="step-title">7일 동안, 하루 한 줄</h2>
       <p class="lead">무엇을 하든 좋습니다. 걷기, 책 한 쪽, 물 한 잔, 안부 문자. 하루 한 번 체크하고 한 줄만 남깁니다.</p>
 
@@ -427,12 +414,10 @@
     </div>
   </section>
 
-  <!-- ────────────────────────────────────────────────────────────────
-       9. 변화 기록
-       ──────────────────────────────────────────────────────────────── -->
-  <section class="step" data-step-id="9" data-title="변화 기록 · 한 달 반 뒤">
+  <!-- 9. ⑤ 변화 기록 · 한 달 반 뒤 -->
+  <section class="step" data-step-id="9" data-title="⑤ 변화 기록 · 한 달 반 뒤">
     <div class="sheet">
-      <p class="eyebrow">변화 기록</p>
+      <p class="eyebrow">⑤ 변화 기록</p>
       <h2 class="step-title">한 달 반 동안 달라진 것</h2>
       <p class="lead">이 자리는 지니가 직접 채웁니다. 오늘은 비워 두고, 한 달 반 뒤에 돌아와 적습니다. 잘된 것만이 아니라 그대로인 것도 함께 적습니다.</p>
 
@@ -447,7 +432,8 @@
       <div class="closing">
         <p>여기까지가 프롤로그입니다. 이 장의 빈칸은 채워지는 대로 이 페이지에서 달라집니다.</p>
         <div class="actions">
-          <a class="btn btn--gold" href="../../">홈페이지로 돌아가기</a>
+          <a class="btn btn--gold" href="../">웹책 대문으로</a>
+          <a class="btn" href="../../">대표 홈페이지</a>
           <a class="btn" href="../../#book">책 목록 보기</a>
         </div>
       </div>
@@ -494,7 +480,7 @@
 
     <p class="wb-panel-foot">
       이 장은 아직 쓰는 중입니다. 사진·영상·노래는 채워지는 대로 이 자리에서 달라집니다.<br>
-      <a href="../../">← 슈퍼에이저 지니 홈으로</a>
+      <a href="../">← 웹책 대문</a> · <a href="../../">대표 홈페이지</a>
     </p>
   </div>
 </div>

@@ -1,0 +1,33 @@
+# 웹책 편집용 마크다운 원고 (`book/manuscripts/`)
+
+《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 10개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
+**표준 5단 구조**로 정리한 마크다운 원고입니다. 웹페이지(`book/<챕터>/index.html`)의 본문·사진·영상·출처를 그대로 옮겼습니다.
+
+| 파일 | 챕터 | 라이브 |
+| --- | --- | --- |
+| `00-prologue.md` | 프롤로그 · 2046년, 80세의 나를 먼저 만나다 | https://superagers80.com/book/prologue/ |
+| `01-part1-wakamiya.md` | 1부 뇌 · 60세에 컴퓨터를 배우고 81세에 앱을 만든 여자 | https://superagers80.com/book/part1-wakamiya/ |
+| `02-part1-martha.md` | 1부 뇌 · 마사 스튜어트의 책과 나의 앱 사이에 있는 것 | https://superagers80.com/book/part1-martha/ |
+| `03-part2-fasting.md` | 2부 몸 · 일주일, 숫자는 거의 그대로였습니다 | https://superagers80.com/book/part2-fasting/ |
+| `04-part3-jeju.md` | 3부 관계 · 사람을 채우는 일, 나를 채우는 일 | https://superagers80.com/book/part3-jeju/ |
+| `05-part3-relation.md` | 3부 관계 · 관계의 양과 질 점검표 | https://superagers80.com/book/part3-relation/ |
+| `06-part3-seven.md` | 3부 관계 · 일곱 명이면 충분합니다 | https://superagers80.com/book/part3-seven/ |
+| `07-part4-ai-app.md` | 4부 삶과 일 · AI로 앱을 만들고 150만 원을 지킨 날 | https://superagers80.com/book/part4-ai-app/ |
+| `08-part4-music.md` | 4부 삶과 일 · 음치에 박치인 내가, 노래를 만듭니다 | https://superagers80.com/book/part4-music/ |
+| `09-part4-ongiweb.md` | 4부 삶과 일 · 온기웹의 시작 | https://superagers80.com/book/part4-ongiweb/ |
+
+## 표준 5단 구조
+
+```
+표지 → ① 장면 → ② 질문 → ③ 나의 기록 → 먼저 걸어간 사람 → 사운드트랙(북극성 노래)
+     → YOUR RECORD(독자가 쓰는 칸) → ④ 7일 실험 → ⑤ 변화 기록
+```
+
+- 각 파일은 `# 제목` 아래 `## ① 장면` · `## ② 질문` · `## ③ 나의 기록` · `## ④ 7일 실험` · `## ⑤ 변화 기록` 순서입니다.
+- 아직 없는 글·사진·영상·노래 자리는 `> [채울 자리] ...`로 표시했습니다. 원문은 그대로 두고 이어 씁니다.
+- 7일 실험은 `- [ ] DAY 1` ~ `- [ ] DAY 7` 체크박스로 옮겨 두었습니다.
+- 사진은 `![설명](img/파일명)`으로, 영상은 `▶ **영상** — 제목`과 유튜브 주소로 적었습니다.
+- 같은 원고가 노션 「📖 80세 슈퍼에이저 프로젝트」 → 「✍️ 원고 · 인터뷰 · 독서 기록 모음」 아래
+  「📘 00~09 · 표준 5단 편집 원고」 페이지로도 들어 있습니다.
+- (예외) 3부 「관계의 양과 질 점검표」는 실습용 점검표 도구라서 점수표·요약·인쇄 기능을 그대로 두고,
+  앞뒤에 ② 질문 · ④ 7일 실험 · ⑤ 변화 기록 안내를 붙였습니다.
