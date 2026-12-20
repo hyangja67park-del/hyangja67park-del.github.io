@@ -30,6 +30,17 @@
   .b-fig--book { max-width: 21rem; }
   .b-fig figcaption .nw { white-space: nowrap; }
 
+  /* ① 장면 — 왼쪽 북한강 5초 영상과 오른쪽 유튜브 영상을 같은 16:9 높이로 나란히 */
+  .b-media-pair { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 1.9em 0 1.7em; align-items: stretch; }
+  @media (min-width: 640px) { .b-media-pair { grid-template-columns: 1fr 1fr; gap: 16px; } }
+  .b-media-pair .b-fig { display: flex; flex-direction: column; margin: 0; max-width: none; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9); }
+  .b-media-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .b-media-frame video, .b-media-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+  .b-media-frame video { object-fit: cover; }
+  .b-media-pair figcaption { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .b-media-pair figcaption a { color: var(--gold-soft); text-decoration: none; border-bottom: 1px solid rgba(226, 184, 87, .3); padding-bottom: 1px; }
+  .b-media-pair figcaption a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
   .b-video { margin: 1.9em 0 1.7em; }
   .b-video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold-line); background: #000; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9); }
   .b-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -112,17 +123,22 @@
         <p>나는 이날을 우연히 맞이한 것이 아니다. 예순 살부터 20년 동안, 미래의 내가 고마워할 일을 하루씩 늘려왔다.</p>
       </div>
 
-      <div class="slot-grid">
+      <div class="b-media-pair">
         <figure class="b-fig">
-          <video src="img/bukhan-morning-v2.mp4" poster="img/bukhan-morning-v2.png" autoplay loop muted playsinline style="display:block;width:100%;height:auto;background:var(--night-2);"></video>
+          <div class="b-media-frame">
+            <video src="img/bukhan-morning-v2.mp4" poster="img/bukhan-morning-v2.png" autoplay loop muted playsinline></video>
+          </div>
           <figcaption>2046년의 아침 — 전동 커튼 너머 북한강 물안개와 모닝 커피 한 잔, 그리고 곁의 피클 비서</figcaption>
         </figure>
-        <div class="slot">
-          <span class="slot-icon" aria-hidden="true">▶</span>
-          <p class="slot-kicker">채울 자리 · 영상</p>
-          <p class="slot-title">프롤로그 영상</p>
-          <p class="slot-note">이 장면을 읽는 목소리와 영상은 아직 없습니다. 만들어지면 이 자리에 넣습니다.</p>
-        </div>
+        <figure class="b-fig">
+          <div class="b-media-frame">
+            <iframe src="https://www.youtube.com/embed/c6KNskJqujo?rel=0" title="프롤로그 영상 — 60세인 제가 2046년, 80세의 하루를 미리 정한 이유" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <figcaption>
+            <span>프롤로그 영상 — 60세인 제가 2046년, 80세의 하루를 미리 정한 이유</span>
+            <a href="https://youtu.be/c6KNskJqujo" target="_blank" rel="noopener">YouTube에서 직접 보기 ↗</a>
+          </figcaption>
+        </figure>
       </div>
 
       <h3 class="sub-title">80세의 하루를 세우는 다섯 기둥</h3>
