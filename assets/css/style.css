@@ -738,6 +738,8 @@ body.menu-open .menu-btn span:nth-child(2) { transform: translateY(-3.5px) rotat
 }
 .book-body p { font-size: .95rem; line-height: 1.9; color: var(--ink-62); }
 .book-body p + p { margin-top: .5rem; }
+.book-body .book-cta { margin-top: 1.35rem; }
+.book-body .book-cta + .link-arrow { margin-top: 1.15rem; padding-top: .2rem; }
 
 .book-cover {
   position: relative;

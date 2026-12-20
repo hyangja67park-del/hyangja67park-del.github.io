@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+<title>슈퍼에이저_80 — 80세를 먼저 정하고 1년 살아본 기록</title>
+<meta name="description" content="80세의 나를 먼저 정하고, 오늘을 그쪽으로 맞추는 365일의 웹책. 뇌·몸·관계·삶과 일·의미, 다섯 개의 문." />
+<link rel="canonical" href="https://superagers80.com/book/" />
+<meta name="theme-color" content="#241811" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="슈퍼에이저_80 — 80세를 먼저 정하고 1년 살아본 기록" />
+<meta property="og:description" content="80세의 나를 먼저 정하고, 오늘을 그쪽으로 맞추는 365일의 웹책. 뇌·몸·관계·삶과 일·의미, 다섯 개의 문." />
+<meta property="og:url" content="https://superagers80.com/book/" />
+<meta property="og:image" content="https://superagers80.com/book/img/hero-poster.webp" />
+<meta property="og:site_name" content="슈퍼에이저 지니" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "슈퍼에이저_80 — 80세를 먼저 정하고 1년 살아본 기록",
+  "url": "https://superagers80.com/book/",
+  "inLanguage": "ko",
+  "author": { "@type": "Person", "name": "박향자", "alternateName": "슈퍼에이저 지니", "url": "https://superagers80.com/" },
+  "image": "https://superagers80.com/book/img/hero-poster.webp",
+  "description": "80세의 나를 먼저 정하고, 오늘을 그쪽으로 맞추는 365일의 웹책. 뇌·몸·관계·삶과 일·의미, 다섯 개의 문."
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#faf5ec; --paper:#fffdf8; --ink:#2c2015; --ink-soft:#5d4c3a;
+    --gold:#b07d2b; --gold-bright:#e3a93e; --line:#e7dac4;
+    --brown:#241811; --brown-2:#332216;
+    --serif:"Noto Serif KR",serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);background:var(--ivory);color:var(--ink);
+    font-size:19px;line-height:1.75;word-break:keep-all;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  ::selection{background:#f3d9a4}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;background:var(--brown);color:#fff8ec}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(26,16,8,.88) 0%,rgba(26,16,8,.45) 34%,rgba(26,16,8,0) 62%),
+               linear-gradient(to right,rgba(26,16,8,.42),rgba(26,16,8,0) 55%)}
+  .hero-inner{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;
+    padding:120px clamp(22px,5vw,64px) clamp(40px,6vh,72px)}
+  .hero-kicker{font-size:17px;letter-spacing:.34em;font-weight:600;color:#f6dca6;margin:0 0 18px}
+  .hero h1{font-family:var(--serif);font-weight:900;line-height:1.04;margin:0;
+    font-size:clamp(56px,10.5vw,132px);letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+  .hero h1 .eighty{color:var(--gold-bright)}
+  .hero-sub{font-family:var(--serif);font-size:clamp(23px,3.4vw,38px);font-weight:600;
+    margin:22px 0 0;line-height:1.45}
+  .hero-desc{max-width:640px;margin:16px 0 0;font-size:clamp(17px,2vw,20px);color:#f3e7d2;line-height:1.8}
+  .hero-row{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch;margin-top:38px}
+  .counter{background:rgba(255,250,238,.12);border:1px solid rgba(246,220,166,.45);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-radius:18px;padding:18px 24px;min-width:min(340px,100%)}
+  .counter .day{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.15}
+  .counter .day small{font-size:18px;font-weight:600;color:#f6dca6}
+  .counter .dates{font-size:15px;color:#efe0c6;margin-top:2px}
+  .track{height:8px;border-radius:99px;background:rgba(255,248,236,.25);margin-top:14px;overflow:hidden}
+  .track i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold-bright),#ffd98a);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+  .counter .remain{font-size:15px;color:#efe0c6;margin-top:8px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:99px;
+    font-size:18px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+  .btn-gold{background:linear-gradient(135deg,#eab54e,#c98a26);color:#2c1c05;
+    box-shadow:0 12px 32px rgba(201,138,38,.45)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(201,138,38,.55)}
+  .btn-ghost{border:1.5px solid rgba(255,248,236,.7);color:#fff8ec;background:rgba(26,16,8,.25)}
+  .btn-ghost:hover{background:rgba(255,248,236,.16)}
+  .scroll-cue{position:absolute;z-index:2;right:clamp(22px,5vw,64px);bottom:clamp(40px,6vh,72px);
+    writing-mode:vertical-rl;letter-spacing:.4em;font-size:13px;color:#f6dca6}
+  @media(max-width:760px){.scroll-cue{display:none}.hero-inner{padding-top:80px}
+    .hero h1{font-size:13.5vw;white-space:nowrap}
+    .hero video{object-position:70% center}}
+
+  /* ---------- SECTIONS ---------- */
+  .wrap{width:min(1240px,100%);margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+  section{padding:clamp(84px,12vh,150px) 0}
+  .eyebrow{font-size:15px;letter-spacing:.32em;font-weight:700;color:var(--gold);margin:0 0 20px}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5.6vw,64px);
+    line-height:1.28;margin:0;letter-spacing:-.01em}
+  .lead{font-size:clamp(19px,2.3vw,23px);color:var(--ink-soft);max-width:760px;margin:28px 0 0;line-height:1.85}
+
+  .intro{background:var(--paper)}
+  .intro .big{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,54px);
+    line-height:1.5;margin:0;max-width:980px}
+  .intro .big em{font-style:normal;color:var(--gold)}
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:72px;
+    border-top:1px solid var(--line);padding-top:48px}
+  .numbers .n{font-family:var(--serif);font-size:clamp(44px,6vw,72px);font-weight:900;line-height:1;color:var(--brown)}
+  .numbers .n small{font-size:.42em;color:var(--gold);font-weight:700}
+  .numbers p{margin:12px 0 0;color:var(--ink-soft);font-size:17px;line-height:1.7}
+  @media(max-width:700px){.numbers{grid-template-columns:1fr;gap:36px}}
+
+  /* ---------- FIVE DOORS ---------- */
+  .doors-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+  .doors{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:64px}
+  .door{position:relative;display:block;border-radius:20px 20px 14px 14px;overflow:hidden;
+    aspect-ratio:3/5.4;text-decoration:none;color:#fff8ec;background:var(--brown);
+    box-shadow:0 18px 44px rgba(44,32,21,.18);
+    transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+  .door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    filter:brightness(.82) saturate(.95);transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s}
+  .door::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s;
+    background:radial-gradient(120% 70% at 50% 0%,var(--glow) 0%,transparent 62%)}
+  .door::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(24,14,6,.9) 0%,rgba(24,14,6,.18) 46%,transparent 68%)}
+  .door .light{position:absolute;z-index:2;top:0;bottom:0;left:0;width:5px;
+    background:linear-gradient(to bottom,var(--glow),transparent 85%);opacity:.85;transition:width .4s,opacity .4s}
+  .door .meta{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:26px 22px}
+  .door .no{font-size:14px;letter-spacing:.3em;font-weight:700;color:#f6dca6}
+  .door .name{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);font-weight:900;line-height:1.25;margin-top:6px}
+  .door .room{font-size:15.5px;color:#f3e7d2;margin-top:4px}
+  .door:hover,.door:focus-visible{transform:translateY(-10px);
+    box-shadow:0 30px 64px rgba(44,32,21,.3),0 0 0 1px var(--glow),0 0 54px var(--glow)}
+  .door:hover img,.door:focus-visible img{transform:scale(1.07);filter:brightness(1.06) saturate(1.08)}
+  .door:hover::before,.door:focus-visible::before{opacity:.55}
+  .door:hover .light{width:10px;opacity:1}
+  @media(max-width:1020px){
+    .doors{grid-template-columns:repeat(2,1fr)}
+    .door{aspect-ratio:4/3.4}
+    .door:last-child{grid-column:1/-1;aspect-ratio:16/8}
+  }
+  @media(max-width:560px){
+    .doors{grid-template-columns:1fr}
+    .door,.door:last-child{aspect-ratio:16/10.5}
+  }
+
+  /* ---------- PARTS ---------- */
+  .parts{background:var(--paper);padding-top:clamp(40px,6vh,70px)}
+  .part{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,6vw,88px);
+    align-items:center;padding:clamp(56px,9vh,110px) 0;border-top:1px solid var(--line)}
+  .part:first-of-type{border-top:none}
+  .part.flip .part-img{order:2}
+  .part-img{position:relative;border-radius:24px;overflow:hidden;
+    box-shadow:0 28px 64px rgba(44,32,21,.22)}
+  .part-img img{width:100%;aspect-ratio:16/10.5;object-fit:cover}
+  .part-img::after{content:"";position:absolute;top:0;bottom:0;left:0;width:6px;background:var(--glow)}
+  .part .no{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold);letter-spacing:.14em}
+  .part h3{font-family:var(--serif);font-size:clamp(38px,4.6vw,58px);font-weight:900;margin:10px 0 0;line-height:1.2}
+  .part .q{font-family:var(--serif);font-size:clamp(21px,2.5vw,27px);font-weight:600;
+    color:var(--brown-2);line-height:1.6;margin:22px 0 0}
+  .part p.body{color:var(--ink-soft);margin:18px 0 0;font-size:18.5px;line-height:1.85}
+  .part ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .part li{border:1px solid var(--line);background:var(--ivory);border-radius:99px;
+    padding:9px 18px;font-size:16px;font-weight:600;color:var(--brown-2)}
+  @media(max-width:880px){
+    .part{grid-template-columns:1fr;gap:30px}
+    .part.flip .part-img{order:0}
+  }
+
+  /* ---------- PART CHAPTERS ---------- */
+  .part-chapters{margin-top:32px;padding-top:24px;border-top:1px dashed rgba(176,125,43,.42)}
+  .part-chapters .pc-label{font-size:13.5px;letter-spacing:.26em;font-weight:700;color:var(--gold);margin:0 0 6px}
+  .part-chapters .pc-item{display:flex;align-items:center;gap:14px;padding:13px 2px;
+    border-bottom:1px solid var(--line);text-decoration:none;transition:padding-left .3s}
+  .part-chapters .pc-item:last-child{border-bottom:none}
+  .part-chapters .pc-title{flex:1;font-family:var(--serif);font-size:18px;font-weight:700;
+    line-height:1.5;color:var(--brown-2);word-break:keep-all;transition:color .3s}
+  .part-chapters .pc-tag{flex:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;
+    color:var(--brown-2);border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:var(--ivory)}
+  .part-chapters .pc-tag--gold{color:#7a4f12;background:rgba(227,169,62,.16);border-color:rgba(176,125,43,.45)}
+  .part-chapters .pc-tag--sea{color:#1f4b47;background:rgba(47,111,106,.1);border-color:rgba(47,111,106,.3)}
+  .part-chapters .pc-go{flex:none;color:var(--gold);font-weight:700;font-size:18px;transition:transform .3s}
+  .part-chapters .pc-item:hover,.part-chapters .pc-item:focus-visible{padding-left:8px}
+  .part-chapters .pc-item:hover .pc-title,.part-chapters .pc-item:focus-visible .pc-title{color:var(--gold)}
+  .part-chapters .pc-item:hover .pc-go,.part-chapters .pc-item:focus-visible .pc-go{transform:translateX(4px)}
+  .part .part-soon{margin:22px 0 0;padding:15px 20px;border:1px dashed rgba(176,125,43,.45);border-radius:14px;
+    font-size:16.5px;color:var(--ink-soft);line-height:1.75;background:var(--ivory)}
+  @media(max-width:560px){.part-chapters .pc-tag{display:none}.part-chapters .pc-title{font-size:17px}}
+
+  /* ---------- HOW TO READ ---------- */
+  .how{background:var(--brown);color:#f7ecd9}
+  .how .eyebrow{color:var(--gold-bright)}
+  .how .lead{color:#e8d7ba}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:72px;
+    border-top:1px solid rgba(246,220,166,.3)}
+  .step{padding:38px 26px 8px 0}
+  .step .s-no{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--gold-bright);line-height:1}
+  .step h4{font-family:var(--serif);font-size:24px;font-weight:700;margin:16px 0 0}
+  .step p{color:#e8d7ba;font-size:16.5px;line-height:1.75;margin:10px 0 0}
+  @media(max-width:1020px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}.step{padding-right:0}}
+
+  /* ---------- SUBSCRIBE ---------- */
+  .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:64px;align-items:stretch}
+  .plan{border-radius:26px;padding:clamp(34px,4.5vw,54px);background:var(--paper);
+    border:1px solid var(--line)}
+  .plan.paid{background:linear-gradient(155deg,#3a2513,#241811 70%);color:#f7ecd9;border:none;
+    box-shadow:0 30px 70px rgba(36,24,17,.35)}
+  .plan .tag{font-size:15px;letter-spacing:.3em;font-weight:700;color:var(--gold)}
+  .plan.paid .tag{color:var(--gold-bright)}
+  .plan h3{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);font-weight:900;margin:14px 0 0;line-height:1.3}
+  .plan ul{list-style:none;margin:30px 0 0;padding:0}
+  .plan li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);
+    font-size:18px;line-height:1.65;align-items:flex-start}
+  .plan.paid li{border-top-color:rgba(246,220,166,.25)}
+  .plan li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;
+    background:var(--gold-bright);margin-top:12px}
+  .plan .note{margin:26px 0 0;color:var(--ink-soft);font-size:16.5px;line-height:1.75}
+  .plan.paid .note{color:#e8d7ba}
+  .plan .btn{margin-top:32px}
+  .btn-dark{background:var(--brown);color:#fff8ec}
+  .btn-dark:hover{background:var(--brown-2)}
+  @media(max-width:880px){.plans{grid-template-columns:1fr}}
+
+  footer{background:var(--brown);color:#e8d7ba;padding:72px 0 calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer .f-title{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:900;color:#fff8ec;margin:0}
+  footer .f-title .eighty{color:var(--gold-bright)}
+  footer p{margin:16px 0 0;font-size:17px;line-height:1.8;max-width:640px}
+  footer .f-meta{margin-top:40px;padding-top:28px;border-top:1px solid rgba(246,220,166,.25);
+    font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+  footer a{color:#f6dca6;text-underline-offset:4px}
+
+  .reveal.in{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+  @keyframes rise{from{opacity:.25;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.in{animation:none}
+    .door,.door img,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <video id="coverVideo" autoplay muted loop playsinline preload="auto"
+         poster="img/hero-poster.webp" aria-label="빛이 드는 집, 다섯 개의 문 가운데 열린 문으로 80세의 내가 60세의 나를 맞이하는 장면">
+    <source src="img/hero-cover.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-inner">
+    <p class="hero-kicker">웹책 · 365일의 기록</p>
+    <h1>슈퍼에이저<span class="eighty">_80</span></h1>
+    <p class="hero-sub">80세를 먼저 정하고,<br />1년 살아본 기록</p>
+    <p class="hero-desc">빛이 드는 집에 다섯 개의 문이 있습니다. 가운데 문이 열리면,
+      80세의 내가 오늘의 나를 맞이합니다. 그 만남을 향해 살아가는 1년을 기록합니다.</p>
+    <div class="hero-row">
+      <div class="counter" role="status" aria-label="여정 카운터">
+        <div class="day">여정 <span id="dayNum">–</span>일째 <small>/ 365일</small></div>
+        <div class="dates">2026년 10월 1일 시작 · 2027년 9월 30일 완성</div>
+        <div class="track"><i id="dayBar"></i></div>
+        <div class="remain" id="dayRemain"></div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#doors">다섯 개의 문 열기 ↓</a>
+        <a class="btn btn-ghost" href="/book/prologue/">프롤로그부터 읽기</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+</header>
+
+<!-- ================= INTRO ================= -->
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow reveal">이 책은</p>
+    <p class="big reveal">나이 들어가는 법이 아니라,<br />
+      <em>80세의 나를 먼저 정하고</em> 오늘을 그쪽으로 맞추는 1년입니다.</p>
+    <p class="lead reveal">먼저 살아보고, 기록하고, 따라 해볼 수 있게 남깁니다.
+      매주 한 장면, 하나의 질문, 그리고 7일 실험. 365일이 지나면
+      80세의 나와 오늘의 내가 얼마나 가까워졌는지, 기록이 말해줄 것입니다.</p>
+    <div class="numbers reveal">
+      <div>
+        <div class="n">365<small>일</small></div>
+        <p>2026년 10월 1일부터 2027년 9월 30일까지, 매일의 여정</p>
+      </div>
+      <div>
+        <div class="n">5<small>개의 문</small></div>
+        <p>뇌 · 몸 · 관계 · 삶과 일 · 의미 — 다섯 부로 여는 집</p>
+      </div>
+      <div>
+        <div class="n">2046<small>년</small></div>
+        <p>80세의 내가 서 있는 해. 프롤로그는 그 만남에서 시작합니다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIVE DOORS ================= -->
+<section id="doors">
+  <div class="wrap">
+    <div class="doors-head reveal">
+      <div>
+        <p class="eyebrow">다섯 개의 문</p>
+        <h2>어느 문부터<br />열어보시겠어요?</h2>
+      </div>
+      <p class="lead" style="margin:0;max-width:420px">문마다 다른 빛이 새어 나옵니다.
+        궁금한 문을 눌러보세요. 그 부의 방으로 안내합니다.</p>
+    </div>
+
+    <nav class="doors" aria-label="다섯 부 입구">
+      <a class="door reveal" href="#part-brain" style="--glow:rgba(127,178,217,.75)">
+        <img src="img/door-brain.webp" alt="바다 보이는 서재에서 책상에 손을 얹고 서 있는 은발의 여성" loading="lazy" />
+        <span class="light"></span>
+        <span class="meta"><span class="no">첫째 문</span>
+          <span class="name" style="display:block">뇌</span>
+          <span class="room" style="display:block">서재 — 배우는 방</span></span>
+      </a>
+      <a class="door reveal" href="#part-body" style="--glow:rgba(232,163,61,.8)">
+        <img src="img/door-body.webp" alt="아침 햇살 드는 거실에서 스트레칭하는 활기찬 은발의 여성" loading="lazy" />
+        <span class="light"></span>
+        <span class="meta"><span class="no">둘째 문</span>
+          <span class="name" style="display:block">몸</span>
+          <span class="room" style="display:block">아침 운동 공간</span></span>
+      </a>
+      <a class="door reveal" href="#part-relationship" style="--glow:rgba(255,205,110,.85)">
+        <img src="img/door-relation.webp" alt="식탁에 둘러앉아 웃으며 건배하는 세련된 한국인 친구들" loading="lazy" />
+        <span class="light"></span>
+        <span class="meta"><span class="no">셋째 문</span>
+          <span class="name" style="display:block">관계</span>
+          <span class="room" style="display:block">식탁 — 함께하는 방</span></span>
+      </a>
+      <a class="door reveal" href="#part-work" style="--glow:rgba(140,199,150,.8)">
+        <img src="img/door-work.webp" alt="바다 보이는 작업실에서 컴퓨터로 일하는 은발의 여성" loading="lazy" />
+        <span class="light"></span>
+        <span class="meta"><span class="no">넷째 문</span>
+          <span class="name" style="display:block">삶과 일</span>
+          <span class="room" style="display:block">작업실 — 만드는 방</span></span>
+      </a>
+      <a class="door reveal" href="#part-meaning" style="--glow:rgba(232,160,180,.8)">
+        <img src="img/door-meaning.webp" alt="창가 의자에 앉아 바다를 바라보며 생각에 잠긴 우아한 여성" loading="lazy" />
+        <span class="light"></span>
+        <span class="meta"><span class="no">다섯째 문</span>
+          <span class="name" style="display:block">의미</span>
+          <span class="room" style="display:block">창가 의자 — 머무는 방</span></span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= PARTS ================= -->
+<section class="parts">
+  <div class="wrap">
+
+    <article class="part reveal" id="part-brain" style="--glow:#7fb2d9">
+      <div class="part-img"><img src="img/door-brain.webp" alt="책장 가득한 서재, 창밖으로 바다가 보이는 방" loading="lazy" /></div>
+      <div>
+        <div class="no">첫째 문 · 서재</div>
+        <h3>뇌</h3>
+        <p class="q">“80세에도 새로운 것을<br />배울 수 있을까?”</p>
+        <p class="body">AI를 배우고, 글을 쓰고, 매일 조금씩 머리를 쓰는 기록입니다.
+          슈퍼에이저의 뇌는 타고나는 것이 아니라, 쓰는 만큼 단련된다는 것을
+          1년의 기록으로 확인합니다.</p>
+        <ul><li>배움의 기록</li><li>AI와 함께 일하기</li><li>기억을 지키는 습관</li></ul>
+
+        <div class="part-chapters">
+          <p class="pc-label">이 문에서 읽을 수 있는 장</p>
+          <a class="pc-item" href="/book/part1-wakamiya/">
+            <span class="pc-title">60세에 컴퓨터를 배우고 81세에 앱을 만든 여자</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+          <a class="pc-item" href="/book/part1-martha/">
+            <span class="pc-title">마사 스튜어트의 책과 나의 앱 사이에 있는 것</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="part flip reveal" id="part-body" style="--glow:#e8a33d">
+      <div class="part-img"><img src="img/door-body.webp" alt="아침 빛이 드는 공간에서 몸을 펴는 여성" loading="lazy" /></div>
+      <div>
+        <div class="no">둘째 문 · 아침 운동 공간</div>
+        <h3>몸</h3>
+        <p class="q">“하루를 버틸 체력과 근력은<br />어떻게 다시 만들까?”</p>
+        <p class="body">무리하지 않되, 매일 움직입니다. 10분 운동부터 근력 운동까지,
+          어깨와 목을 조심하면서도 강해지는 과정을 있는 그대로 남깁니다.</p>
+        <ul><li>매일 10분 운동</li><li>근력 키우기</li><li>식단과 수면</li></ul>
+
+        <div class="part-chapters">
+          <p class="pc-label">이 문에서 읽을 수 있는 장</p>
+          <a class="pc-item" href="/book/part2-fasting/">
+            <span class="pc-title">일주일, 숫자는 거의 그대로였습니다</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="part reveal" id="part-relationship" style="--glow:#e3a93e">
+      <div class="part-img"><img src="img/door-relation.webp" alt="따뜻한 식탁에 둘러앉은 친구들의 웃음" loading="lazy" /></div>
+      <div>
+        <div class="no">셋째 문 · 식탁</div>
+        <h3>관계</h3>
+        <p class="q">“소홀했던 사람들과,<br />어떻게 다시 가까워질까?”</p>
+        <p class="body">관계도 근육처럼 꾸준히 단련해야 합니다. 한 달에 한 번 직접 만나고,
+          생일과 애경사를 진심으로 챙기며, 함께하는 시간을 소중히 쌓아갑니다.</p>
+        <ul><li>한 달에 한 번 만남</li><li>생일·애경사 챙기기</li><li>함께하는 여행</li></ul>
+
+        <div class="part-chapters">
+          <p class="pc-label">이 문에서 읽을 수 있는 장</p>
+          <a class="pc-item" href="/book/part3-jeju/">
+            <span class="pc-title">사람을 채우는 일, 나를 채우는 일</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+          <a class="pc-item" href="/book/part3-relation/">
+            <span class="pc-title">관계의 양과 질 점검표</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+          <a class="pc-item" href="/book/part3-seven/">
+            <span class="pc-title">일곱 명이면 충분합니다</span>
+            <span class="pc-tag">다듬는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="part flip reveal" id="part-work" style="--glow:#8cc796">
+      <div class="part-img"><img src="img/door-work.webp" alt="작업실에서 화면을 보며 일하는 여성" loading="lazy" /></div>
+      <div>
+        <div class="no">넷째 문 · 작업실</div>
+        <h3>삶과 일</h3>
+        <p class="q">“60세의 일은<br />80세까지 어떻게 이어질까?”</p>
+        <p class="body">콘텐츠를 만들고, 동네 가게의 홈페이지를 선물하며, 일을 삶으로
+          이어가는 기록입니다. 나이가 들어도 쓸모 있는 사람으로 남는 법을 실험합니다.</p>
+        <ul><li>콘텐츠 제작</li><li>동네 가게 살리기</li><li>일하는 방식의 변화</li></ul>
+
+        <div class="part-chapters">
+          <p class="pc-label">이 문에서 읽을 수 있는 장</p>
+          <a class="pc-item" href="/book/part4-ai-app/">
+            <span class="pc-title">AI로 앱을 만들고 150만 원을 지킨 날</span>
+            <span class="pc-tag pc-tag--sea">쓰는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+          <a class="pc-item" href="/book/part4-ongiweb/">
+            <span class="pc-title">온기웹의 시작 — 사랑하는 사람에게 해줄 수 있는 것</span>
+            <span class="pc-tag pc-tag--sea">쓰는 중</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+          <a class="pc-item" href="/book/part4-music/">
+            <span class="pc-title">음치에 박치인 내가, 노래를 만듭니다</span>
+            <span class="pc-tag pc-tag--gold">견본 완성</span>
+            <span class="pc-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="part reveal" id="part-meaning" style="--glow:#e8a0b4">
+      <div class="part-img"><img src="img/door-meaning.webp" alt="창가에 앉아 바다와 빛을 바라보는 시간" loading="lazy" /></div>
+      <div>
+        <div class="no">다섯째 문 · 창가 의자</div>
+        <h3>의미</h3>
+        <p class="q">“무엇을 위해,<br />어떻게 살 것인가?”</p>
+        <p class="body">노래와 영상, 그리고 조용한 성찰의 시간. 80세의 나를 만나러 가는 길에서
+          발견한 삶의 의미를 한 장씩 적어갑니다.</p>
+        <ul><li>북극성 음악</li><li>성찰의 기록</li><li>80세의 나에게</li></ul>
+
+        <div class="part-chapters">
+          <p class="pc-label">이 문에서 읽을 수 있는 장</p>
+          <p class="part-soon">이 문의 장들은 아직 준비 중입니다. 첫 장이 완성되는 대로 이 자리에 놓입니다.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= HOW TO READ ================= -->
+<section class="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">읽는 법</p>
+    <h2 class="reveal">한 장은 이렇게<br />열립니다</h2>
+    <p class="lead reveal">읽고 끝나는 책이 아닙니다. 장마다 독자가 직접 해볼 수 있는
+      7일 실험이 들어 있어, 읽는 사람의 1년도 함께 움직입니다.</p>
+    <div class="steps reveal">
+      <div class="step"><div class="s-no">1</div><h4>장면</h4>
+        <p>그 주의 한 장면에서 시작합니다. 사진과 노래, 영상이 함께합니다.</p></div>
+      <div class="step"><div class="s-no">2</div><h4>질문</h4>
+        <p>장면이 던지는 질문 하나. 80세의 나라면 어떻게 답할까요?</p></div>
+      <div class="step"><div class="s-no">3</div><h4>나의 기록</h4>
+        <p>먼저 살아본 기록과 근거를 솔직하게 남깁니다.</p></div>
+      <div class="step"><div class="s-no">4</div><h4>7일 실험</h4>
+        <p>독자도 일주일만 따라 해볼 수 있는 작은 실험을 제안합니다.</p></div>
+      <div class="step"><div class="s-no">5</div><h4>변화 기록</h4>
+        <p>일주일 뒤, 무엇이 달라졌는지 적고 다음 장으로 넘어갑니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUBSCRIBE ================= -->
+<section id="subscribe">
+  <div class="wrap">
+    <p class="eyebrow reveal">함께 읽는 법</p>
+    <h2 class="reveal">무료로 시작하고,<br />깊어지면 구독으로</h2>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="tag">무료</div>
+        <h3>대문은 누구에게나<br />열려 있습니다</h3>
+        <ul>
+          <li>프롤로그 「인생 2막」 — 2046년, 80세의 나를 만나는 장면</li>
+          <li>매달 한 장, 다섯 문 중 한 방을 열어 보여드립니다</li>
+          <li>여정 카운터로 365일의 진행을 함께 봅니다</li>
+        </ul>
+        <a class="btn btn-dark" href="/book/prologue/">프롤로그 읽기 →</a>
+      </div>
+      <div class="plan paid reveal">
+        <div class="tag">구독</div>
+        <h3>1년을 함께<br />살아가는 동행</h3>
+        <ul>
+          <li>주간 기록 — 매주 새 장이 열립니다</li>
+          <li>7일 실험 — 따라 하고, 변화까지 기록합니다</li>
+          <li>기록실 — 지난 장과 노래·영상을 언제든 다시 봅니다</li>
+          <li>월 모임 — 한 달에 한 번, 함께 돌아보는 시간</li>
+        </ul>
+        <p class="note">정기 구독과 멤버십 입장 코드는 순차적으로 열립니다.
+          그전까지는 프롤로그와 공개 장부터 천천히 읽어보세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="f-title">슈퍼에이저<span class="eighty">_80</span></p>
+    <p>80세의 내가 오늘의 나를 맞이하는 집.
+      2026년 10월 1일에 문을 열어, 365일 동안 한 장씩 채워갑니다.</p>
+    <div class="f-meta">
+      <span>여정 <span id="footDay">–</span>일째 / 365일</span>
+      <a href="#doors">다섯 개의 문</a>
+      <a href="/book/prologue/">웹책 본문</a>
+      <a href="/">대표 홈페이지</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- 여정 카운터: 2026-10-01 = 1일째, 365일 자동 계산 ----
+  var start = new Date(2026, 9, 1);           // 2026-10-01 (로컬 자정)
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var day = Math.floor((today - start) / 86400000) + 1;
+  var clamped = Math.max(1, Math.min(365, day));
+  document.getElementById('dayNum').textContent = clamped;
+  document.getElementById('footDay').textContent = clamped;
+  var remain = document.getElementById('dayRemain');
+  if (day < 1) remain.textContent = '여정 시작까지 ' + (1 - day) + '일 남았습니다';
+  else if (day > 365) remain.textContent = '365일의 여정이 완성되었습니다';
+  else remain.textContent = '완성까지 ' + (365 - clamped) + '일 남았습니다 · ' +
+    Math.round(clamped / 365 * 100) + '% 지났습니다';
+  requestAnimationFrame(function(){
+    document.getElementById('dayBar').style.width = (clamped / 365 * 100) + '%';
+  });
+
+  // ---- 움직임 줄이기 설정이면 영상 정지 ----
+  var video = document.getElementById('coverVideo');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay'); video.pause();
+  } else {
+    var p = video.play(); if (p && p.catch) p.catch(function(){});
+  }
+
+  // ---- 스크롤 등장 ----
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -2,8 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /green-kihoek/receipt/
 Disallow: /receipt/
-Disallow: /book/part
+Allow: /book/$
+Allow: /book/index.html
+Allow: /book/img/
 Allow: /book/prologue/
+Disallow: /book/part
 Disallow: /dreambook/
 Disallow: /ai-product-studio/
 Disallow: /woori-group/
