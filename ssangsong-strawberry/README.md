@@ -2,7 +2,7 @@
 
 경기도 남양주시 조안면 북한강로 585 (송촌리 98-4), 쌍송 무농약 딸기체험농장(대표 이향교)의 홈페이지입니다.
 
-- 주소: https://ssangsong-farm.pages.dev/
+- 주소: https://ssangsong.kr/
 - 구성: `index.html` + `assets/css/style.css` + `assets/js/main.js` (정적 페이지, GitHub Pages)
 - 체험: 12월~6월, 하루 두 번(오전 11시·오후 2시), 그 외 시간은 전화 예약
 - 요금(1월 기준): 어린이·성인 18,000원 / 24개월~7세 15,000원 / 24개월 미만 무료
@@ -40,5 +40,5 @@
 ## 2026-12-21 수정
 
 - 사업자등록증상 도로명 주소(`경기도 남양주시 조안면 북한강로 585`)를 앞에 두고 지번 `(송촌리 98-4)`를 괄호로 병기 — 화면·검색설명·JSON-LD·llms.txt·OG 그림
-- 대표 주소를 `https://ssangsong-farm.pages.dev/`로 통일 (canonical·og·JSON-LD·sitemap·robots·llms)
+- 대표 주소를 새 도메인 `https://ssangsong.kr/`(가비아)으로 전환 (canonical·og·JSON-LD·sitemap·robots·llms)
 - 옛 홈페이지 메인 배너 아이 사진(`girl-berry.webp`) 삭제 — 사장님 확인 결과 손녀가 아니어서 사이트에서 뺌

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ssangsong-farm.pages.dev/sitemap.xml
+Sitemap: https://ssangsong.kr/sitemap.xml
