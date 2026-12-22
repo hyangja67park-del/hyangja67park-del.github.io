@@ -1,6 +1,6 @@
 # 웹책 편집용 마크다운 원고 (`book/manuscripts/`)
 
-《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 10개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
+《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 11개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
 **표준 5단 구조**로 정리한 마크다운 원고입니다. 웹페이지(`book/<챕터>/index.html`)의 본문·사진·영상·출처를 그대로 옮겼습니다.
 
 | 파일 | 챕터 | 라이브 |
@@ -12,6 +12,7 @@
 | `04-part3-jeju.md` | 3부 관계 · 사람을 채우는 일, 나를 채우는 일 | https://superagers80.com/book/part3-jeju/ |
 | `05-part3-relation.md` | 3부 관계 · 관계의 양과 질 점검표 | https://superagers80.com/book/part3-relation/ |
 | `06-part3-seven.md` | 3부 관계 · 일곱 명이면 충분합니다 | https://superagers80.com/book/part3-seven/ |
+| `10-part3-mother.md` | 3부 관계 · 마지막 인사, 가장 오래된 관계 (어머님 편) | https://superagers80.com/book/part3-mother/ |
 | `07-part4-ai-app.md` | 4부 삶과 일 · AI로 앱을 만들고 150만 원을 지킨 날 | https://superagers80.com/book/part4-ai-app/ |
 | `08-part4-music.md` | 4부 삶과 일 · 음치에 박치인 내가, 노래를 만듭니다 | https://superagers80.com/book/part4-music/ |
 | `09-part4-ongiweb.md` | 4부 삶과 일 · 온기웹의 시작 | https://superagers80.com/book/part4-ongiweb/ |

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   3부 관계 · 어머님 편 — 「마지막 인사, 가장 오래된 관계」
+   이 장에서만 쓰는 사진·목록 상자들. 공통 껍데기(book.css)는 건드리지 않습니다.
+   ========================================================================== */
+
+/* ── 표지 여백 ────────────────────────────────────────────────────────── */
+.sheet.cover {
+  padding-top: clamp(16px, 3vw, 30px);
+  padding-bottom: clamp(20px, 3vw, 34px);
+}
+.cover .cover-star { margin-bottom: 12px; }
+.cover .cover-title { margin-bottom: 12px; }
+.cover .cover-sub { margin-bottom: 18px; }
+.cover .cover-rule { margin-bottom: 18px; }
+.cover .cover-meta { margin: 16px 0 22px; }
+
+/* ── 세로 사진 한 장 ─────────────────────────────────────────────────── */
+.m-fig {
+  margin: 1.7em auto 1.9em;
+  width: min(100%, 17.5rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+}
+.m-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--night-2);
+}
+.m-fig figcaption {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  font-size: .72em;
+  line-height: 1.65;
+  color: var(--ivory-52);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ── 7일 실험 제안 목록 ───────────────────────────────────────────────── */
+.m-list {
+  list-style: none;
+  margin: 1.2em 0 1.6em;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.m-list li {
+  position: relative;
+  padding: 12px 16px 12px 34px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .025);
+  font-size: .9em;
+  line-height: 1.8;
+  color: var(--ivory-88);
+  word-break: keep-all;
+}
+.m-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font-size: .72em;
+  line-height: 2.3;
+  color: var(--gold);
+}
+
+/* ── 작은 안내 ────────────────────────────────────────────────────────── */
+.m-note {
+  margin: 1.4em 0 0;
+  font-size: .76em;
+  line-height: 1.85;
+  color: var(--ivory-52);
+}
+
+@media (max-width: 560px) {
+  .m-fig { width: min(100%, 15rem); }
+  .cover .cover-statement { line-height: 1.85; }
+  .cover .cover-meta { margin: 12px 0 18px; }
+  .m-list li { font-size: .86em; padding: 11px 14px 11px 32px; }
+}

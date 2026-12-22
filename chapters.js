@@ -90,6 +90,12 @@ window.SUPERAGER_BOOK = {
           status: "다듬는 중",
           url: "./book/part3-relation/",
           note: "내 삶에 지원을 제공하는 원천 · 일곱 영역 점검, 내 점검표 인쇄·PDF, 강의용 빈 양식"
+        },
+        {
+          title: "마지막 인사, 가장 오래된 관계",
+          status: "다듬는 중",
+          url: "./book/part3-mother/",
+          note: "어머님 · 2026년 12월 1일~3일 삼천포에서 국립산청호국원까지 · 빈칸 채우는 중"
         }
       ]
     },
