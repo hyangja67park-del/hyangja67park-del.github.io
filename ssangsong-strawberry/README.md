@@ -42,3 +42,8 @@
 - 사업자등록증상 도로명 주소(`경기도 남양주시 조안면 북한강로 585`)를 앞에 두고 지번 `(송촌리 98-4)`를 괄호로 병기 — 화면·검색설명·JSON-LD·llms.txt·OG 그림
 - 대표 주소를 새 도메인 `https://ssangsong.kr/`(가비아)으로 전환 (canonical·og·JSON-LD·sitemap·robots·llms)
 - 옛 홈페이지 메인 배너 아이 사진(`girl-berry.webp`) 삭제 — 사장님 확인 결과 손녀가 아니어서 사이트에서 뺌
+
+## 2026-12-22 수정
+
+- 파비콘 추가: 루트 `favicon.ico`(16·32·48 멀티), `favicon-48x48.png`·`favicon-96x96.png`·`favicon-192x192.png`, `apple-touch-icon.png`(180×180) — `assets/img/favicon.svg` 원본을 그대로 변환
+- 네이버 서치어드바이저 소유확인 파일 `naver9c446828ceb78fcbb1fe8ca53a729c6e.html`을 사이트 루트에 포함
