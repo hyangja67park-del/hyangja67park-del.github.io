@@ -40,6 +40,39 @@
   word-break: keep-all;
 }
 
+/* ── 가로 사진 한 장 ─────────────────────────────────────────────────── */
+.m-fig--wide {
+  width: min(100%, 36rem);
+}
+.m-fig--wide img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ── 짧은 영상 ───────────────────────────────────────────────────────── */
+.m-video {
+  margin: 1.7em auto 1.9em;
+  width: min(100%, 36rem);
+}
+.m-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+}
+.m-video figcaption {
+  padding: 10px 14px 0;
+  font-size: .72em;
+  line-height: 1.65;
+  color: var(--ivory-52);
+  text-align: center;
+  word-break: keep-all;
+}
+
 /* ── 7일 실험 제안 목록 ───────────────────────────────────────────────── */
 .m-list {
   list-style: none;
