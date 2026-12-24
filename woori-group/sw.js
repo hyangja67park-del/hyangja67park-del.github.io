@@ -10,7 +10,7 @@
    · 내용을 크게 고쳐 배포할 때는 아래 VERSION 날짜만 바꾸면 옛 캐시가 지워집니다.
    ========================================================================== */
 
-const VERSION = 'woori-group-2026-12-17-3';
+const VERSION = 'woori-group-2026-12-24-1';
 const CACHE_NAME = VERSION;
 const SCOPE_PATH = '/woori-group/';
 

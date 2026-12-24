@@ -1340,6 +1340,66 @@
   }
   .edu7-note b{color:var(--gold-light);font-weight:600}
 
+  /* ============ 서울프라자 메인데이 (2027년 1월) ============ */
+  .md{
+    border:1px solid rgba(232,93,26,.46);border-radius:16px;
+    background:linear-gradient(160deg,rgba(232,93,26,.14),rgba(255,255,255,.045) 46%);
+    padding:16px 16px 18px;margin:0 0 22px;min-width:0;
+  }
+  @media (min-width:760px){.md{padding:22px 24px 24px}}
+  .md-hd{display:grid;gap:12px}
+  @media (min-width:820px){.md-hd{grid-template-columns:minmax(0,1fr) 264px;gap:18px;align-items:start}}
+  .md-hd-tx > span{display:block;font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold-light);text-transform:uppercase}
+  .md-hd-tx h3{font-family:var(--serif);font-size:clamp(19px,3.6vw,25px);font-weight:600;letter-spacing:-.02em;line-height:1.35;color:#fff;margin-top:5px;word-break:keep-all}
+  .md-sub{margin-top:5px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);word-break:keep-all}
+  .md-open{border:1px solid rgba(232,93,26,.5);border-radius:13px;background:rgba(232,93,26,.16);padding:12px 14px;min-width:0}
+  .md-open span{display:block;font-size:9.5px;letter-spacing:.15em;font-weight:700;color:var(--gold-light);text-transform:uppercase}
+  .md-open b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;color:#fff;margin-top:4px;line-height:1.45}
+  .md-open em{display:block;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.66);margin-top:3px;line-height:1.6}
+  .md-facts{display:grid;gap:8px;margin:14px 0 0}
+  @media (min-width:760px){.md-facts{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .md-facts > div{border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 13px;background:rgba(255,255,255,.04);min-width:0}
+  .md-facts span{display:block;font-size:9.5px;letter-spacing:.14em;font-weight:700;color:var(--gold-light);text-transform:uppercase}
+  .md-facts b{display:block;font-size:13px;font-weight:600;color:#fff;margin-top:4px;line-height:1.5;word-break:keep-all}
+  .md-facts em{display:block;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.6);margin-top:2px;line-height:1.6;word-break:keep-all}
+  .md-sh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 8px;font-family:var(--serif);font-size:14.5px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .md-sh > span{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;font-weight:700;color:var(--gold-light);text-transform:uppercase}
+  .md-sh > i{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.46);margin-left:auto}
+  .md-list li{display:grid;gap:7px 14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);min-width:0}
+  @media (min-width:760px){.md-list li{grid-template-columns:136px 150px minmax(0,1fr);align-items:start;gap:14px}}
+  .md-list li:first-child{border-top:0;padding-top:4px}
+  .md-when{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+  .md-when b{font-family:var(--serif);font-size:13.5px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .md-when i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold-light);letter-spacing:.02em}
+  .md-who{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+  .md-who span{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:1px 7px;flex:none}
+  .md-who b{font-size:13px;font-weight:600;color:#fff}
+  .md-lect{display:grid;gap:5px;min-width:0}
+  .md-lect p{font-size:12px;line-height:1.6;color:rgba(255,255,255,.86);word-break:keep-all}
+  .md-lect p span{display:inline-block;font-size:10px;font-weight:700;color:var(--gold-light);margin-right:6px}
+  .md-lect p.is-both span{color:#0B2A20;background:rgba(185,227,213,.92);border-radius:999px;padding:1px 8px}
+  .md-invite{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.14);font-family:var(--serif);font-size:12.5px;color:var(--gold-light);text-align:center;line-height:1.6;word-break:keep-all}
+  .md-gallery{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);max-width:420px}
+  @media (min-width:560px){.md-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px;gap:14px}}
+  .md-shot{
+    position:relative;display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;
+    border:1px solid rgba(255,255,255,.18);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.05);
+    line-height:0;transition:transform .2s ease,border-color .2s,box-shadow .2s;
+  }
+  .md-shot:hover{transform:translateY(-2px);border-color:rgba(232,93,26,.7);box-shadow:var(--shadow-m)}
+  .md-shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .md-shot img{display:block;width:100%;height:auto}
+  .md-shot .md-zoom{
+    position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.6;color:#fff;
+    background:rgba(8,39,29,.76);border-radius:999px;padding:3px 9px;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .md-shot .md-cap{display:block;padding:9px 11px 11px;line-height:1.5;border-top:1px solid rgba(255,255,255,.12);background:rgba(8,39,29,.35)}
+  .md-shot .md-cap b{display:block;font-size:12px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .md-shot .md-cap em{display:block;font-style:normal;font-size:10.5px;color:rgba(255,255,255,.58);margin-top:2px;line-height:1.55;word-break:keep-all}
+  #mdLb .lb-fig.is-zoom img{width:auto;max-width:none;max-height:none}
+
   /* ============ footer ============ */
   .foot{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:clamp(34px,6vw,50px) 0 calc(30px + env(safe-area-inset-bottom))}
   .foot-in{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:flex-start}
@@ -1554,7 +1614,7 @@
           <span class="n" aria-hidden="true">2</span>
           <div class="t">
             <b>오늘 · 내 달 일정 확인하기</b>
-            <em><a href="#calendar">2027 연간 일정</a>에서 스폰서미팅·포커스데이·해외 일정을 봅니다.</em>
+            <em><a href="#calendar">2027 연간 일정</a>에서 금요미팅·스폰서미팅·해외 일정을 봅니다.</em>
           </div>
         </div>
         <div class="step">
@@ -1827,7 +1887,7 @@
         <div class="duo reveal" style="margin-top:14px">
           <div class="mini">
             <div class="mini-top"><b>1년 연간 행사 캘린더</b><span class="chip chip-got">연결됨</span></div>
-            <p>2027년 우리그룹 연간 일정을 그대로 옮겼습니다. 매주 금 스폰서미팅, 매월 포커스데이, 해외 3대 일정까지 한 표에 있습니다.</p>
+            <p>2027년 우리그룹 연간 일정을 그대로 옮겼습니다. <b>2월부터</b> 매주 금 금요미팅, 매월 스폰서미팅, 해외 3대 일정까지 한 표에 있습니다.</p>
             <a href="#calendar">2027 일정표 보기 ↓</a>
           </div>
           <div class="mini">
@@ -2739,23 +2799,108 @@
         <p class="kicker">System 07</p>
         <h2 id="h-cal">2027년 우리그룹 연간 일정</h2>
         <p class="lede">
-          받은 <b>「2027년 우리그룹 연간 일정」</b>을 그대로 옮겼습니다. 매주 금요일 스폰서미팅,
-          매월 포커스데이, 그리고 <b>1월부터 12월까지 세미나 일정</b>을 먼저 보세요.
+          받은 <b>「2027년 우리그룹 연간 일정」</b>을 그대로 옮겼습니다. <b>2027년 2월부터</b> 매주 금요일
+          <b>금요미팅</b>(20:30 · 1강만 진행 · 50분 성장톡), 매월 첫째 주 토요일 <b>스폰서미팅</b>(포커스데이 개편),
+          그리고 <b>1월부터 12월까지 세미나 일정</b>을 먼저 보세요.
           <b>1·4·8·11월은 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달은 <b>줌</b>입니다.
-          해외여행과 국내 워크샵, <b>2027년 교육과정 7개</b>도 이 자리에 모았습니다.
+          해외여행과 국내 워크샵, <b>2027년 교육과정 7개</b>, <b>서울프라자 메인데이 1월 일정</b>도 이 자리에 모았습니다.
         </p>
       </div>
+
+      <!-- 서울프라자 메인데이 1월 강의 일정 & 운영 안내 -->
+      <section class="md reveal" id="mainday" aria-labelledby="md-h">
+        <div class="md-hd">
+          <div class="md-hd-tx">
+            <span>2027 Main Day · January</span>
+            <h3 id="md-h">2027년 우리그룹 서울프라자 메인데이</h3>
+            <p class="md-sub">1월 강의 일정 &amp; 운영 안내 · 수도권 비즈니스 활성화 &amp; 대면 미팅의 열기</p>
+          </div>
+          <div class="md-open">
+            <span>First Open</span>
+            <b>2027년 1월 8일 (금) 오후 2시</b>
+            <em>매주 금요일 오후 2시 · 서울프라자 1층 소강의장</em>
+          </div>
+        </div>
+
+        <div class="md-facts">
+          <div>
+            <span>일시</span>
+            <b>매주 금요일 오후 2:00 (약 1시간 10분~30분)</b>
+            <em>* 오전 11시 지사 주관 교육 연계로 하루 일정 극대화</em>
+          </div>
+          <div>
+            <span>장소</span>
+            <b>서울프라자 1층 소강의장 (드림스퀘어)</b>
+          </div>
+          <div>
+            <span>방식</span>
+            <b>1일 1강사 체제</b>
+            <em>초보자 참석 여부에 따른 유연한 맞춤 진행 (강의 1안 / 강의 2안)</em>
+          </div>
+        </div>
+
+        <h4 class="md-sh"><span>January</span>1월 강사 &amp; 강의 일정</h4>
+        <ol class="md-list">
+          <li>
+            <div class="md-when"><b>1월 8일 (금)</b><i>14:00</i></div>
+            <div class="md-who"><span>강사</span><b>이성구 로얄오너</b></div>
+            <div class="md-lect">
+              <p><span>강의 1안 (초보자 참석)</span>사업설명 + 53235</p>
+              <p><span>강의 2안 (기존 사업자)</span>53235 풀버전</p>
+            </div>
+          </li>
+          <li>
+            <div class="md-when"><b>1월 15일 (금)</b><i>14:00</i></div>
+            <div class="md-who"><span>강사</span><b>기영희 로얄오너</b></div>
+            <div class="md-lect">
+              <p class="is-both"><span>강의 1·2안 공통</span>마마르떼 활용과 3만플랜</p>
+            </div>
+          </li>
+          <li>
+            <div class="md-when"><b>1월 22일 (금)</b><i>14:00</i></div>
+            <div class="md-who"><span>강사</span><b>정은영 자이언트</b></div>
+            <div class="md-lect">
+              <p><span>강의 1안 (초보자 참석)</span>사업설명</p>
+              <p><span>강의 2안 (기존 사업자)</span>1인 기업가의 자세</p>
+            </div>
+          </li>
+          <li>
+            <div class="md-when"><b>1월 29일 (금)</b><i>14:00</i></div>
+            <div class="md-who"><span>강사</span><b>이미선 자이언트</b></div>
+            <div class="md-lect">
+              <p><span>강의 1안 (초보자 참석)</span>STP (3만 정기구독) + 비교실험</p>
+              <p><span>강의 2안 (기존 사업자)</span>네트워크사업의 비전</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="md-invite">수도권 리더와 사업자 여러분의 많은 관심과 적극적인 초대를 바랍니다!</p>
+
+        <h4 class="md-sh"><span>Poster</span>포스터 원본 <i>누르면 크게 보기</i></h4>
+        <div class="md-gallery">
+          <button class="md-shot" type="button" data-md="0" aria-label="2027년 우리그룹 서울프라자 메인데이 1월 강의 일정 & 운영 안내 포스터 크게 보기">
+            <img src="assets/mainday-2027-01-schedule.jpg" alt="2027년 우리그룹 서울프라자 메인데이 1월 강의 일정 & 운영 안내 포스터 — 1월 8일 이성구 로얄오너부터 1월 29일 이미선 자이언트까지" width="864" height="1152" loading="lazy" decoding="async">
+            <span class="md-zoom">🔍 크게 보기</span>
+            <span class="md-cap"><b>일정 &amp; 운영 안내 포스터</b><em>1월 강사 &amp; 강의 일정 · 운영 안내</em></span>
+          </button>
+          <button class="md-shot" type="button" data-md="1" aria-label="서울프라자 우리그룹 메인데이 대표 타이틀 포스터 크게 보기">
+            <img src="assets/mainday-2027-01-title.jpg" alt="서울프라자 우리그룹 메인데이 대표 타이틀 포스터 — 2027년 1월 시작, 새로운 도약 현장의 열기로 시작합니다" width="1536" height="2048" loading="lazy" decoding="async">
+            <span class="md-zoom">🔍 크게 보기</span>
+            <span class="md-cap"><b>대표 타이틀 포스터</b><em>2027년 1월 시작 · 첫 오픈 2027. 01. 08 (금)</em></span>
+          </button>
+        </div>
+      </section>
 
       <div class="stand reveal">
         <div>
           <span>Every Friday</span>
-          <b>스폰서미팅 · 19:30~21:00</b>
-          <em>매주 금요일 줌 (사정상 바뀔 수 있음)</em>
+          <b>금요미팅 · 20:30 · 1강만 진행</b>
+          <em>2027년 2월부터 · 1강 50분 성장톡 · 매주 금요일 줌 (사정상 바뀔 수 있음)</em>
         </div>
         <div>
           <span>Every Month</span>
-          <b>포커스데이 · 1시~4시</b>
-          <em>매월 첫째 주 토요일 · 교육위원회 미팅 4시10분~5시 · 2월은 설 연휴로 2/13(토)</em>
+          <b>스폰서미팅 · 1시~4시</b>
+          <em>2027년 2월부터 · 매월 첫째 주 토요일 · 교육위원회 미팅 4시10분~5시 · 2월은 설 연휴로 2/13(토)</em>
         </div>
         <div>
           <span>Overseas 3</span>
@@ -2767,7 +2912,7 @@
       <div class="filters reveal" role="group" aria-label="일정 분류 필터">
         <button type="button" data-filter="all" aria-pressed="true">전체</button>
         <button type="button" data-filter="seminar" aria-pressed="false">세미나·행사</button>
-        <button type="button" data-filter="focus" aria-pressed="false">포커스데이</button>
+        <button type="button" data-filter="focus" aria-pressed="false">스폰서미팅</button>
         <button type="button" data-filter="overseas" aria-pressed="false">해외</button>
         <button type="button" data-filter="edu" aria-pressed="false">교육·아카데미</button>
       </div>
@@ -2965,8 +3110,8 @@
             </li>
             <li class="ev" data-cat="focus">
               <span class="ev-d"><b>2/13</b><i>토</i></span>
-              <span class="ev-b"><b>포커스데이</b><em>1시~4시 · 교육위원회 미팅 대면 4시10분~5시 · 교육일정 토의·개선</em><span class="co">확정 — 설 연휴로 한 주 늦춰 2/13(토)</span></span>
-              <span class="ev-tags"><span class="ev-tag t-focus">포커스데이</span></span>
+              <span class="ev-b"><b>스폰서미팅</b><em>1시~4시 · 교육위원회 미팅 대면 4시10분~5시 · 교육일정 토의·개선</em><span class="co">2027년 2월부터 포커스데이 → 스폰서미팅 · 설 연휴로 한 주 늦춰 2/13(토) 확정</span></span>
+              <span class="ev-tags"><span class="ev-tag t-focus">스폰서미팅</span></span>
             </li>
             <li class="ev" data-cat="seminar">
               <span class="ev-d"><b>2/20</b><i>토</i></span>
@@ -3104,7 +3249,7 @@
             <li class="ev" data-cat="focus">
               <span class="ev-d"><b>10/2</b><i>토</i></span>
               <span class="ev-b"><b>교육위원회 미팅 · 팀장미팅</b><em>4시10분~5시 · 2027년 업무분장 개선 · 팀장미팅 일요일 오후 9시 조직개편</em></span>
-              <span class="ev-tags"><span class="ev-tag t-focus">포커스데이</span></span>
+              <span class="ev-tags"><span class="ev-tag t-focus">스폰서미팅</span></span>
             </li>
             <li class="ev mine" data-cat="edu">
               <span class="ev-d"><b>10/7</b><i>목</i></span>
@@ -3155,7 +3300,9 @@
       <p class="cal-note reveal">
         세미나는 <b>1·4·8·11월이 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달이 <b>줌</b>입니다.
         HMS 6주는 <b>3/21 개강</b>, 자이언트캠프는 <b>9/20~22</b>, 셀프헬스케어 중급과정은 <b>9/19</b>입니다.
-        2/13 포커스데이는 <b>설 연휴로 한 주 늦춘 2/13(토)로 확정</b>되었습니다.
+        <b>2027년 2월부터</b> 매주 금요일 <b>금요미팅</b>(기존 19:30~21:00 스폰서미팅)은 <b>오후 8시 30분(20:30)</b>에 <b>1강만 진행(1강 50분 성장톡)</b>하고,
+        매월 첫째 주 토요일 <b>포커스데이</b>는 <b>스폰서미팅</b>으로 바뀝니다.
+        2/13 스폰서미팅은 <b>설 연휴로 한 주 늦춘 2/13(토)로 확정</b>되었습니다.
       </p>
     </div>
   </section>
@@ -3174,7 +3321,7 @@
       </div>
       <ul class="finfo">
         <li>하이리빙 최대 모그룹 · 이성구 대표님</li>
-        <li>자료 확인 2026. 12. 11.</li>
+        <li>자료 확인 2026. 12. 24.</li>
       </ul>
     </div>
     <div>
@@ -3240,6 +3387,23 @@
     <span class="lb-count" id="ckLbCount">1 / 2</span>
     <button class="lb-btn" type="button" data-ck-lb="next">다음 ›</button>
     <button class="lb-btn" type="button" data-ck-lb="zoom" id="ckLbZoom" aria-pressed="false">원본 크기로 보기</button>
+  </div>
+</div>
+
+<!-- 서울프라자 메인데이 포스터 라이트박스 -->
+<div class="lb" id="mdLb" role="dialog" aria-modal="true" aria-label="서울프라자 메인데이 포스터 크게 보기" hidden>
+  <button class="lb-close" type="button" data-md-lb="close" aria-label="닫기">✕</button>
+  <div class="lb-stage" id="mdLbStage">
+    <figure class="lb-fig" id="mdLbFig">
+      <img id="mdLbImg" src="" alt="">
+      <figcaption id="mdLbCap"></figcaption>
+    </figure>
+  </div>
+  <div class="lb-bar">
+    <button class="lb-btn" type="button" data-md-lb="prev">‹ 이전</button>
+    <span class="lb-count" id="mdLbCount">1 / 2</span>
+    <button class="lb-btn" type="button" data-md-lb="next">다음 ›</button>
+    <button class="lb-btn" type="button" data-md-lb="zoom" id="mdLbZoom" aria-pressed="false">원본 크기로 보기</button>
   </div>
 </div>
 
@@ -3560,6 +3724,86 @@
       if(e.key === 'Escape'){ ckCloseLb(); }
       else if(e.key === 'ArrowRight'){ e.preventDefault(); ckStep(1); }
       else if(e.key === 'ArrowLeft'){ e.preventDefault(); ckStep(-1); }
+    });
+  }
+
+  /* ---------- 서울프라자 메인데이 포스터 : 라이트박스 ---------- */
+  var mdShots = Array.prototype.slice.call(d.querySelectorAll('.md-shot'));
+  var mdLb = d.getElementById('mdLb');
+  if(mdShots.length && mdLb){
+    var mdData = [
+      {
+        src:'assets/mainday-2027-01-schedule.jpg',
+        alt:'2027년 우리그룹 서울프라자 메인데이 1월 강의 일정 & 운영 안내 포스터',
+        cap:'<span class="k">1월 일정 &amp; 운영 안내</span><b>2027년 우리그룹 서울프라자 메인데이</b><em>첫 오픈 2027년 1월 8일 (금) 오후 2시 · 매주 금요일 오후 2:00 · 서울프라자 1층 소강의장 (드림스퀘어)</em>'
+      },
+      {
+        src:'assets/mainday-2027-01-title.jpg',
+        alt:'서울프라자 우리그룹 메인데이 대표 타이틀 포스터',
+        cap:'<span class="k">대표 타이틀</span><b>서울프라자 우리그룹 메인데이</b><em>2027년 1월 시작! 새로운 도약, 현장의 열기로 시작합니다 · 2027. 01. 08 (금) 첫 오픈 · 매주 금요일 오후 2시</em>'
+      }
+    ];
+    var mdImg = d.getElementById('mdLbImg'),
+        mdCap = d.getElementById('mdLbCap'),
+        mdFig = d.getElementById('mdLbFig'),
+        mdCount = d.getElementById('mdLbCount'),
+        mdZoom = d.getElementById('mdLbZoom'),
+        mdStage = d.getElementById('mdLbStage'),
+        mdClose = mdLb.querySelector('[data-md-lb="close"]'),
+        mIdx = 0, mFocus = null;
+
+    function mdRender(){
+      var it = mdData[mIdx];
+      mdImg.src = it.src;
+      mdImg.alt = it.alt;
+      mdCap.innerHTML = it.cap;
+      mdCount.textContent = (mIdx + 1) + ' / ' + mdData.length;
+      mdFit();
+      if(mdStage){ mdStage.scrollTop = 0; mdStage.scrollLeft = 0; }
+    }
+    function mdFit(){
+      mdFig.classList.remove('is-zoom');
+      mdZoom.classList.remove('zoom-on');
+      mdZoom.setAttribute('aria-pressed','false');
+      mdZoom.textContent = '원본 크기로 보기';
+    }
+    function mdOpen(i){
+      mIdx = i;
+      mFocus = d.activeElement;
+      mdRender();
+      mdLb.hidden = false;
+      d.body.classList.add('lb-open');
+      mdClose.focus();
+    }
+    function mdCloseLb(){
+      mdLb.hidden = true;
+      d.body.classList.remove('lb-open');
+      if(mFocus && mFocus.focus) mFocus.focus();
+    }
+    function mdStep(n){
+      mIdx = (mIdx + n + mdData.length) % mdData.length;
+      mdRender();
+    }
+    mdShots.forEach(function(shot){
+      shot.addEventListener('click', function(){ mdOpen(parseInt(shot.getAttribute('data-md'), 10) || 0); });
+    });
+    mdClose.addEventListener('click', mdCloseLb);
+    mdLb.querySelector('[data-md-lb="prev"]').addEventListener('click', function(){ mdStep(-1); });
+    mdLb.querySelector('[data-md-lb="next"]').addEventListener('click', function(){ mdStep(1); });
+    mdZoom.addEventListener('click', function(){
+      var on = !mdFig.classList.contains('is-zoom');
+      mdFig.classList.toggle('is-zoom', on);
+      mdZoom.classList.toggle('zoom-on', on);
+      mdZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+      mdZoom.textContent = on ? '화면에 맞추기' : '원본 크기로 보기';
+      if(mdStage){ mdStage.scrollTop = 0; mdStage.scrollLeft = 0; }
+    });
+    mdLb.addEventListener('click', function(e){ if(e.target === mdLb) mdCloseLb(); });
+    d.addEventListener('keydown', function(e){
+      if(mdLb.hidden) return;
+      if(e.key === 'Escape'){ mdCloseLb(); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); mdStep(1); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); mdStep(-1); }
     });
   }
 })();
