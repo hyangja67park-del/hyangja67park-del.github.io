@@ -83,9 +83,10 @@ h1{text-wrap:balance;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0;
 .spot i{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--teal);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .spot::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{from{transform:scale(.4);opacity:.9}to{transform:scale(1.3);opacity:0}}
-.spot b{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px;font-weight:700;background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18);display:none}
+.spot b{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:max-content;height:max-content;white-space:nowrap;font-size:15px;font-weight:700;background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18);display:none}
 .spot[aria-pressed=true] i{background:var(--coral);border-color:#fff;width:22px;height:22px}
-.spot[aria-pressed=true] b{display:block}
+.spot[aria-pressed=true]{z-index:2}
+.spot[aria-pressed=true] b{display:block;z-index:1}
 .spot[aria-pressed=true] b::before{content:"지니 지금 여기 · ";color:var(--coral)}
 /* time bar */
 .bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
@@ -105,6 +106,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 .card h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:8px 0;letter-spacing:-.02em}
 .card p{margin:0 0 10px;font-size:18px}
 .card .sub{color:var(--soft);font-size:15px}
+.sched{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px}
+.sched li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:10px 14px}
+.sched b{font-size:16px;font-weight:700}
+.sched span{font-size:15px;font-weight:700;color:var(--teal)}
 .notice{font-size:14px!important;line-height:1.5;background:rgba(255,107,87,.1);border:1px solid rgba(255,107,87,.4);border-radius:12px;padding:10px 12px}
 .list{display:grid;gap:10px;margin:0;padding:0;list-style:none;align-content:start}
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:56px}
@@ -117,7 +122,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 footer{color:var(--soft);font-size:14px;background:var(--deep);border-top:1px solid var(--line)}
 footer p{margin:4px 0}
-@media(max-width:600px){.spot b{font-size:13px;bottom:40px}.bar{grid-template-columns:minmax(0,1fr)}.play{justify-self:start}.clock{text-align:left}}
+@media(max-width:600px){.spot b{font-size:13px;padding:5px 10px;bottom:40px}.spot[aria-pressed=true] b::before{content:"지금 · "}.bar{grid-template-columns:minmax(0,1fr)}.play{justify-self:start}.clock{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -156,7 +161,7 @@ footer p{margin:4px 0}
   </div>
   <div class="chips" id="chips"></div>
   <article class="card" id="card" aria-live="polite"></article>
-  <p class="note">이미지는 AI로 만든 연출 장면입니다. 목록의 링크는 지금 쓰는 실제 주소이고, 안내 문구는 예시입니다.</p>
+  <p class="note">이미지는 AI로 만든 연출 장면입니다. 목록의 링크와 AI 수업 일정은 실제이고, 그 밖의 안내 문구는 예시입니다.</p>
  </div>
 </main>
 <footer class="band"><div class="wrap">
@@ -174,7 +179,7 @@ const S=[
   ["음치에 박치인 내가, 노래를 만듭니다","견본 장","https://superagers80.com/book/part4-music/"],
   ["웹책 대문","다섯 개의 문 전체","https://superagers80.com/book/"],
   ["나는 더 이상 다이어트 하지 않는다","완성된 전자책 · 크몽","https://kmong.com/self-marketing/828989/JzWkhoZAUX"]]},
- {id:"library",h:10.5,x:28,y:20,place:"도서관",when:"수요일 오전",short:"AI 수업",ch:"수요일 10시 · 도서관 · AI 수업",title:"60대가 60대에게 AI를 가르칩니다",sub:"도서관 시니어 AI 수업",body:"배워서 바로 쓰는 AI. 제가 AI로 앱을 만들며 겪은 일을 그대로 수업에 가져갑니다.",items:[
+ {id:"library",h:10,x:28,y:20,place:"도서관",when:"수요일 오전",short:"AI 수업",ch:"오프라인 AI 수업 · 정약용도서관 · 드림스퀘어",title:"60대가 60대에게 AI를 가르칩니다",sub:"도서관과 드림스퀘어에서 만나는 오프라인 AI 수업",body:"배워서 바로 쓰는 AI. 제가 AI로 앱을 만들며 겪은 일을 그대로 수업에 가져갑니다.",sched:[["정약용도서관 (남양주)","매주 수요일 오전 10시"],["드림스퀘어 (강남)","매월 둘째 주 금요일 오전 11시"]],items:[
   ["AI로 앱을 만들고 150만 원을 지킨 날","웹책 넷째 문 · 쓰는 중","https://superagers80.com/book/part4-ai-app/"],
   ["60세에 컴퓨터를 배운 와카미야 마사코","연구소 영상","https://youtu.be/0T-H3Y84-_A"]]},
  {id:"trail",h:13,x:91,y:57,place:"산책길",when:"낮",short:"연구소",ch:"낮 1시 · 산책길 · 슈퍼에이저 연구소",title:"걸으면서 하나의 질문을 생각합니다",sub:"매주 영상 하나로 답합니다",body:"80세에도 내 발로 서 있으려면 무엇을 해야 할까. 산책길에서 떠올린 질문을 영상으로 풉니다.",items:[
@@ -216,14 +221,40 @@ function light(h){let w=[0,0,0,0];for(let k=0;k<KEY.length-1;k++){const [a,ia]=K
 function nearest(h){let best=0,d=99;S.forEach((s,i)=>{const dd=Math.abs(s.h-h);if(dd<d){d=dd;best=i}});return best}
 function chime(){try{if(!sound)return;ac=ac||new AudioContext();if(ac.state==="suspended")ac.resume();const t=ac.currentTime,f=[523.25,587.33,659.25,783.99,880,987.77,1046.5].at(cur);[[f,0],[f*1.5,.07]].forEach(([q,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=q;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.14,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.3);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.32)})}catch(e){}}
 function card(){const s=S[cur];
- $("card").innerHTML=`<div><div class="ch">${esc(s.ch)}</div><h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub)}</p>${s.ad?`<p class="notice">이 목록의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}<p>${esc(s.body)}</p></div><ul class="list">${s.items.map(it=>`<li><a class="item" href="${esc(it[2])}" target="_blank" rel="noopener"><div><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>${it[3]?`<em class="tag${it[3]==="제가 판매"?" mine":""}">${esc(it[3])}</em>`:`<span class="go" aria-hidden="true">›</span>`}</a></li>`).join("")}</ul>`;
+ $("card").innerHTML=`<div><div class="ch">${esc(s.ch)}</div><h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub)}</p>${s.ad?`<p class="notice">이 목록의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}${s.sched?`<ul class="sched" aria-label="오프라인 AI 수업 일정">${s.sched.map(([name,time])=>`<li><b>${esc(name)}</b><span>${esc(time)}</span></li>`).join("")}</ul>`:""}<p>${esc(s.body)}</p></div><ul class="list">${s.items.map(it=>`<li><a class="item" href="${esc(it[2])}" target="_blank" rel="noopener"><div><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>${it[3]?`<em class="tag${it[3]==="제가 판매"?" mine":""}">${esc(it[3])}</em>`:`<span class="go" aria-hidden="true">›</span>`}</a></li>`).join("")}</ul>`;
 }
+function placeLabel(){
+ const town=$("town").getBoundingClientRect();
+ const spots=[...document.querySelectorAll(".spot")];
+ const act=spots.find(s=>s.getAttribute("aria-pressed")==="true");
+ if(!act||!town.width)return;
+ const b=act.querySelector("b");
+ b.style.left="";b.style.right="";b.style.top="";b.style.bottom="";b.style.transform="";
+ const w=b.offsetWidth,h=b.offsetHeight;
+ const c=act.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2;
+ const pad=6,g=20;
+ const minX=town.left+pad,maxX=town.right-pad-w,minY=town.top+pad,maxY=town.bottom-pad-h;
+ const dots=spots.map(s=>{const r=s.querySelector("i").getBoundingClientRect();return {l:r.left-4,t:r.top-4,r:r.right+4,b:r.bottom+4}});
+ const cands=[[cx-w/2,cy-g-h],[cx-w/2,cy+g],[cx+g,cy-h/2],[cx-g-w,cy-h/2],[cx+6,cy-10-h],[cx-6-w,cy-10-h],[cx+6,cy+10],[cx-6-w,cy+10]];
+ let pick=null,best=Infinity;
+ for(const [rx,ry] of cands){
+  const x=Math.max(minX,Math.min(maxX,rx)),y=Math.max(minY,Math.min(maxY,ry));
+  let area=0;
+  for(const d of dots){const ox=Math.max(0,Math.min(x+w,d.r)-Math.max(x,d.l)),oy=Math.max(0,Math.min(y+h,d.b)-Math.max(y,d.t));area+=ox*oy}
+  if(area<best){best=area;pick=[x,y];if(!area)break}
+ }
+ b.style.left=(pick[0]-c.left).toFixed(1)+"px";
+ b.style.top=(pick[1]-c.top).toFixed(1)+"px";
+ b.style.transform="none";
+}
+let placed=-1;
 function draw(){
  $("hour").value=hour;$("time").textContent=fmt(hour);light(hour);clockSet(hour);nightSet(hour);if(!noSeek)seek(hour);
  const n=nearest(hour);if(n!==cur){cur=n;chime()}
  const s=S[cur];$("when").textContent=`${s.when}, ${s.place}`;
  document.querySelectorAll("[data-i]").forEach(b=>{const on=+b.dataset.i===cur;if(b.closest("nav"))b.setAttribute("aria-current",on);else b.setAttribute("aria-pressed",on)});
  if(cur!==shown){shown=cur;card()}
+ if(cur!==placed){placed=cur;placeLabel()}
  try{window.claude?.hot?.snapshot?.(()=>({hour}))}catch(e){}
 }
 function go(i){sound=true;stop();cur=i;hour=S[i].h;chimeNow();draw()}
@@ -239,6 +270,8 @@ function drawNoSeek(){noSeek=true;try{draw()}finally{noSeek=false}}
 function fallbackPlay(){timer=setInterval(()=>{hour=Math.min(22,hour+0.1);draw();if(hour>=22)stop()},90)}
 const start=d=>{hour=typeof d?.hour==="number"?d.hour:7;cur=nearest(hour);draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+let rt=0;addEventListener("resize",()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{placed=-1;placeLabel()})});
+if(document.fonts?.ready)document.fonts.ready.then(()=>{placed=-1;placeLabel()});
 addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;(window.requestIdleCallback||(f=>setTimeout(f,500)))(loadFilm,{timeout:1500})});
 }
 </script>
