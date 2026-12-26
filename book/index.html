@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --ivory:#faf5ec; --paper:#fffdf8; --ink:#2c2015; --ink-soft:#5d4c3a;
@@ -52,57 +52,77 @@
   button,[role="button"]{min-height:44px}
   ::selection{background:#f3d9a4}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
-    overflow:hidden;background:var(--brown);color:#fff8ec}
-  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-  .hero::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(to top,rgba(22,13,6,.90) 0%,rgba(22,13,6,.56) 44%,rgba(22,13,6,.18) 78%,rgba(22,13,6,.08) 100%),
-               linear-gradient(to right,rgba(22,13,6,.62) 0%,rgba(22,13,6,.28) 48%,rgba(22,13,6,0) 72%)}
+  /* ---------- HERO · 잡지 표지 ---------- */
+  .hero{position:relative;min-height:calc(100svh - 57px);display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;background:#1c120b;color:#fff8ec;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(118% 118% at 0% 100%,rgba(15,9,4,.90) 0%,rgba(15,9,4,.80) 18%,rgba(15,9,4,.60) 36%,rgba(15,9,4,.34) 54%,rgba(15,9,4,.12) 70%,rgba(15,9,4,0) 84%),
+      linear-gradient(to top,rgba(15,9,4,.40) 0%,rgba(15,9,4,.18) 18%,rgba(15,9,4,0) 36%)}
   .hero-inner{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;
-    padding:120px clamp(22px,5vw,64px) clamp(40px,6vh,72px)}
-  .hero-kicker{font-size:17px;letter-spacing:.34em;font-weight:600;color:#f6dca6;margin:0 0 18px;
-    text-shadow:0 2px 14px rgba(16,9,4,.55)}
-  .hero h1{font-family:var(--serif);font-weight:900;line-height:1.04;margin:0;
-    font-size:clamp(56px,10.5vw,132px);letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
-  .hero h1 .eighty{color:var(--gold-bright)}
-  .hero-sub{font-family:var(--serif);font-size:clamp(23px,3.4vw,38px);font-weight:600;
-    margin:22px 0 0;line-height:1.45;text-shadow:0 2px 14px rgba(16,9,4,.55)}
-  .hero-desc{max-width:640px;margin:16px 0 0;font-size:clamp(17px,2vw,20px);color:#f3e7d2;line-height:1.8;
-    text-shadow:0 2px 14px rgba(16,9,4,.55)}
-  .hero-row{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch;margin-top:38px}
-  .counter{background:rgba(255,250,238,.12);border:1px solid rgba(246,220,166,.45);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-radius:18px;padding:18px 24px;min-width:min(340px,100%)}
-  .counter .day{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.15}
-  .counter .day small{font-size:18px;font-weight:600;color:#f6dca6}
-  .counter .dates{font-size:15px;color:#efe0c6;margin-top:2px}
-  .track{height:8px;border-radius:99px;background:rgba(255,248,236,.25);margin-top:14px;overflow:hidden}
-  .track i{display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,var(--gold-bright),#ffd98a);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
-  .counter .remain{font-size:15px;color:#efe0c6;margin-top:8px}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    padding:clamp(20px,3.5vh,44px) max(16px,4vw) clamp(26px,5vh,54px)}
+  .cover{max-width:540px}
+  .hero-kicker{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.44em;font-weight:600;
+    color:#ecd3a0;margin:0 0 18px;text-shadow:0 1px 12px rgba(12,7,3,.6)}
+  .hero-kicker::before{content:"";width:30px;height:1px;background:#d9b26a;flex:none}
+  .hero h1{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;
+    font-size:clamp(42px,5vw,70px);letter-spacing:.03em;color:#fffaf1;text-shadow:0 2px 30px rgba(12,7,3,.5)}
+  .hero h1 .eighty{color:#e8b75c;font-weight:400;letter-spacing:.01em;margin-left:.08em}
+  .hero-sub{font-family:var(--serif);font-weight:300;font-size:clamp(16px,1.55vw,21px);letter-spacing:.02em;
+    margin:16px 0 0;line-height:1.7;color:rgba(255,249,239,.94);text-shadow:0 1px 14px rgba(12,7,3,.62)}
+  .counter{margin-top:26px;max-width:430px}
+  .counter-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+  .counter .day{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.07em;color:#fff8ec;
+    text-shadow:0 1px 12px rgba(12,7,3,.6)}
+  .counter .day #dayNum{font-size:1.3em;font-weight:600;font-variant-numeric:tabular-nums;margin:0 1px}
+  .counter .day .of{font-size:.84em;letter-spacing:.1em;color:rgba(255,248,236,.78)}
+  .counter .remain{font-size:12px;letter-spacing:.04em;color:rgba(255,248,236,.72);text-shadow:0 1px 10px rgba(12,7,3,.6)}
+  .track{height:1px;background:rgba(255,248,236,.32);margin-top:12px}
+  .track i{display:block;height:1px;width:0;background:#e8b75c;box-shadow:0 0 10px rgba(232,183,92,.65);
+    transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+  .counter .dates{font-size:11px;letter-spacing:.14em;color:rgba(255,248,236,.62);margin-top:10px;
+    text-shadow:0 1px 10px rgba(12,7,3,.6)}
+  .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 30px;margin-top:12px}
+  .cover-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 0 5px;
+    font-size:14px;font-weight:600;letter-spacing:.15em;text-decoration:none;color:#fff8ec;
+    border-bottom:1px solid rgba(255,248,236,.42);transition:color .25s,border-color .25s}
+  .cover-link:first-child{color:#f4d28c;border-bottom-color:#d9b26a}
+  .cover-link:hover,.cover-link:focus-visible{color:#ffe1a3;border-bottom-color:#ffe1a3}
+  .cover-link .arr{display:inline-block;transition:transform .25s}
+  .cover-link:hover .arr{transform:translateY(2px)}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:99px;
     font-size:18px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
-  .btn-gold{background:linear-gradient(135deg,#eab54e,#c98a26);color:#2c1c05;
-    box-shadow:0 12px 32px rgba(201,138,38,.45)}
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(201,138,38,.55)}
-  .btn-ghost{border:1.5px solid rgba(255,248,236,.7);color:#fff8ec;background:rgba(26,16,8,.25)}
-  .btn-ghost:hover{background:rgba(255,248,236,.16)}
-  .scroll-cue{position:absolute;z-index:2;right:clamp(22px,5vw,64px);bottom:clamp(40px,6vh,72px);
-    writing-mode:vertical-rl;letter-spacing:.4em;font-size:13px;color:#f6dca6}
-  @media(max-width:760px){.scroll-cue{display:none}
-    .hero::after{background:linear-gradient(to top,rgba(22,13,6,.90) 0%,rgba(22,13,6,.64) 48%,rgba(22,13,6,.48) 78%,rgba(22,13,6,.36) 100%)}
-    .hero-inner{padding-top:28px;padding-bottom:26px}
-    .hero h1{font-size:13.5vw;white-space:nowrap}
-    .hero-kicker{margin-bottom:12px;font-size:15px}
-    .hero-sub{margin-top:14px}
-    .hero-desc{margin-top:10px;line-height:1.7}
-    .hero-row{margin-top:22px;gap:14px}
-    .hero-ctas{gap:10px}
-    .hero-ctas .btn{padding:13px 24px;font-size:17px}
-    .counter{padding:14px 20px}
-    .hero video{object-position:70% center}}
+  .scroll-cue{position:absolute;z-index:2;right:max(16px,4vw);bottom:clamp(26px,5vh,54px);display:flex;align-items:center;gap:12px;
+    font-size:10px;letter-spacing:.42em;color:rgba(236,211,160,.78)}
+  .scroll-cue span{writing-mode:vertical-rl}
+  .scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(to bottom,rgba(236,211,160,.75),rgba(236,211,160,0))}
+  @media(min-width:761px) and (max-width:900px){.hero-bg{object-position:62% center}}
+  @media(min-width:761px) and (max-height:780px){
+    .hero-inner{padding-bottom:28px}
+    .hero h1{font-size:clamp(38px,4.3vw,58px)}
+    .hero-sub{margin-top:12px;font-size:18px}
+    .counter{margin-top:18px}
+    .hero-links{margin-top:6px}
+  }
+  @media(max-width:760px){
+    .hero{min-height:calc(100svh - 93px)}
+    .hero-bg{object-position:66% center}
+    .hero::after{background:
+      linear-gradient(to top,rgba(15,9,4,.97) 0%,rgba(15,9,4,.90) 26%,rgba(15,9,4,.66) 46%,rgba(15,9,4,.30) 62%,rgba(15,9,4,.06) 78%,rgba(15,9,4,0) 90%)}
+    .hero-inner{padding-top:22px;padding-bottom:24px}
+    .cover{max-width:100%}
+    .hero-kicker{margin-bottom:13px;font-size:11px;letter-spacing:.36em;gap:10px}
+    .hero-kicker::before{width:22px}
+    .hero h1{font-size:clamp(36px,11vw,46px)}
+    .hero-sub{margin-top:11px;font-size:15.5px;line-height:1.65}
+    .counter{margin-top:18px;max-width:100%}
+    .counter .day{font-size:14.5px}
+    .counter .remain{font-size:11px}
+    .hero-links{gap:0 24px;margin-top:8px}
+    .cover-link{font-size:13px;letter-spacing:.1em}
+    .scroll-cue{display:none}
+  }
 
   /* ---------- SECTIONS ---------- */
   .wrap{width:min(1240px,100%);margin:0 auto;padding:0 clamp(22px,5vw,64px)}
@@ -255,31 +275,29 @@
 <body>
 
 <!-- ================= HERO ================= -->
-<header class="hero">
-  <video id="coverVideo" autoplay muted loop playsinline preload="auto"
-         poster="img/hero-poster.webp" aria-label="빛이 드는 집, 다섯 개의 문 가운데 열린 문으로 80세의 내가 60세의 나를 맞이하는 장면">
-    <source src="img/hero-cover.mp4" type="video/mp4" />
-  </video>
+<header class="hero" aria-label="슈퍼에이저 _80 표지">
+  <img class="hero-bg" src="img/hero-cover.webp" width="2288" height="1088" fetchpriority="high" decoding="async"
+       alt="빛이 드는 집, 다섯 개의 문 가운데 열린 문으로 80세의 내가 60세의 나를 맞이하는 장면" />
   <div class="hero-inner">
-    <p class="hero-kicker">웹책 · 365일의 기록</p>
-    <h1>슈퍼에이저<span class="eighty">_80</span></h1>
-    <p class="hero-sub">80세를 먼저 정하고,<br />1년 살아본 기록</p>
-    <p class="hero-desc">빛이 드는 집에 다섯 개의 문이 있습니다. 가운데 문이 열리면,
-      80세의 내가 오늘의 나를 맞이합니다. 그 만남을 향해 살아가는 1년을 기록합니다.</p>
-    <div class="hero-row">
+    <div class="cover">
+      <p class="hero-kicker">웹책 · 365일의 기록</p>
+      <h1>슈퍼에이저<span class="eighty">_80</span></h1>
+      <p class="hero-sub">80세의 나를 먼저 정하고,<br />오늘을 그쪽으로 맞추는 1년.</p>
       <div class="counter" role="status" aria-label="여정 카운터">
-        <div class="day">여정 <span id="dayNum">–</span>일째 <small>/ 365일</small></div>
-        <div class="dates">2026년 10월 1일 시작 · 2027년 9월 30일 완성</div>
+        <div class="counter-top">
+          <span class="day">여정 <span id="dayNum">–</span>일째 <span class="of">/ 365일</span></span>
+          <span class="remain" id="dayRemain"></span>
+        </div>
         <div class="track"><i id="dayBar"></i></div>
-        <div class="remain" id="dayRemain"></div>
+        <div class="dates">2026년 10월 1일 — 2027년 9월 30일</div>
       </div>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href="#doors">다섯 개의 문 열기 ↓</a>
-        <a class="btn btn-ghost" href="/book/prologue/">프롤로그부터 읽기</a>
-      </div>
+      <nav class="hero-links" aria-label="웹책 바로가기">
+        <a class="cover-link" href="#doors">다섯 개의 문 열기 <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="cover-link" href="/book/prologue/">프롤로그부터 읽기</a>
+      </nav>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+  <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span></div>
 </header>
 
 <!-- ================= INTRO ================= -->
@@ -585,14 +603,6 @@
   requestAnimationFrame(function(){
     document.getElementById('dayBar').style.width = (clamped / 365 * 100) + '%';
   });
-
-  // ---- 움직임 줄이기 설정이면 영상 정지 ----
-  var video = document.getElementById('coverVideo');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.removeAttribute('autoplay'); video.pause();
-  } else {
-    var p = video.play(); if (p && p.catch) p.catch(function(){});
-  }
 
   // ---- 스크롤 등장 ----
   var els = document.querySelectorAll('.reveal');
