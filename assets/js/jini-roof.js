@@ -20,14 +20,14 @@
   var me = document.currentScript;
   var LIVE = "https://superagers80.com/";
   /* 하루 마을·지니숍·영상·함께하기는 이 파일이 놓인 사이트 기준,
-     웹책·온기웹은 실제 주소 기준 (미리보기에서도 진짜 페이지로 갑니다) */
+     웹책은 실제 주소, 온기웍스는 ongi-web 저장소 주소 기준 (미리보기에서도 진짜 페이지로 갑니다) */
   var here = me && me.src ? new URL("../../", me.src).href : LIVE;
 
   var MENU = [
     { id: "town",     label: "하루 마을",       href: here },
     { id: "book",     label: "웹책",            href: LIVE + "book/" },
     { id: "shop",     label: "지니숍",          href: here + "shop/" },
-    { id: "ongi",     label: "동네가게 살리기", href: LIVE + "ongi-web/" },
+    { id: "ongi",     label: "동네가게 살리기", href: "https://hyangja67park-del.github.io/ongi-web/" },
     { id: "media",    label: "영상·음악",       href: here + "#window" },
     { id: "together", label: "함께하기",        href: here + "#plaza" }
   ];
