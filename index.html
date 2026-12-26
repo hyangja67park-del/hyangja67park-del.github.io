@@ -171,6 +171,7 @@ footer p{margin:4px 0}
 {
 const S=[
  {id:"home",h:7,x:24,y:72,place:"집 부엌",when:"아침",short:"지니숍",ch:"아침 7시 · 집 부엌 · 지니숍",title:"잠깐, 광고 듣고 가실게요",sub:"아침 루틴에 늘 있는 것들",ad:1,body:"2026년 겨울부터 제 아침 식탁에 있던 것들입니다. 직접 먹어 보고 좋았던 것만 소개합니다.",items:[
+  ["지니숍에서 전부 보기","10가지 이야기와 따라 하기 레시피","/shop/","지니숍"],
   ["MCT 오일 · 마이노멀","아침 커피에 한 숟갈","https://influencers.coupang.com/s/superager","수익 링크"],
   ["수제 요거트 재료","서울우유 + 불가리스","https://influencers.coupang.com/s/superager","수익 링크"],
   ["케이2마그본 · 하이리빙","제 스마트스토어","https://smartstore.naver.com/h-2mall/products/13275675549","제가 판매"]]},
@@ -221,7 +222,7 @@ function light(h){let w=[0,0,0,0];for(let k=0;k<KEY.length-1;k++){const [a,ia]=K
 function nearest(h){let best=0,d=99;S.forEach((s,i)=>{const dd=Math.abs(s.h-h);if(dd<d){d=dd;best=i}});return best}
 function chime(){try{if(!sound)return;ac=ac||new AudioContext();if(ac.state==="suspended")ac.resume();const t=ac.currentTime,f=[523.25,587.33,659.25,783.99,880,987.77,1046.5].at(cur);[[f,0],[f*1.5,.07]].forEach(([q,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=q;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.14,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.3);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.32)})}catch(e){}}
 function card(){const s=S[cur];
- $("card").innerHTML=`<div><div class="ch">${esc(s.ch)}</div><h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub)}</p>${s.ad?`<p class="notice">이 목록의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}${s.sched?`<ul class="sched" aria-label="오프라인 AI 수업 일정">${s.sched.map(([name,time])=>`<li><b>${esc(name)}</b><span>${esc(time)}</span></li>`).join("")}</ul>`:""}<p>${esc(s.body)}</p></div><ul class="list">${s.items.map(it=>`<li><a class="item" href="${esc(it[2])}" target="_blank" rel="noopener"><div><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>${it[3]?`<em class="tag${it[3]==="제가 판매"?" mine":""}">${esc(it[3])}</em>`:`<span class="go" aria-hidden="true">›</span>`}</a></li>`).join("")}</ul>`;
+ $("card").innerHTML=`<div><div class="ch">${esc(s.ch)}</div><h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub)}</p>${s.ad?`<p class="notice">이 목록의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`:""}${s.sched?`<ul class="sched" aria-label="오프라인 AI 수업 일정">${s.sched.map(([name,time])=>`<li><b>${esc(name)}</b><span>${esc(time)}</span></li>`).join("")}</ul>`:""}<p>${esc(s.body)}</p></div><ul class="list">${s.items.map(it=>`<li><a class="item" href="${esc(it[2])}"${/^https?:/.test(it[2])?' target="_blank" rel="noopener"':""}><div><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>${it[3]?`<em class="tag${it[3]==="제가 판매"?" mine":""}">${esc(it[3])}</em>`:`<span class="go" aria-hidden="true">›</span>`}</a></li>`).join("")}</ul>`;
 }
 function placeLabel(){
  const town=$("town").getBoundingClientRect();
@@ -268,7 +269,9 @@ $("play").addEventListener("click",()=>{sound=true;if(timer||playing){stop();ret
  else{autoFilm=true;loadFilm();fallbackPlay()}});
 function drawNoSeek(){noSeek=true;try{draw()}finally{noSeek=false}}
 function fallbackPlay(){timer=setInterval(()=>{hour=Math.min(22,hour+0.1);draw();if(hour>=22)stop()},90)}
-const start=d=>{hour=typeof d?.hour==="number"?d.hour:7;cur=nearest(hour);draw()};
+const fromHash=()=>S.findIndex(s=>"#"+s.id===location.hash);
+const start=d=>{const hi=fromHash();hour=hi>=0?S[hi].h:(typeof d?.hour==="number"?d.hour:7);cur=nearest(hour);draw()};
+addEventListener("hashchange",()=>{const hi=fromHash();if(hi>=0){stop();cur=hi;hour=S[hi].h;draw()}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 let rt=0;addEventListener("resize",()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{placed=-1;placeLabel()})});
 if(document.fonts?.ready)document.fonts.ready.then(()=>{placed=-1;placeLabel()});

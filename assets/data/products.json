@@ -1,0 +1,495 @@
+{
+  "updated": "2026-12-26",
+  "about": "지니숍 페이지, 하루 마을 부엌 장면, 중간 광고 띠가 함께 읽는 제품 파일입니다. 링크가 바뀌면 여기 한 곳만 고칩니다. show 가 false 인 제품은 화면에 나오지 않습니다. label 은 '수익 링크' 또는 '제가 판매'. 쇼핑커넥트 상품은 connect 를 true 로 두면 쇼핑커넥트 문구가 따로 붙습니다. story 는 펼친 카드에 나오는 지니의 이야기이고, blank 는 지니님 한마디를 채울 자리입니다(채우면 blank 대신 why 에 넣기). book 은 books 의 id. no_buy 가 true 면 구매 버튼과 링크 표시 없이 이야기만 보입니다.",
+  "slots": [
+    {
+      "id": "morning",
+      "name": "아침 식탁",
+      "time": "07:00"
+    },
+    {
+      "id": "day",
+      "name": "낮",
+      "time": "13:00"
+    },
+    {
+      "id": "evening",
+      "name": "저녁",
+      "time": "18:00"
+    },
+    {
+      "id": "night",
+      "name": "밤",
+      "time": "21:00"
+    }
+  ],
+  "products": [
+    {
+      "id": "roasted-salt",
+      "show": true,
+      "name": "essential 함초소금 140g · 청정원",
+      "slot": "morning",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "일어나자마자 따뜻한 물에 한 꼬집 넣어 마십니다. 천일염이면 어떤 것이든 괜찮아요.",
+      "url": "https://link.coupang.com/a/jNq0J8yOSy",
+      "image": "img/roasted-salt.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "story": {
+        "hook": "하루를 여는 한 꼬집",
+        "why": [
+          "눈 뜨면 제일 먼저 하는 일이 있어요. 뜨거운 물에 찬물을 섞어 따뜻하게 맞춘 다음, 소금 한 꼬집을 넣어 마시는 거예요.",
+          "거창할 것 없는 이 한 잔이 제 하루의 첫 의식이에요. 소금은 천일염이면 어떤 것이든 괜찮아요. 지금 제 부엌에 있는 건 청정원 함초소금이고요."
+        ],
+        "how": "따뜻한 물 한 잔에 소금 한 꼬집, 일어나자마자",
+        "blank": ""
+      },
+      "ai_photo": true
+    },
+    {
+      "id": "olive-oil-stick-naturedream",
+      "show": true,
+      "name": "리얼 유기농 엑스트라버진 올리브오일 스틱 · 네이처드림",
+      "slot": "morning",
+      "store": "",
+      "label": "링크 준비 중",
+      "note": "아침마다 스틱 한 포에 레몬즙을 섞어 마십니다.",
+      "url": "",
+      "image": "img/olive-oil-stick.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 링크 없음(지니님 Dec 26). 구매 버튼 없이 이야기·사진만. 링크 생기면 url 넣고 no_buy 지우기",
+      "story": {
+        "hook": "풀이 아니라 지방이었어요",
+        "why": [
+          "거의 채식주의자처럼 지내면서, 저는 늘 풀을 더 챙겨야 한다고만 생각했어요.",
+          "그런데 돌아보니 제게 모자랐던 건 풀이 아니라 지방이었더라고요.",
+          "그 뒤로는 아침마다 올리브오일 한 스틱으로 좋은 지방부터 챙겨요. 레몬즙을 섞어 한 번에 마시고, 그다음에 단백질 파우더와 생식을 먹습니다."
+        ],
+        "how": "스틱 한 포에 레몬즙을 섞어서 마시기",
+        "blank": ""
+      },
+      "no_buy": true,
+      "ai_photo": true
+    },
+    {
+      "id": "lemon-juice",
+      "show": true,
+      "name": "유기농 레몬즙 · 자연비책",
+      "slot": "morning",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "올리브오일 스틱에 섞어 아침에 마십니다. 물을 넣지 않은 유기농 레몬즙 100%예요.",
+      "url": "https://link.coupang.com/a/jNplOWhedU",
+      "image": "img/lemon-juice.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 파트너스 링크(지니님 Dec 26)",
+      "story": {
+        "hook": "올리브오일의 단짝",
+        "why": [
+          "올리브오일만 그냥 마시기는 솔직히 조금 버거워요. 그런데 레몬즙을 섞으면 신기하게 훨씬 먹을 만해져요.",
+          "그래서 둘은 늘 짝으로 다녀요. 물을 넣지 않은 유기농 레몬즙 100%예요."
+        ],
+        "how": "올리브오일 스틱 한 포에 섞기",
+        "blank": ""
+      },
+      "ai_photo": true
+    },
+    {
+      "id": "selex-protein",
+      "show": false,
+      "name": "셀렉스 프로틴 · 매일헬스뉴트리션",
+      "slot": "morning",
+      "store": "",
+      "label": "링크 준비 중",
+      "note": "아침에 단백질 파우더로 먹습니다. 라벨에는 단백질 20g, 칼슘 300mg, 비타민D 20μg이 적혀 있어요.",
+      "url": "",
+      "image": "img/selex-protein.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 링크 지원이 안 돼 빼기로 함(지니님 Dec 26). 단백질은 지니님이 파는 식물성 파우더로",
+      "kind": "건강기능식품"
+    },
+    {
+      "id": "entry-plant-protein",
+      "show": true,
+      "name": "엔트리 식물성 프로틴 파우더",
+      "slot": "morning",
+      "store": "스마트스토어",
+      "label": "제가 판매",
+      "note": "MCT 오일 한 스푼, MSM 2스쿱과 함께 아침 대용으로 먹습니다.",
+      "url": "https://naver.me/Gvk2SJFz",
+      "image": "img/entry-protein.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "story": {
+        "hook": "마음 편한 아침 한 잔",
+        "why": [
+          "나이가 들수록 먹는 것에 점점 예민해지더라고요. 그래서 단백질만큼은 마음 편하게 먹을 수 있는 식물성으로 골라요.",
+          "엔트리는 여러 가지 곡류와 콩류를 섞어 만든 점이 마음에 들었어요. 제품 설명에 따르면 필수 아미노산을 고루 갖췄고 BCAA도 들어 있대요.",
+          "방탄커피를 쉬는 아침에는 이 파우더에 MCT 오일 한 스푼, MSM 2스쿱을 더해 한 잔으로 아침을 대신해요."
+        ],
+        "how": "엔트리 파우더 + MCT 오일 한 스푼 + MSM 2스쿱",
+        "blank": ""
+      },
+      "todo": "지니님 스마트스토어(제가 판매). 사진은 쉐이크 장면 생성 후. 건강기능식품이면 kind 표시와 효능 문구 금지 확인. 필수 아미노산·BCAA는 지니님 말씀, 라벨로 확인 못 해 '제품 설명에 따르면'으로 씀",
+      "ai_photo": true
+    },
+    {
+      "id": "mct-oil",
+      "show": true,
+      "name": "C8 MCT 오일 · 마이노멀",
+      "slot": "morning",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "아침에 단백질과 함께 한 큰술 먹고, 체중 관리가 필요할 때는 디카페인 커피에 넣어 방탄커피로 마십니다.",
+      "url": "https://influencers.coupang.com/s/superager",
+      "image": "img/mct-oil.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 모음 링크를 이 제품 하나로 가는 개별 링크로 바꾸기",
+      "story": {
+        "hook": "제가 가장 아끼는 한 스푼",
+        "why": [
+          "나이 들수록 주변 분들께 제일 먼저 권하게 되는 게 MCT 오일이에요. 제 아침에서 하루도 빠지지 않는 한 스푼이기도 하고요.",
+          "예전에는 다른 브랜드를 썼는데, 지금은 가성비가 좋은 마이노멀 C8로 정착했어요.",
+          "제가 왜 이렇게까지 아끼는지 궁금하시다면, 아래 소개하는 책을 펼쳐 보세요."
+        ],
+        "how": "아침 단백질에 한 스푼, 체중 관리가 필요할 때는 방탄커피에 한 스푼",
+        "blank": ""
+      },
+      "book": "reset-your-brain",
+      "ai_photo": true
+    },
+    {
+      "id": "k2-magbone",
+      "show": true,
+      "name": "케이2마그본 · 엔트리(하이리빙)",
+      "slot": "morning",
+      "store": "스마트스토어",
+      "label": "제가 판매",
+      "note": "라벨에 적힌 대로 비타민 D, 비타민 K, 마그네슘, 망간, 칼슘이 들어 있고, 하루 한 번 두 정 먹습니다.",
+      "url": "https://naver.me/5su3CjSh",
+      "image": "img/k2-magbone.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "건강기능식품. 기능성 문구는 라벨의 '뼈건강' 그대로만, 혈관·칼슘 쌓임 표현 금지. 링크 https://naver.me/5su3CjSh (지니님 Dec 26)",
+      "story": {
+        "hook": "칼슘만 챙기지 않아요",
+        "why": [
+          "하이리빙 제품 가운데 제가 특별히 아끼는 제품이에요. 제가 직접 판매도 하고요.",
+          "많은 분이 칼슘만 열심히 챙겨 드시는데, 저는 K2와 마그네슘이 함께 든 걸 골라요.",
+          "케이2마그본에는 아쿠아민 칼슘에 마그네슘, 망간, 비타민 D, 비타민 K가 함께 들어 있어요."
+        ],
+        "how": "라벨대로 하루 한 번, 두 정 (1,000mg × 60정)",
+        "blank": ""
+      },
+      "kind": "건강기능식품"
+    },
+    {
+      "id": "decaf-americano",
+      "show": true,
+      "name": "디카페인 아메리카노 · 카페하이",
+      "slot": "morning",
+      "store": "",
+      "label": "링크 준비 중",
+      "note": "60대가 되면서 카페인에 민감해져 오전에 연하게 한 잔만 마십니다.",
+      "url": "",
+      "image": "img/decaf-americano.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "판매 링크 정하기 (쿠팡 파트너스 개별 링크 또는 스마트스토어)",
+      "story": {
+        "hook": "오전의 연한 한 잔",
+        "why": [
+          "60대가 되면서 카페인에 부쩍 민감해졌어요. 그래서 커피는 오전에, 연하게, 딱 한 잔만 마셔요.",
+          "체중 관리가 필요한 시기에는 이 한 잔이 방탄커피로 변신해요. 16시간 공복 끝에 마시는 그 한 잔의 바탕이 바로 이 디카페인 아메리카노예요."
+        ],
+        "how": "오전에 연하게 한 잔. 방탄커피로 마실 때는 버터 한 조각, MCT 오일 한 스푼, MSM 2스쿱과 함께 블렌더로 30초",
+        "blank": ""
+      }
+    },
+    {
+      "id": "isigny-butter",
+      "show": true,
+      "name": "이즈니 버터 포션 · 이즈니 생메르",
+      "slot": "morning",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "방탄커피에 넣는 버터 한 조각이에요.",
+      "url": "https://link.coupang.com/a/jNqwR2it7Q",
+      "image": "img/isigny-butter.webp",
+      "story": {
+        "hook": "방탄커피의 버터 한 조각",
+        "why": [
+          "제 방탄커피에 들어가는 ‘버터 한 조각’이 바로 이 이즈니 버터예요.",
+          "한 번 쓸 만큼씩 작은 컵에 나뉘어 있어서, 아침마다 하나씩 꺼내 커피에 넣으면 끝이에요."
+        ],
+        "how": "디카페인 커피 한 잔에 한 컵, MCT 오일 한 스푼, MSM 2스쿱과 함께 블렌더로",
+        "blank": ""
+      }
+    },
+    {
+      "id": "optimsm",
+      "show": true,
+      "name": "OptiMSM · 닥터스베스트",
+      "slot": "morning",
+      "store": "",
+      "label": "링크 준비 중",
+      "note": "방탄커피를 만들 때 MCT와 함께 넣습니다.",
+      "url": "",
+      "image": "img/optimsm.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "판매 링크 정하기. 해외 제품이라 국내 판매처와 표시 확인 필요, 효능 문구 쓰지 않기. 한마디는 기능 표현(항산화·간) 빼고 순화한 문장 — 지니님 확정(Dec 26)",
+      "story": {
+        "hook": "두 스쿱의 습관",
+        "why": [
+          "방탄커피 한 잔으로 몸을 바짝 깨우는 아침이라, 황이 들어 있는 MSM을 2스쿱 함께 넣어요.",
+          "단백질로 아침을 대신하는 날에도 똑같이 2스쿱. 어느새 습관이 됐어요."
+        ],
+        "how": "방탄커피나 아침 단백질에 2스쿱",
+        "blank": ""
+      }
+    },
+    {
+      "id": "yogurt-kit",
+      "show": true,
+      "name": "수제 요거트 재료 · 서울우유와 불가리스",
+      "slot": "day",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "오일스킬렛으로 일주일에 두 번 직접 만들어 견과류, 블루베리와 함께 먹습니다.",
+      "url": "https://influencers.coupang.com/s/superager",
+      "image": "img/yogurt-nuts.webp",
+      "seen_in": [
+        {
+          "text": "아침 7시 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 모음 링크를 이 제품 하나로 가는 개별 링크로 바꾸기. 냄비 16cm 지니님 확인함. 오일스킬렛 카드·링크와 이을지 정하기. 오일스킬렛은 지니님 스마트스토어(제가 판매)",
+      "story": {
+        "hook": "불량주부의 꾸덕한 요거트",
+        "why": [
+          "사실 저는 집에서 뭘 잘 안 해 먹는 불량주부예요.",
+          "그런 제가 요거트만큼은 일주일에 두 번씩 만들어요. 우유 1리터가 딱 들어가는 16cm 냄비를 오일스킬렛에 넣고, 발효 온도 40도에 6시간만 맞춰 두면 끝이에요. 기다리기만 하면 꾸덕꾸덕한 요거트가 돼요.",
+          "꾸덕한 정도도 마음대로 조절할 수 있으니, 이제 요거트는 사 먹지 않아요.",
+          "견과류나 블루베리, 여러 가지 과일을 듬뿍 얹어 먹는 맛이 저를 위한 작은 사치예요. 한 그릇 먹고 나면 기분까지 좋아져요."
+        ],
+        "how": "우유 1리터에 불가리스를 섞어 오일스킬렛 40도, 6시간",
+        "blank": "",
+        "media": [
+          {
+            "type": "video",
+            "src": "img/yogurt-skillet.mp4",
+            "poster": "img/yogurt-skillet-poster.webp",
+            "caption": "오일스킬렛 안의 16cm 냄비에 우유 1리터"
+          },
+          {
+            "type": "image",
+            "src": "img/yogurt-blueberry.webp",
+            "caption": "블루베리를 듬뿍"
+          },
+          {
+            "type": "image",
+            "src": "img/yogurt-kiwi.webp",
+            "caption": "키위와 블루베리"
+          },
+          {
+            "type": "video",
+            "src": "img/yogurt-fridge.mp4",
+            "poster": "img/yogurt-fridge-poster.webp",
+            "caption": "냉장고 속 16cm 냄비"
+          }
+        ],
+        "media_note": "제가 직접 찍은 사진과 영상이에요.",
+        "tool": {
+          "name": "마마르떼 오일스킬렛",
+          "url": "https://naver.me/xJG6OiBl",
+          "cta": "스마트스토어에서 보기",
+          "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
+          "label": "제가 판매",
+          "store": "스마트스토어"
+        }
+      }
+    },
+    {
+      "id": "rapha402vip",
+      "show": false,
+      "name": "라파402VIP · 하이리빙",
+      "slot": "evening",
+      "store": "스마트스토어",
+      "label": "제가 판매",
+      "note": "",
+      "url": "",
+      "image": "",
+      "seen_in": [],
+      "review_no": "KMDA 조합-2025-04-013",
+      "todo": "올릴지 정하기. 올리면 스마트스토어 상품 주소와 심의받은 소개 문구가 필요"
+    },
+    {
+      "id": "shine-muscat",
+      "show": false,
+      "connect": true,
+      "name": "과일통통배 샤인머스캣 선물세트",
+      "slot": "day",
+      "store": "네이버",
+      "label": "수익 링크",
+      "note": "",
+      "url": "",
+      "image": "",
+      "seen_in": [],
+      "todo": "쇼핑커넥트 링크를 개인 사이트에 써도 되는지 확인한 뒤 링크 넣기"
+    },
+    {
+      "id": "olive-oil-stick",
+      "show": false,
+      "connect": true,
+      "name": "트루알엑스 에이스 그리스 유기농 올리브오일 스틱",
+      "slot": "evening",
+      "store": "네이버",
+      "label": "수익 링크",
+      "note": "",
+      "url": "",
+      "image": "",
+      "seen_in": [],
+      "todo": "쇼핑커넥트 링크를 개인 사이트에 써도 되는지 확인한 뒤 링크 넣기"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "oleshot",
+      "show": true,
+      "title": "지니의 올레샷",
+      "when": "아침에 일어나서",
+      "slot": "morning",
+      "image": "img/recipe-oleshot.webp",
+      "ai_photo": true,
+      "ingredients": [
+        {
+          "text": "올리브오일 스틱 한 포",
+          "product": "olive-oil-stick-naturedream"
+        },
+        {
+          "text": "유기농 레몬즙",
+          "product": "lemon-juice"
+        }
+      ],
+      "steps": [
+        "올리브오일 스틱 한 포에 레몬즙을 섞습니다.",
+        "그대로 한 번에 마십니다."
+      ]
+    },
+    {
+      "id": "bulletproof",
+      "show": true,
+      "title": "지니의 방탄커피",
+      "when": "16시간 공복 뒤, 아침에",
+      "slot": "morning",
+      "image": "img/recipe-bulletproof.webp",
+      "ai_photo": true,
+      "ingredients": [
+        {
+          "text": "디카페인 커피 한 잔",
+          "product": "decaf-americano"
+        },
+        {
+          "text": "버터 한 조각",
+          "product": "isigny-butter"
+        },
+        {
+          "text": "MCT 오일 한 스푼",
+          "product": "mct-oil"
+        },
+        {
+          "text": "MSM 2스쿱",
+          "product": "optimsm"
+        }
+      ],
+      "steps": [
+        "디카페인 커피에 버터 한 조각, MCT 오일 한 스푼, MSM 2스쿱을 넣습니다.",
+        "블렌더로 강하게 30초 돌려 거품을 냅니다."
+      ],
+      "media": [
+        {
+          "type": "video",
+          "src": "img/bulletproof-blend.mp4",
+          "poster": "img/bulletproof-blend-poster.webp",
+          "caption": "블렌더로 거품이 날 때까지"
+        }
+      ],
+      "media_note": "제가 직접 찍은 영상이에요."
+    },
+    {
+      "id": "protein-shake",
+      "show": true,
+      "title": "지니의 단백질 쉐이크",
+      "when": "방탄커피 대신, 아침 대용으로",
+      "slot": "morning",
+      "image": "img/recipe-shake.webp",
+      "ai_photo": true,
+      "ingredients": [
+        {
+          "text": "엔트리 식물성 프로틴 파우더",
+          "product": "entry-plant-protein"
+        },
+        {
+          "text": "MCT 오일 한 스푼",
+          "product": "mct-oil"
+        },
+        {
+          "text": "MSM 2스쿱",
+          "product": "optimsm"
+        }
+      ],
+      "steps": [
+        "엔트리 식물성 프로틴 파우더에 MCT 오일 한 스푼과 MSM 2스쿱을 넣습니다.",
+        "아침 대신 한 잔으로 마십니다."
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": "reset-your-brain",
+      "show": true,
+      "title": "잠든 당신의 뇌를 깨워라",
+      "author": "황성혁, 이영훈 지음",
+      "publisher": "북앤에듀",
+      "image": "img/book-reset-your-brain.webp",
+      "url": "https://link.coupang.com/a/jNm3pwQ9Dw",
+      "blank": "",
+      "todo": "MCT 오일 카드에 붙임. 쿠팡 파트너스 링크(지니님 Dec 26 '위에 책 링크'). 표지의 치매 관련 문구는 카드 글로 옮기지 않기",
+      "store": "쿠팡",
+      "note": "흔히 포도당만 에너지원이라고 생각하지만, 우리 뇌는 ‘하이브리드’래요. 그 이야기가 궁금하시다면 이 책을 펼쳐 보세요."
+    }
+  ]
+}
