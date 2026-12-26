@@ -190,7 +190,8 @@
       "label": "제가 판매",
       "note": "라벨에 적힌 대로 비타민 D, 비타민 K, 마그네슘, 망간, 칼슘이 들어 있고, 하루 한 번 두 정 먹습니다.",
       "url": "https://naver.me/5su3CjSh",
-      "image": "img/k2-magbone.webp",
+      "image": "img/k2-magbone.webp?v=20261226",
+      "ai_photo": true,
       "seen_in": [
         {
           "text": "아침 7시 집 부엌"

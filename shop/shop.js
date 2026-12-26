@@ -16,7 +16,7 @@
     });
   }
   function link(u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; }
-  function imgSrc(u) { return /^(https:\/\/|[a-z0-9._\/-]+$)/i.test(u || "") ? esc(u) : ""; }
+  function imgSrc(u) { return /^(https:\/\/|[a-z0-9._\/-]+(\?[a-z0-9._=&-]*)?$)/i.test(u || "") ? esc(u) : ""; }
 
   var BOOKS = {}, RECIPE_OF = {};
 
