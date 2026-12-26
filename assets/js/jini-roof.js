@@ -1,6 +1,8 @@
 /* ==========================================================================
    슈퍼에이저 지니 — 공통 메뉴 줄   assets/js/jini-roof.js
    「지니의 하루 마을」 기획안 1단계 기준: 메뉴 여섯 개, 이 순서.
+   (2026-12-26: 첫 방문자가 광고를 먼저 보지 않도록 웹책을 앞에, 지니숍을 뒤로 —
+    하루 마을 · 웹책 · 동네가게 살리기 · 지니숍 · 영상·음악 · 함께하기)
 
    붙이는 법: 각 페이지 <head> 안에 한 줄
      <script src="https://superagers80.com/assets/js/jini-roof.js" defer></script>
@@ -26,8 +28,8 @@
   var MENU = [
     { id: "town",     label: "하루 마을",       href: here },
     { id: "book",     label: "웹책",            href: LIVE + "book/" },
-    { id: "shop",     label: "지니숍",          href: here + "shop/" },
     { id: "ongi",     label: "동네가게 살리기", href: "https://hyangja67park-del.github.io/ongi-web/" },
+    { id: "shop",     label: "지니숍",          href: here + "shop/" },
     { id: "media",    label: "영상·음악",       href: here + "#window" },
     { id: "together", label: "함께하기",        href: here + "#plaza" }
   ];

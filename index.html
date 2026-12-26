@@ -138,7 +138,7 @@ footer p{margin:4px 0}
       <h1>지니의 하루가 <br>이 동네에 다 있습니다</h1>
       <p class="lead">시계를 움직이면 동네의 하루가 흐릅니다. 불이 켜진 곳을 누르면 그 시간의 지니를 만나요.</p>
     </div>
-    <div class="clock" aria-live="polite"><span id="time">07:00</span><small id="when">아침, 집 부엌</small></div>
+    <div class="clock" aria-live="polite"><span id="time">09:00</span><small id="when">오전, 카페</small></div>
   </div>
   <div class="town" id="town">
     <div class="pan" aria-hidden="true">
@@ -155,8 +155,8 @@ footer p{margin:4px 0}
   <div class="bar">
     <button class="play" id="play" type="button">▶ 하루 재생</button>
     <div class="range">
-      <input type="range" id="hour" min="6" max="22" step="0.25" value="7" aria-label="하루 시간">
-      <div class="ticks" aria-hidden="true"><span>6시</span><span>9시</span><span>12시</span><span>15시</span><span>18시</span><span>22시</span></div>
+      <input type="range" id="hour" min="9" max="22" step="0.25" value="9" aria-label="하루 시간">
+      <div class="ticks" aria-hidden="true"><span>9시</span><span>12시</span><span>15시</span><span>18시</span><span>22시</span></div>
     </div>
   </div>
   <div class="chips" id="chips"></div>
@@ -170,11 +170,6 @@ footer p{margin:4px 0}
 <script>
 {
 const S=[
- {id:"home",h:7,x:24,y:72,place:"집 부엌",when:"아침",short:"지니숍",ch:"아침 7시 · 집 부엌 · 지니숍",title:"잠깐, 광고 듣고 가실게요",sub:"아침 루틴에 늘 있는 것들",ad:1,body:"2026년 겨울부터 제 아침 식탁에 있던 것들입니다. 직접 먹어 보고 좋았던 것만 소개합니다.",items:[
-  ["지니숍에서 전부 보기","10가지 이야기와 따라 하기 레시피","/shop/","지니숍"],
-  ["MCT 오일 · 마이노멀","아침 커피에 한 숟갈","https://influencers.coupang.com/s/superager","수익 링크"],
-  ["수제 요거트 재료","서울우유 + 불가리스","https://influencers.coupang.com/s/superager","수익 링크"],
-  ["케이2마그본 · 하이리빙","제 스마트스토어","https://smartstore.naver.com/h-2mall/products/13275675549","제가 판매"]]},
  {id:"cafe",h:9,x:58,y:61,place:"카페",when:"오전",short:"웹책",ch:"오전 9시 · 카페 · 웹책",title:"매일 30분, 카페에서 책을 씁니다",sub:"20년 뒤의 나를 정하고 오늘부터 사는 1년의 기록",body:"뇌, 몸, 관계, 삶과 일, 의미. 다섯 개의 문으로 된 웹책을 이 창가에서 한 장씩 씁니다.",items:[
   ["프롤로그 · 2046년, 80세의 나","웹책","https://superagers80.com/book/prologue/"],
   ["음치에 박치인 내가, 노래를 만듭니다","견본 장","https://superagers80.com/book/part4-music/"],
@@ -183,11 +178,16 @@ const S=[
  {id:"library",h:10,x:28,y:20,place:"도서관",when:"수요일 오전",short:"AI 수업",ch:"오프라인 AI 수업 · 정약용도서관 · 드림스퀘어",title:"60대가 60대에게 AI를 가르칩니다",sub:"도서관과 드림스퀘어에서 만나는 오프라인 AI 수업",body:"배워서 바로 쓰는 AI. 제가 AI로 앱을 만들며 겪은 일을 그대로 수업에 가져갑니다.",sched:[["정약용도서관 (남양주)","매주 수요일 오전 10시"],["드림스퀘어 (강남)","매월 둘째 주 금요일 오전 11시"]],items:[
   ["AI로 앱을 만들고 150만 원을 지킨 날","웹책 넷째 문 · 쓰는 중","https://superagers80.com/book/part4-ai-app/"],
   ["60세에 컴퓨터를 배운 와카미야 마사코","연구소 영상","https://youtu.be/0T-H3Y84-_A"]]},
- {id:"trail",h:13,x:91,y:57,place:"산책길",when:"낮",short:"연구소",ch:"낮 1시 · 산책길 · 슈퍼에이저 연구소",title:"걸으면서 하나의 질문을 생각합니다",sub:"매주 영상 하나로 답합니다",body:"80세에도 내 발로 서 있으려면 무엇을 해야 할까. 산책길에서 떠올린 질문을 영상으로 풉니다.",items:[
+ {id:"trail",h:11.5,x:91,y:57,place:"산책길",when:"오전",short:"연구소",ch:"오전 11시 30분 · 산책길 · 슈퍼에이저 연구소",title:"걸으면서 하나의 질문을 생각합니다",sub:"매주 영상 하나로 답합니다",body:"80세에도 내 발로 서 있으려면 무엇을 해야 할까. 산책길에서 떠올린 질문을 영상으로 풉니다.",items:[
   ["100세에도 움직이는 사람","몸","https://youtu.be/4Qy7p-k7RG8"],
   ["밥 한 공기의 탄수화물","몸","https://youtu.be/4lPCPmFPY6Y"],
   ["연구소 채널 보기","유튜브","https://www.youtube.com/channel/UCxgC5XxEXJVwaZNehaJbLpw"]]},
- {id:"plaza",h:15.5,x:62,y:84,place:"광장",when:"오후",short:"함께하기",ch:"오후 · 광장 · 함께하기",title:"많지 않아도 됩니다, 같은 방향이면 됩니다",sub:"슈퍼에이저 건강 루틴랩",body:"매주 스터디와 매월 건강 루틴 강연을 함께합니다. 같은 길을 걷는 분들이 모이는 광장입니다.",items:[
+ {id:"home",h:13.5,x:24,y:72,place:"집 부엌",when:"오후",short:"지니숍",ch:"오후 1시 30분 · 집 부엌 · 지니숍",title:"잠깐, 광고 듣고 가실게요",sub:"아침 루틴에 늘 있는 것들",ad:1,body:"2026년 겨울부터 제 아침 식탁에 있던 것들입니다. 직접 먹어 보고 좋았던 것만 소개합니다.",items:[
+  ["지니숍에서 전부 보기","10가지 이야기와 따라 하기 레시피","/shop/","지니숍"],
+  ["MCT 오일 · 마이노멀","아침 커피에 한 숟갈","https://influencers.coupang.com/s/superager","수익 링크"],
+  ["수제 요거트 재료","서울우유 + 불가리스","https://influencers.coupang.com/s/superager","수익 링크"],
+  ["케이2마그본 · 하이리빙","제 스마트스토어","https://smartstore.naver.com/h-2mall/products/13275675549","제가 판매"]]},
+ {id:"plaza",h:15.5,x:62,y:84,place:"광장",when:"오후",short:"함께하기",ch:"오후 3시 30분 · 광장 · 함께하기",title:"많지 않아도 됩니다, 같은 방향이면 됩니다",sub:"슈퍼에이저 건강 루틴랩",body:"매주 스터디와 매월 건강 루틴 강연을 함께합니다. 같은 길을 걷는 분들이 모이는 광장입니다.",items:[
   ["슈퍼에이저 건강 루틴랩","오픈카톡방 들어가기","https://open.kakao.com/o/gsPDO8Zh"]]},
  {id:"shops",h:18,x:67,y:17,place:"가게 거리",when:"저녁",short:"동네가게 살리기",ch:"저녁 6시 · 가게 거리 · 동네가게 살리기 프로젝트",title:"동네 가게를 홈페이지로 살립니다",sub:"온기웍스",body:"\"손님이 우리 가게를 못 찾아요.\" 이런 고민에 가게의 온기를 담은 홈페이지로 답합니다.",items:[
   ["1분 무료 자가진단","우리 가게 홈페이지 점수 보기","https://hyangja67park-del.github.io/ongi-web/free-check/"],
@@ -203,7 +203,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll(".pan img")];
 const KEY=[[6,0],[10.5,0],[12.5,1],[15.5,1],[17.5,2],[19,2],[20.5,3],[22,3]];
-let hour=7,cur=0,timer=null,ac=null,sound=false,shown=-1;
+let hour=9,cur=0,timer=null,ac=null,sound=false,shown=-1;
 const film=$("film");let filmOK=false,playing=false,noSeek=false;
 const VT=[[6,0],[22,1]];
 function vt(h){for(let k=0;k<VT.length-1;k++){const [a,ta]=VT.at(k),[b,tb]=VT.at(k+1);if(h>=a&&h<=b)return ta+(tb-ta)*(h-a)/(b-a)}return h<VT[0][0]?0:1}
@@ -270,7 +270,7 @@ $("play").addEventListener("click",()=>{sound=true;if(timer||playing){stop();ret
 function drawNoSeek(){noSeek=true;try{draw()}finally{noSeek=false}}
 function fallbackPlay(){timer=setInterval(()=>{hour=Math.min(22,hour+0.1);draw();if(hour>=22)stop()},90)}
 const fromHash=()=>S.findIndex(s=>"#"+s.id===location.hash);
-const start=d=>{const hi=fromHash();hour=hi>=0?S[hi].h:(typeof d?.hour==="number"?d.hour:7);cur=nearest(hour);draw()};
+const start=d=>{const hi=fromHash();hour=hi>=0?S[hi].h:(typeof d?.hour==="number"?d.hour:9);cur=nearest(hour);draw()};
 addEventListener("hashchange",()=>{const hi=fromHash();if(hi>=0){stop();cur=hi;hour=S[hi].h;draw()}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 let rt=0;addEventListener("resize",()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{placed=-1;placeLabel()})});
