@@ -219,7 +219,8 @@
       "label": "링크 준비 중",
       "note": "60대가 되면서 카페인에 민감해져 오전에 연하게 한 잔만 마십니다.",
       "url": "",
-      "image": "img/decaf-americano.webp",
+      "image": "img/decaf-americano.webp?v=20261226",
+      "ai_photo": true,
       "seen_in": [
         {
           "text": "아침 7시 집 부엌"
@@ -265,7 +266,8 @@
       "label": "링크 준비 중",
       "note": "방탄커피를 만들 때 MCT와 함께 넣습니다.",
       "url": "",
-      "image": "img/optimsm.webp",
+      "image": "img/optimsm.webp?v=20261226",
+      "ai_photo": true,
       "seen_in": [
         {
           "text": "아침 7시 집 부엌"
