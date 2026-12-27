@@ -1,6 +1,6 @@
 # 웹책 편집용 마크다운 원고 (`book/manuscripts/`)
 
-《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 11개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
+《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 14개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
 **표준 5단 구조**로 정리한 마크다운 원고입니다. 웹페이지(`book/<챕터>/index.html`)의 본문·사진·영상·출처를 그대로 옮겼습니다.
 
 | 파일 | 챕터 | 라이브 |
@@ -16,6 +16,9 @@
 | `07-part4-ai-app.md` | 4부 삶과 일 · AI로 앱을 만들고 150만 원을 지킨 날 | https://superagers80.com/book/part4-ai-app/ |
 | `08-part4-music.md` | 4부 삶과 일 · 음치에 박치인 내가, 노래를 만듭니다 | https://superagers80.com/book/part4-music/ |
 | `09-part4-ongiweb.md` | 4부 삶과 일 · 온기웹의 시작 | https://superagers80.com/book/part4-ongiweb/ |
+| `11-part5-sister.md` | 5부 의미 · 언니와 함께 걷는 삶 — 받은 마음을 건네는 법 | https://superagers80.com/book/part5-sister/ |
+| `12-part5-neighbors.md` | 5부 의미 · 샛별조명에서 시작된 일 — 작은 기술로 이웃을 살리다 | https://superagers80.com/book/part5-neighbors/ |
+| `13-part5-meaning.md` | 5부 의미 · 80세의 내가 남길 한 줄 — 북극성처럼 | https://superagers80.com/book/part5-meaning/ |
 
 ## 표준 5단 구조
 

@@ -127,7 +127,26 @@ window.SUPERAGER_BOOK = {
       id: "meaning",
       label: "5부 의미",
       line: "누군가에게 필요한 사람으로 남는 삶",
-      chapters: []
+      chapters: [
+        {
+          title: "언니와 함께 걷는 삶 — 받은 마음을 건네는 법",
+          status: "쓰는 중",
+          url: "./book/part5-sister/",
+          note: "엄마 같은 언니 · 이성과 감성의 팀플 · 별내 클럽 · 청평 파크골프 · 속초의 바다 · 빈칸 채우는 중"
+        },
+        {
+          title: "샛별조명에서 시작된 일 — 작은 기술로 이웃을 살리다",
+          status: "쓰는 중",
+          url: "./book/part5-neighbors/",
+          note: "샛별조명·그린기획·쌍송딸기농장 · 왜 계속 돕고 싶은가 · 빈칸 채우는 중"
+        },
+        {
+          title: "80세의 내가 남길 한 줄 — 북극성처럼",
+          status: "쓰는 중",
+          url: "./book/part5-meaning/",
+          note: "2046년 80세의 나 · 정약용도서관 AI 수업 · 북극성 심우도 · 빈칸 채우는 중"
+        }
+      ]
     }
   ]
 };
