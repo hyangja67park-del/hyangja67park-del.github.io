@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>2부 몸 · 80세의 나에게 사랑을 보내는 하루 — 걷기, 식사, 오후 3시의 요거트 — 슈퍼에이저 지니</title>
-<meta name="description" content="《80세 슈퍼에이저 프로젝트》 2부 몸. 80세의 나에게 사랑을 보내는 걷기, 의식하고 먹는 식사, 하루의 일과, 오후 3시 수제 그릭요거트, 그리고 크리스마스 동파육 식탁에 대한 기록입니다.">
+<meta name="description" content="《80세 슈퍼에이저 프로젝트》 2부 몸. 80세의 나에게 사랑을 보내는 걷기, 의식하고 먹는 식사, 하루의 일과, 오후 3시 수제 그릭요거트, 그리고 크리스마스 동파육 식탁에 대한 기록입니다. 산책하다 찍은 노을·철쭉 산책길·강가 사진 세 장을 더했습니다.">
 <link rel="canonical" href="https://superagers80.com/book/part2-daily/">
 <meta name="theme-color" content="#0b1120">
 <meta property="og:type" content="article">
@@ -54,6 +54,42 @@
   .d-guide li:first-child { border-top: 1px solid var(--line); }
 
   .d-src { margin: 1.4em 0 0; font-size: .74em; line-height: 1.85; color: var(--ivory-52); }
+
+  /* ── 산책 사진 세 장 — 노을 한 장 + 철쭉·강가 두 장 ─────────────────── */
+  .d-gal-note { margin: .2em 0 1.4em; font-size: .84em; line-height: 1.85; color: var(--ivory-72); }
+  .d-gal { margin: 0 0 1.2em; }
+  .d-fig {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .025);
+    box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+  }
+  .d-fig img { display: block; width: 100%; height: auto; background: var(--night-2); }
+  .d-fig figcaption {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--line);
+    font-size: .72em;
+    line-height: 1.65;
+    color: var(--ivory-52);
+    word-break: keep-all;
+  }
+  .d-fig--hero { margin: 0 0 14px; }
+  .d-fig--hero figcaption { text-align: center; }
+  .d-gal-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .d-gal-row figcaption { padding: 10px 12px 12px; font-size: .7em; line-height: 1.62; text-align: left; }
+  @media (min-width: 640px) {
+    /* 1.5 : 1 칸에 3:2 · 1:1 비율 — 두 사진 높이가 같아 나란히 끝이 맞습니다 */
+    .d-gal-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .d-gal-row .d-fig img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 55%; }
+    .d-gal-row .d-fig--river img { aspect-ratio: 1 / 1; object-position: 50% 50%; }
+  }
 </style>
 </head>
 
@@ -196,11 +232,25 @@
         <p>“오늘 하루, 나는 80세의 나에게 무엇을 보내고 있나요? 걸어 본 길, 나를 위해 고른 음식 한 가지를 떠올려 보세요.”</p>
       </div>
 
-      <div class="slot">
-        <span class="slot-icon" aria-hidden="true">▣</span>
-        <p class="slot-kicker">채울 자리 · 사진</p>
-        <p class="slot-title">한강변·뒷산·비 오는 저녁 공원의 산책 사진</p>
-        <p class="slot-note">산책하며 찍어 둔 사진이 도착하면 이 자리에 놓습니다.</p>
+      <h3 class="sub-title">산책하며 담은 세 장면</h3>
+      <p class="d-gal-note">산책하다 찍어 둔 하늘과 길, 강가의 사진 세 장입니다.</p>
+
+      <div class="d-gal">
+        <figure class="d-fig d-fig--hero">
+          <img src="img/walk-sunset.jpg" alt="붉은 노을과 금빛 구름이 번진 하늘 아래 나무와 건물이 서 있는 저녁 풍경" loading="lazy" width="1400" height="788">
+          <figcaption>걷다 올려다본 노을빛 하늘</figcaption>
+        </figure>
+
+        <div class="d-gal-row">
+          <figure class="d-fig d-fig--azalea">
+            <img src="img/walk-azalea.jpg" alt="진분홍 철쭉과 초록 나무가 양옆으로 펼쳐진 돌바닥 산책길" loading="lazy" width="1280" height="720">
+            <figcaption>철쭉이 흐드러진 산책길</figcaption>
+          </figure>
+          <figure class="d-fig d-fig--river">
+            <img src="img/walk-river.jpg" alt="연분홍 구름이 뜬 저녁 하늘 아래 산과 긴 다리가 비치는 잔잔한 강물" loading="lazy" width="1400" height="1400">
+            <figcaption>해 질 녘, 잔잔한 강가와 다리</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
