@@ -29,6 +29,16 @@
   word-break: keep-all;
 }
 
+/* ── 가로 사진 한 장 — 원래 비율 그대로, 잘림 없음 ──────────────────── */
+.s-fig--wide {
+  width: min(100%, 36rem);
+}
+.s-fig--wide img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: initial;
+}
+
 /* ── 사진 세 장 갤러리 — 모바일 1열, 넓은 화면 3열 ───────────────────── */
 .s-gallery-note {
   margin: .2em 0 1.4em;
@@ -64,5 +74,6 @@
 
 @media (max-width: 560px) {
   .s-fig { width: min(100%, 18rem); }
+  .s-fig--wide { width: 100%; }
   .s-gallery .s-fig { width: 100%; }
 }
