@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "about": "지니숍 페이지, 하루 마을 부엌 장면, 중간 광고 띠가 함께 읽는 제품 파일입니다. 링크가 바뀌면 여기 한 곳만 고칩니다. show 가 false 인 제품은 화면에 나오지 않습니다. label 은 '수익 링크' 또는 '제가 판매'. 쇼핑커넥트 상품은 connect 를 true 로 두면 쇼핑커넥트 문구가 따로 붙습니다. story 는 펼친 카드에 나오는 지니의 이야기이고, blank 는 지니님 한마디를 채울 자리입니다(채우면 blank 대신 why 에 넣기). book 은 books 의 id. no_buy 가 true 면 구매 버튼과 링크 표시 없이 이야기만 보입니다.",
   "slots": [
     {
@@ -161,14 +161,13 @@
       "store": "쿠팡",
       "label": "수익 링크",
       "note": "아침에 단백질과 함께 한 큰술 먹고, 체중 관리가 필요할 때는 디카페인 커피에 넣어 방탄커피로 마십니다.",
-      "url": "https://influencers.coupang.com/s/superager",
+      "url": "https://link.coupang.com/a/jPO3PMR7IW",
       "image": "img/mct-oil.webp",
       "seen_in": [
         {
           "text": "아침 7시 집 부엌"
         }
       ],
-      "todo": "쿠팡 모음 링크를 이 제품 하나로 가는 개별 링크로 바꾸기",
       "story": {
         "hook": "제가 가장 아끼는 한 스푼",
         "why": [

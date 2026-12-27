@@ -1,5 +1,5 @@
 /* ==========================================================================
-   지니숍 — 잠깐, 광고 듣고 가실게요   shop/shop.css
+   지니숍 — 제가 매일 먹는 것들입니다   shop/shop.css
    「지니의 하루 마을」 기획안의 지니숍 화면 스타일:
    크림 바탕, 흰 카드, 코랄 강조, 청록 표시. 어두운 배경·네온은 쓰지 않습니다.
    ========================================================================== */
@@ -40,7 +40,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-
 .eyebrow { margin: 0 0 10px; font-size: 17px; font-weight: 600; color: var(--teal); }
 .eyebrow .time { font-size: 18px; margin-right: 4px; }
 h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -.03em; }
-.lead { margin: 12px 0 24px; font-size: clamp(18px, 2.2vw, 21px); color: var(--soft); }
+.lead { margin: 14px 0 22px; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.7; color: var(--soft); }
+.hook { margin: 0 0 10px; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.4; font-weight: 800; letter-spacing: -.01em; }
+.hook b { color: var(--coral-ink); font-weight: 900; }
 
 .disclose {
   max-width: 860px;
