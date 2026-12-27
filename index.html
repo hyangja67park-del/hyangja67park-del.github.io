@@ -57,13 +57,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,87,.2)}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+nav button,nav a{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+nav a:hover,nav button:hover{color:var(--ink)}
 nav button[aria-current=true]{color:var(--ink);background:var(--deep);font-weight:700}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 main.band{padding-top:14px}
 h1{text-wrap:balance;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0;font-weight:800;letter-spacing:-.02em}
 .lead{color:var(--soft);font-size:17px;margin:6px 0 0;max-width:34em;text-wrap:balance}
+.intro{display:flex;align-items:center;gap:14px;margin-top:10px}
+.intro .lead{margin:0;min-width:0}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line),0 6px 16px rgba(120,80,40,.2);background:var(--deep)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:0 26px;min-height:48px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 22px rgba(46,36,30,.22);transition:transform .18s ease,box-shadow .18s ease}
 .cta i{font-style:normal;display:inline-block;transition:transform .18s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(46,36,30,.3)}
@@ -105,7 +109,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .chip[aria-pressed=true] small{color:#d8f3f1}
 /* card */
-.card{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 14px 34px rgba(120,80,40,.12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px)}
+.card{margin-top:22px;scroll-margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 14px 34px rgba(120,80,40,.12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px)}
 @media(max-width:820px){.card{grid-template-columns:minmax(0,1fr)}}
 .ch{color:var(--teal);font-weight:700;font-size:16px}
 .card h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:8px 0;letter-spacing:-.02em}
@@ -127,21 +131,24 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 footer{color:var(--soft);font-size:14px;background:var(--deep);border-top:1px solid var(--line)}
 footer p{margin:4px 0}
-@media(max-width:600px){.spot b{font-size:13px;padding:5px 10px;bottom:40px}.spot[aria-pressed=true] b::before{content:"지금 · "}.bar{grid-template-columns:minmax(0,1fr)}.play{justify-self:start}.clock{text-align:left}.cta{margin-top:14px;padding:0 22px;font-size:17px}}
+@media(max-width:600px){.spot b{font-size:13px;padding:5px 10px;bottom:40px}.spot[aria-pressed=true] b::before{content:"지금 · "}.bar{grid-template-columns:minmax(0,1fr)}.play{justify-self:start}.clock{text-align:left}.intro{gap:12px;margin-top:8px}.avatar{width:48px;height:48px}.cta{margin-top:14px;padding:0 22px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cta:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="band">
   <a class="logo" href="#" aria-label="슈퍼에이저 지니 처음으로"><i></i>슈퍼에이저 지니</a>
-  <nav id="nav" aria-label="장소 바로가기"></nav>
+  <nav id="nav" aria-label="주요 메뉴"></nav>
 </header>
 <main class="band">
  <div class="wrap">
   <div class="top">
     <div>
-      <h1>지니의 하루가 <br>이 동네에 다 있습니다</h1>
-      <p class="lead">시계를 움직이면 동네의 하루가 흐릅니다. 불이 켜진 곳을 누르면 그 시간의 지니를 만나요.</p>
+      <h1>80세의 삶은 80세에 시작되지 않습니다.</h1>
+      <div class="intro">
+        <img class="avatar" src="assets/img/jini-portrait.jpg" alt="슈퍼에이저 지니 박향자" width="56" height="56" decoding="async">
+        <p class="lead">60세부터 80세의 나를 준비하는 슈퍼에이저 지니, 박향자입니다. 매일 걷고, 배우고, 쓰고, 만듭니다.</p>
+      </div>
       <a class="cta" href="https://superagers80.com/book/prologue/">프롤로그부터 읽기 <i aria-hidden="true">→</i></a>
     </div>
     <div class="clock" aria-live="polite"><span id="time">09:00</span><small id="when">오전, 카페</small></div>
@@ -167,7 +174,7 @@ footer p{margin:4px 0}
   </div>
   <div class="chips" id="chips"></div>
   <article class="card" id="card" aria-live="polite"></article>
-  <p class="note">이미지는 AI로 만든 연출 장면입니다. 목록의 링크와 AI 수업 일정은 실제이고, 그 밖의 안내 문구는 예시입니다.</p>
+  <p class="note">이 마을은 지니의 실제 일상을 바탕으로 AI로 연출한 공간입니다.</p>
  </div>
 </main>
 <footer class="band"><div class="wrap">
@@ -176,7 +183,7 @@ footer p{margin:4px 0}
 <script>
 {
 const S=[
- {id:"cafe",h:9,x:58,y:61,place:"카페",when:"오전",short:"웹책",ch:"오전 9시 · 카페 · 웹책",title:"매일 30분, 카페에서 책을 씁니다",sub:"20년 뒤의 나를 정하고 오늘부터 사는 1년의 기록",body:"뇌, 몸, 관계, 삶과 일, 의미. 다섯 개의 문으로 된 웹책을 이 창가에서 한 장씩 씁니다.",items:[
+ {id:"cafe",h:9,x:58,y:61,place:"카페",when:"오전",short:"웹책",nav:"/book/",ch:"오전 9시 · 카페 · 웹책",title:"매일 30분, 카페에서 책을 씁니다",sub:"20년 뒤의 나를 정하고 오늘부터 사는 1년의 기록",body:"뇌, 몸, 관계, 삶과 일, 의미. 다섯 개의 문으로 된 웹책을 이 창가에서 한 장씩 씁니다.",items:[
   ["프롤로그 · 2046년, 80세의 나","웹책","https://superagers80.com/book/prologue/"],
   ["음치에 박치인 내가, 노래를 만듭니다","견본 장","https://superagers80.com/book/part4-music/"],
   ["웹책 대문","다섯 개의 문 전체","https://superagers80.com/book/"],
@@ -188,19 +195,19 @@ const S=[
   ["100세에도 움직이는 사람","몸","https://youtu.be/4Qy7p-k7RG8"],
   ["밥 한 공기의 탄수화물","몸","https://youtu.be/4lPCPmFPY6Y"],
   ["연구소 채널 보기","유튜브","https://www.youtube.com/channel/UCxgC5XxEXJVwaZNehaJbLpw"]]},
- {id:"home",h:13.5,x:24,y:72,place:"집 부엌",when:"오후",short:"지니숍",ch:"오후 1시 30분 · 집 부엌 · 지니숍",title:"잠깐, 광고 듣고 가실게요",sub:"아침 루틴에 늘 있는 것들",ad:1,body:"2026년 겨울부터 제 아침 식탁에 있던 것들입니다. 직접 먹어 보고 좋았던 것만 소개합니다.",items:[
-  ["지니숍에서 전부 보기","12가지 이야기와 따라 하기 레시피","/shop/","지니숍"],
+ {id:"home",h:13.5,x:24,y:72,place:"집 부엌",when:"오후",short:"지니숍",nav:"/shop/",ch:"오후 1시 30분 · 집 부엌 · 지니숍",title:"잠깐, 광고 듣고 가실게요",sub:"아침 루틴에 늘 있는 것들",ad:1,body:"2026년 겨울부터 제 아침 식탁에 있던 것들입니다. 직접 먹어 보고 좋았던 것만 소개합니다.",items:[
+  ["지니숍에서 전부 보기","13가지 이야기와 따라 하기 레시피","/shop/","지니숍"],
   ["MCT 오일 · 마이노멀","아침 커피에 한 숟갈","https://influencers.coupang.com/s/superager","수익 링크"],
   ["수제 요거트 재료","서울우유 + 불가리스","https://influencers.coupang.com/s/superager","수익 링크"],
   ["케이2마그본 · 하이리빙","제 스마트스토어","https://smartstore.naver.com/h-2mall/products/13275675549","제가 판매"]]},
- {id:"shops",h:15.5,x:67,y:17,place:"가게 거리",when:"오후",short:"동네가게 살리기",ch:"오후 3시 30분 · 가게 거리 · 동네가게 살리기 프로젝트",title:"동네 가게를 홈페이지로 살립니다",sub:"온기웍스",body:"\"손님이 우리 가게를 못 찾아요.\" 이런 고민에 가게의 온기를 담은 홈페이지로 답합니다.",items:[
+ {id:"shops",h:15.5,x:67,y:17,place:"가게 거리",when:"오후",short:"동네가게 살리기",nav:"https://hyangja67park-del.github.io/ongi-web/",ch:"오후 3시 30분 · 가게 거리 · 동네가게 살리기 프로젝트",title:"동네 가게를 홈페이지로 살립니다",sub:"온기웍스",body:"\"손님이 우리 가게를 못 찾아요.\" 이런 고민에 가게의 온기를 담은 홈페이지로 답합니다.",items:[
   ["1분 무료 자가진단","우리 가게 홈페이지 점수 보기","https://hyangja67park-del.github.io/ongi-web/free-check/"],
   ["쌍송 무농약 딸기체험농장","남양주 조안면 · 12월~6월 딸기 따기 체험","https://ssangsong.kr/"],
   ["샛별조명","설치 전·후 비교가 있는 조명가게","https://saetbyeollighting.kr/"],
   ["온기웍스","요금과 상담","https://hyangja67park-del.github.io/ongi-web/"]]},
  {id:"plaza",h:18,x:62,y:84,place:"광장",when:"저녁",short:"함께하기",ch:"저녁 6시 · 광장 · 함께하기",title:"많지 않아도 됩니다, 같은 방향이면 됩니다",sub:"슈퍼에이저 건강 루틴랩",body:"매주 스터디와 매월 건강 루틴 강연을 함께합니다. 같은 길을 걷는 분들이 모이는 광장입니다.",items:[
   ["슈퍼에이저 건강 루틴랩","오픈카톡방 들어가기","https://open.kakao.com/o/gsPDO8Zh"]]},
- {id:"window",h:21,x:22,y:60,place:"집 창가",when:"밤",short:"북극성",ch:"밤 9시 · 집 창가 · 북극성",title:"하루를 노래로 닫습니다",sub:"AI와 함께 만든 북극성의 노래",body:"과거를 읽고 미래를 준비하는 노래. 오늘의 기록을 적고, 한 곡을 듣고 잠듭니다.",items:[
+ {id:"window",h:21,x:22,y:60,place:"집 창가",when:"밤",short:"북극성",nav:"https://www.youtube.com/channel/UCisz5hIsGj5ruIjsESwlMDA",navExt:1,ch:"밤 9시 · 집 창가 · 북극성",title:"하루를 노래로 닫습니다",sub:"AI와 함께 만든 북극성의 노래",body:"과거를 읽고 미래를 준비하는 노래. 오늘의 기록을 적고, 한 곡을 듣고 잠듭니다.",items:[
   ["현역","북극성 앨범 01","https://youtu.be/aeXl2-cgquo"],
   ["부캐","북극성 앨범 02","https://youtu.be/JpUnYDqOsQU"],
   ["북극성 채널","유튜브","https://www.youtube.com/channel/UCisz5hIsGj5ruIjsESwlMDA"]]}
@@ -222,7 +229,7 @@ film.addEventListener("loadeddata",()=>{filmOK=true;$("town").classList.add("fil
 film.addEventListener("error",()=>{filmOK=false;$("town").classList.remove("film")});
 $("spots").innerHTML=S.map((s,i)=>`<button class="spot" type="button" data-i="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.place)} · ${esc(s.short)}"><i></i><b>${esc(s.place)}</b></button>`).join("");
 $("chips").innerHTML=S.map((s,i)=>`<button class="chip" type="button" data-i="${i}"><small>${fmt(s.h)}</small>${esc(s.short)}</button>`).join("");
-$("nav").innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${esc(s.short)}</button>`).join("");
+$("nav").innerHTML=S.map((s,i)=>s.nav?`<a href="${esc(s.nav)}"${s.navExt?' target="_blank" rel="noopener"':""}>${esc(s.short)}</a>`:`<button type="button" data-i="${i}">${esc(s.short)}</button>`).join("");
 function fmt(h){const m=Math.round((h%1)*60);return `${String(Math.floor(h)).padStart(2,"0")}:${String(m).padStart(2,"0")}`}
 function light(h){let w=[0,0,0,0];for(let k=0;k<KEY.length-1;k++){const [a,ia]=KEY.at(k),[b,ib]=KEY.at(k+1);if(h>=a&&h<=b){const t=(h-a)/(b-a);w[ia]+=1-t;w[ib]+=t;break}}imgs.forEach((im,i)=>{im.style.opacity=Math.min(1,w.at(i)+(i===0?0:0)).toFixed(3)});imgs[0].style.opacity=Math.max(+imgs[0].style.opacity,0.001)}
 function nearest(h){let best=0,d=99;S.forEach((s,i)=>{const dd=Math.abs(s.h-h);if(dd<d){d=dd;best=i}});return best}
@@ -267,7 +274,8 @@ function draw(){
 function go(i){sound=true;stop();cur=i;hour=S[i].h;chimeNow();draw()}
 function chimeNow(){const keep=cur;chime();cur=keep}
 function stop(){autoFilm=false;if(timer){clearInterval(timer);timer=null}if(playing){playing=false;film.pause()}$("play").textContent="▶ 하루 재생"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
+function scrollToCard(){const c=$("card");if(!c)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;try{c.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}catch(err){c.scrollIntoView()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;go(+b.dataset.i);if(b.classList.contains("spot")||b.closest("nav"))scrollToCard()});
 $("hour").addEventListener("input",e=>{sound=true;stop();hour=+e.target.value;draw()});
 function playFilm(){seek(hour);playing=true;film.playbackRate=0.7;film.play().catch(()=>{playing=false;fallbackPlay()});const loop=()=>{if(!playing)return;hour=Math.min(22,6+16*film.currentTime/film.duration);drawNoSeek();if(film.ended||hour>=22){stop();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 $("play").addEventListener("click",()=>{sound=true;if(timer||playing){stop();return}if(hour>=22)hour=6;$("play").textContent="❚❚ 멈춤";
@@ -282,6 +290,8 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 let rt=0;addEventListener("resize",()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{placed=-1;placeLabel()})});
 if(document.fonts?.ready)document.fonts.ready.then(()=>{placed=-1;placeLabel()});
 addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;(window.requestIdleCallback||(f=>setTimeout(f,500)))(loadFilm,{timeout:1500})});
+const homeIx=S.findIndex(s=>s.id==="home");
+fetch("assets/data/products.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(d=>{const c=(d.products||[]).filter(p=>p.show!==false).length;if(c>0){S[homeIx].items[0][1]=`${c}가지 이야기와 따라 하기 레시피`;if(cur===homeIx)card()}}).catch(()=>{});
 }
 </script>
 </body>

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json?v=20261227c";
+  var DATA_URL = "../assets/data/products.json?v=20261228";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -138,8 +138,16 @@
     });
     function fromHash() {
       var m = /^#p-([\w-]+)$/.exec(location.hash);
-      var el = m && document.getElementById("p-" + m[1]);
-      if (el && el.classList.contains("card")) openOnly(el, true);
+      if (m) {
+        var el = document.getElementById("p-" + m[1]);
+        if (el && el.classList.contains("card")) openOnly(el, true);
+        return;
+      }
+      var r = /^#(r-[\w-]+)$/.exec(location.hash);
+      if (r) {
+        var rec = document.getElementById(r[1]);
+        if (rec) rec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
     window.addEventListener("hashchange", fromHash);
     fromHash();
