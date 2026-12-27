@@ -107,6 +107,32 @@ mark {
 }
 .w-video figcaption a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 
+/* ── ChatGPT와 처음 만난 날 — 대화 캡처 ───────────────────────────────── */
+.w-fig {
+  margin: 1.7em auto 1.9em;
+  width: min(100%, 40rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--night-2);
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+}
+.w-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.w-fig figcaption {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, .025);
+  font-size: .72em;
+  line-height: 1.7;
+  color: var(--ivory-52);
+  text-align: center;
+  word-break: keep-all;
+}
+
 /* ── 마지막 문장을 세워 두는 자리 ──────────────────────────────────────── */
 .w-insight {
   text-align: left;

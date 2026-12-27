@@ -1,0 +1,94 @@
+/* ==========================================================================
+   3부 관계 · 「나만의 미니 하버드 연구 — 모래 위에 다시 쓰는 관계」
+   이 장에서만 쓰는 사진·질문·답변 상자들. 공통 껍데기(book.css)는 건드리지 않습니다.
+   ========================================================================== */
+
+/* ── 세로 사진 한 장 (1988년 11월 1일) ─────────────────────────────────── */
+.h-fig {
+  margin: 1.7em auto 1.9em;
+  width: min(100%, 17.5rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+}
+.h-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--night-2);
+}
+.h-fig figcaption {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  font-size: .72em;
+  line-height: 1.65;
+  color: var(--ivory-52);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ── 독자에게 건네는 질문 ─────────────────────────────────────────────── */
+.h-ask {
+  margin: 1.6em 0 1.8em;
+  padding: clamp(16px, 3vw, 20px) clamp(18px, 3.4vw, 24px);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(226, 184, 87, .09), transparent 82%);
+}
+.h-ask-k {
+  font-size: .68em;
+  letter-spacing: .2em;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 0 0 .55em;
+}
+.h-ask p:last-child {
+  font-family: var(--serif);
+  font-size: .98em;
+  line-height: 1.85;
+  color: var(--gold-soft);
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* ── 7문항 답변 ───────────────────────────────────────────────────────── */
+.qa {
+  margin: 0 0 14px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+}
+.qa-q {
+  display: flex;
+  gap: .6em;
+  align-items: baseline;
+  font-family: var(--serif);
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--gold-soft);
+  margin: 0 0 .55em;
+  word-break: keep-all;
+}
+.qa-no {
+  flex: none;
+  font-family: var(--serif);
+  font-size: .9em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.qa-a {
+  font-size: .95em;
+  line-height: 1.85;
+  color: var(--ivory-88);
+  margin: 0;
+  word-break: keep-all;
+}
+
+@media (max-width: 560px) {
+  .h-fig { width: min(100%, 15rem); }
+  .qa { padding: 14px 15px 16px; }
+  .qa-a { font-size: .92em; }
+}

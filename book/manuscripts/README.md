@@ -1,6 +1,6 @@
 # 웹책 편집용 마크다운 원고 (`book/manuscripts/`)
 
-《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 15개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
+《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 16개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
 **표준 5단 구조**로 정리한 마크다운 원고입니다. 웹페이지(`book/<챕터>/index.html`)의 본문·사진·영상·출처를 그대로 옮겼습니다.
 
 | 파일 | 챕터 | 라이브 |
@@ -10,6 +10,7 @@
 | `02-part1-martha.md` | 1부 뇌 · 마사 스튜어트의 책과 나의 앱 사이에 있는 것 | https://superagers80.com/book/part1-martha/ |
 | `03-part2-fasting.md` | 2부 몸 · 일주일, 숫자는 거의 그대로였습니다 | https://superagers80.com/book/part2-fasting/ |
 | `05-part3-relation.md` | 3부 관계 · 관계의 양과 질 점검표 | https://superagers80.com/book/part3-relation/ |
+| `15-part3-harvard.md` | 3부 관계 · 나만의 미니 하버드 연구 — 모래 위에 다시 쓰는 관계 | https://superagers80.com/book/part3-harvard/ |
 | `06-part3-seven.md` | 3부 관계 · 일곱 명이면 충분합니다 | https://superagers80.com/book/part3-seven/ |
 | `04-part3-jeju.md` | 3부 관계 · 사람을 채우는 일, 나를 채우는 일 | https://superagers80.com/book/part3-jeju/ |
 | `10-part3-mother.md` | 3부 관계 · 마지막 인사, 가장 오래된 관계 (어머님 편) | https://superagers80.com/book/part3-mother/ |
@@ -21,7 +22,7 @@
 | `12-part5-neighbors.md` | 5부 의미 · 샛별조명에서 시작된 일 — 작은 기술로 이웃을 살리다 | https://superagers80.com/book/part5-neighbors/ |
 | `13-part5-meaning.md` | 5부 의미 · 80세의 내가 남길 한 줄 — 북극성처럼 | https://superagers80.com/book/part5-meaning/ |
 
-> 2026-12-27 재편: 「언니와 함께 걷는 삶」을 5부 의미 → 3부 관계(여섯 번째 장)로 옮기고(`11-part3-sister.md`), 3부 관계에 「큰곰자리 같은 큰오빠와 새언니」를 다섯 번째 장으로 새로 세웠습니다(`14-part3-bigbrother.md`). 5부 의미는 「샛별조명에서 시작된 일」→「80세의 내가 남길 한 줄」 2장입니다. 옛 주소 `/book/part5-sister/`는 `/book/part3-sister/`로 안내하는 리다이렉트 페이지만 남겨 두었습니다.
+> 2026-12-27 재편: 3부 관계는 7장(점검표 → 「나만의 미니 하버드 연구」 → 일곱 명 → 제주 → 어머님 → 큰오빠·새언니 → 언니)입니다. 「언니와 함께 걷는 삶」을 5부 의미 → 3부 관계(일곱 번째 장)로 옮기고(`11-part3-sister.md`), 「큰곰자리 같은 큰오빠와 새언니」(`14-part3-bigbrother.md`)와 「나만의 미니 하버드 연구」(`15-part3-harvard.md`)를 새로 세웠습니다. 5부 의미는 「샛별조명에서 시작된 일」→「80세의 내가 남길 한 줄」 2장입니다. 옛 주소 `/book/part5-sister/`는 `/book/part3-sister/`로 안내하는 리다이렉트 페이지만 남겨 두었습니다.
 
 ## 표준 5단 구조
 

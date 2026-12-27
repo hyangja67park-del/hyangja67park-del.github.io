@@ -81,6 +81,12 @@ window.SUPERAGER_BOOK = {
           note: "내 삶에 지원을 제공하는 원천 · 일곱 영역 점검, 내 점검표 인쇄·PDF, 강의용 빈 양식"
         },
         {
+          title: "나만의 미니 하버드 연구 — 모래 위에 다시 쓰는 관계",
+          status: "쓰는 중",
+          url: "./book/part3-harvard/",
+          note: "1988년 대학 1학년 사진 · 미니 하버드 연구 7문항 · 밑줄 3개 · 빈칸 채우는 중"
+        },
+        {
           title: "일곱 명이면 충분합니다",
           status: "다듬는 중",
           url: "./book/part3-seven/"
