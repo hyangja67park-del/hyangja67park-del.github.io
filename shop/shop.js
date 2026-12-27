@@ -148,7 +148,9 @@
     var img = imgSrc(r.image);
     var ing = (r.ingredients || []).map(function (i) {
       var p = i.product && byId[i.product];
-      return "<li>" + (p ? '<a href="#p-' + esc(p.id) + '">' + esc(i.text) + "</a>" : esc(i.text)) + "</li>";
+      return p
+        ? '<li class="ing-pill"><a class="ing-btn" href="#p-' + esc(p.id) + '">' + esc(i.text) + "</a></li>"
+        : "<li>" + esc(i.text) + "</li>";
     }).join("");
     var steps = (r.steps || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     var alt = r.image_alt || (r.title + " 재료가 놓인 아침 식탁");
