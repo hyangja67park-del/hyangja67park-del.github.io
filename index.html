@@ -135,10 +135,67 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 .tag.mine{background:rgba(255,107,87,.14);color:#d9483a}
 .go{flex:none;color:var(--teal);font-size:22px}
 .note{font-size:14px;color:var(--soft);margin-top:12px}
+/* home sections: 대표 바로가기 · 이달의 소식 · 소개 */
+:root{--teal-ink:#14706c;--coral-ink:#d9483a;--wood-ink:#8a5a2b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--teal-ink:#5cc7c3;--coral-ink:#ff9a8c;--wood-ink:#dcae7d}}
+:root[data-theme=dark]{--teal-ink:#5cc7c3;--coral-ink:#ff9a8c;--wood-ink:#dcae7d}
+.home-sec{margin-top:clamp(44px,5.5vw,72px);scroll-margin-top:16px}
+main .wrap{container-type:inline-size}
+.sec-head{margin-bottom:clamp(14px,2vw,22px)}
+.sec-head .ch{margin:0 0 4px;font-size:15px;letter-spacing:.01em}
+.sec-head h2{margin:0;font-size:clamp(24px,2.8vw,32px);line-height:1.2;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.sec-lead{margin:8px 0 0;color:var(--soft);font-size:16px}
+.shortcuts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:760px){.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@container (min-width:430px) and (max-width:669px){.shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.shortcut:last-child{grid-column:1/-1}}
+.shortcut{display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:24px;text-decoration:none;box-shadow:0 10px 26px rgba(120,80,40,.09);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.shortcut:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 16px 32px rgba(120,80,40,.16)}
+.shortcut:active{transform:translateY(0)}
+.shortcut .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.shortcut .ico svg{width:24px;height:24px}
+.shortcut.s1 .ico{background:rgba(29,138,135,.13);color:var(--teal-ink)}
+.shortcut.s2 .ico{background:rgba(255,107,87,.14);color:var(--coral-ink)}
+.shortcut.s3 .ico{background:rgba(185,130,79,.18);color:var(--wood-ink)}
+.shortcut h3{margin:4px 0 0;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.shortcut .sub{margin:0 0 6px;color:var(--soft);font-size:16px}
+.shortcut .btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--teal);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.01em;box-shadow:0 8px 18px rgba(29,138,135,.24);transition:box-shadow .18s ease}
+.shortcut .btn i{font-style:normal;transition:transform .18s ease}
+.shortcut:hover .btn{box-shadow:0 12px 24px rgba(29,138,135,.34)}
+.shortcut:hover .btn i{transform:translateX(4px)}
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,16px)}
+.news-card{display:flex;flex-direction:column;gap:6px;padding:clamp(16px,1.8vw,20px) clamp(16px,2vw,22px);background:var(--panel);border:1px solid var(--line);border-radius:20px;text-decoration:none;box-shadow:0 8px 22px rgba(120,80,40,.07);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.news-card:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px rgba(120,80,40,.14)}
+.news-card:active{transform:translateY(0)}
+.ntag{align-self:flex-start;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:4px}
+.ntag.t1{background:rgba(29,138,135,.13);color:var(--teal-ink)}
+.ntag.t2{background:rgba(255,107,87,.14);color:var(--coral-ink)}
+.ntag.t3{background:rgba(185,130,79,.18);color:var(--wood-ink)}
+.ntag.t4{background:var(--deep);color:var(--ink)}
+.ntitle{font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.nmeta{color:var(--soft);font-size:14.5px;line-height:1.45}
+.narr{margin-top:auto;align-self:flex-end;padding-top:4px;color:var(--teal-ink);font-weight:800;font-size:18px;line-height:1;transition:transform .18s ease}
+.news-card:hover .narr{transform:translateX(4px)}
+.about{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,2.8vw,30px);box-shadow:0 14px 34px rgba(120,80,40,.12)}
+.about-top{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,2.2vw,24px);row-gap:4px;align-items:center}
+.about-photo{grid-column:1;grid-row:1 / span 2;align-self:center;width:clamp(88px,7vw,104px);height:clamp(88px,7vw,104px);border-radius:26px;object-fit:cover;object-position:50% 22%;border:1px solid var(--line);box-shadow:0 8px 20px rgba(120,80,40,.18);background:var(--deep)}
+.about-name{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:clamp(22px,2.2vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.about-name span{font-size:16px;font-weight:700;color:var(--soft);margin-left:4px;white-space:nowrap}
+.about-facts{grid-column:2;grid-row:2;align-self:start;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.about-facts li{position:relative;padding-left:16px;font-size:16px;line-height:1.5}
+.about-facts li::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.about-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2.4vw,24px);padding-top:clamp(16px,2.2vw,22px);border-top:1px solid var(--line)}
+.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;max-width:100%;padding:0 clamp(14px,1.6vw,20px);border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:clamp(15px,1.15vw,16px);font-weight:700;letter-spacing:-.01em;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.cbtn svg{flex:none}
+.cbtn:hover{transform:translateY(-2px);border-color:var(--teal)}
+.cbtn:active{transform:translateY(0)}
+.cbtn--tel{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800;font-size:clamp(16px,1.25vw,17px);box-shadow:0 8px 18px rgba(29,138,135,.28)}
+.cbtn--tel:hover{box-shadow:0 12px 24px rgba(29,138,135,.36)}
+.cbtn .ext{font-style:normal}
+@media(max-width:640px){.news{grid-template-columns:minmax(0,1fr)}.about-top{column-gap:16px}.about-photo{grid-row:1;align-self:start;width:88px;height:88px;border-radius:22px}.about-name{align-self:center}.about-name span{display:block;margin-left:0}.about-facts{grid-column:1 / -1;margin-top:12px}}
 footer{color:var(--soft);font-size:14px;background:var(--deep);border-top:1px solid var(--line)}
 footer p{margin:4px 0}
 @media(max-width:600px){.spot b{font-size:13px;padding:5px 10px;bottom:40px}.spot[aria-pressed=true] b::before{content:"지금 · "}.bar{grid-template-columns:minmax(0,1fr)}.play{justify-self:start}.clock{text-align:left}.intro{gap:12px;margin-top:8px}.avatar{width:48px;height:48px}.cta{margin-top:14px;padding:0 22px;font-size:17px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cta:hover,.tel a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cta:hover,.tel a:hover,.shortcut:hover,.news-card:hover,.cbtn:hover{transform:none}.shortcut:hover .btn i,.news-card:hover .narr{transform:none}}
 </style>
 </head>
 <body>
@@ -181,6 +238,93 @@ footer p{margin:4px 0}
   <div class="chips" id="chips"></div>
   <article class="card" id="card" aria-live="polite"></article>
   <p class="note">이 마을은 지니의 실제 일상을 바탕으로 AI로 연출한 공간입니다.</p>
+
+  <section class="home-sec" id="start" aria-labelledby="h-start">
+    <div class="sec-head">
+      <p class="ch">처음 오셨다면 여기부터</p>
+      <h2 id="h-start">세 가지 대표 바로가기</h2>
+    </div>
+    <div class="shortcuts">
+      <a class="shortcut s1" href="/book/">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.8 4.5 4.5 4.5v13c3.3 0 5.7.7 7.5 2 1.8-1.3 4.2-2 7.5-2v-13c-3.3 0-5.7.7-7.5 2Z"/><path d="M12 6.5v13"/></svg></span>
+        <h3>웹책</h3>
+        <p class="sub">80세를 준비하는 기록</p>
+        <span class="btn">무료로 읽기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="shortcut s2" href="/shop/">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 8.5c0-1 .8-1.2.8-2.2M12 8.5c0-1 .8-1.2.8-2.2M15 8.5c0-1 .8-1.2.8-2.2"/></svg></span>
+        <h3>지니숍</h3>
+        <p class="sub">지니의 건강한 식탁</p>
+        <span class="btn">레시피 보기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="shortcut s3" href="https://hyangja67park-del.github.io/ongi-web/free-check/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10.5V19h12v-8.5"/><path d="M12 16.5s-2.6-1.5-2.6-3.4a1.5 1.5 0 0 1 2.6-1 1.5 1.5 0 0 1 2.6 1c0 1.9-2.6 3.4-2.6 3.4Z"/></svg></span>
+        <h3>온기웍스</h3>
+        <p class="sub">동네가게 살리기</p>
+        <span class="btn">무료진단 받기 <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 이달의 지니 소식: 매달 MONTHLY_NEWS 블록의 날짜·카드 내용만 바꾸면 됩니다 -->
+  <section class="home-sec" id="news" aria-labelledby="h-news">
+    <!-- MONTHLY_NEWS_START -->
+    <div class="sec-head">
+      <p class="ch">2026년 12월</p>
+      <h2 id="h-news">이달의 지니 소식</h2>
+      <p class="sec-lead">매달 직접 쓰고 만들고 기록한 것들을 이곳에 모읍니다.</p>
+    </div>
+    <div class="news">
+      <a class="news-card" href="/book/part2-daily/">
+        <span class="ntag t1">새로 쓴 글</span>
+        <span class="ntitle">「80세의 나에게 사랑을 보내는 하루」</span>
+        <span class="nmeta">웹책 2부 · 걷기·식사·오후 3시의 요거트</span>
+        <span class="narr" aria-hidden="true">→</span>
+      </a>
+      <a class="news-card" href="/shop/#r-goldenlatte">
+        <span class="ntag t2">이달의 레시피</span>
+        <span class="ntitle">겨울 골든라떼 만들기</span>
+        <span class="nmeta">우유 · 알싸한 생강청 · 커큐민C3 맥스</span>
+        <span class="narr" aria-hidden="true">→</span>
+      </a>
+      <a class="news-card" href="https://youtu.be/3MCd6_GgOpM" target="_blank" rel="noopener">
+        <span class="ntag t3">이달의 음악</span>
+        <span class="ntitle">북극성 「버리지 않고, 더 펼친다」</span>
+        <span class="nmeta">예순에 다시 시작하는 당신에게 · 스포큰워드</span>
+        <span class="narr" aria-hidden="true">↗</span>
+      </a>
+      <a class="news-card" href="https://hyangja67park-del.github.io/ongi-web/log/" target="_blank" rel="noopener">
+        <span class="ntag t4">동네 소식</span>
+        <span class="ntitle">쌍송딸기농장·샛별조명 디지털 전환 성장기</span>
+        <span class="nmeta">온기웍스 성장기 · 홈페이지 Before → After</span>
+        <span class="narr" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <!-- MONTHLY_NEWS_END -->
+  </section>
+
+  <section class="home-sec" id="about" aria-labelledby="h-about">
+    <div class="sec-head">
+      <p class="ch">만드는 사람</p>
+      <h2 id="h-about">지니 소개 및 문의</h2>
+    </div>
+    <div class="about">
+      <div class="about-top">
+        <img class="about-photo" src="assets/img/jini-portrait.jpg" alt="박향자(슈퍼에이저 지니) 프로필 사진" width="96" height="96" loading="lazy" decoding="async">
+        <p class="about-name">박향자 <span>슈퍼에이저 지니</span></p>
+        <ul class="about-facts">
+          <li>고려대학교 사학과 졸업 · 디지털튜터 1급</li>
+          <li>남양주 정약용도서관 AI 강사 · 온기웹 스튜디오 대표</li>
+          <li>온라인 쇼핑몰 6년 운영 · 『슈퍼에이저 _80의 나』 집필 중</li>
+        </ul>
+      </div>
+      <div class="about-contact">
+        <a class="cbtn cbtn--tel" href="tel:010-2499-0516"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>010-2499-0516</a>
+        <a class="cbtn" href="mailto:hyangja67.park@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>hyangja67.park@gmail.com</a>
+        <a class="cbtn" href="https://www.youtube.com/channel/UCisz5hIsGj5ruIjsESwlMDA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 5 2.7-5 2.7Z" fill="currentColor" stroke="none"/></svg>북극성 유튜브 <span class="ext" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
  </div>
 </main>
 <footer class="band"><div class="wrap">
