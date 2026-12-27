@@ -549,7 +549,7 @@
       "title": "지니의 단백질 쉐이크",
       "when": "방탄커피 대신, 아침 대용으로",
       "slot": "morning",
-      "image": "img/recipe-shake.webp",
+      "image": "img/recipe-shake.webp?v=20261227",
       "ai_photo": true,
       "ingredients": [
         {
