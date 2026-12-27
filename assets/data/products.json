@@ -583,6 +583,61 @@
         }
       ],
       "media_note": "제가 직접 찍은 사진과 영상이에요."
+    },
+    {
+      "id": "goldenlatte",
+      "show": true,
+      "title": "겨울 골든라떼 만들기",
+      "when": "추운 겨울, 집 부엌에서 따뜻하게",
+      "slot": "day",
+      "image": "img/recipe-goldenlatte.webp",
+      "image_alt": "생강과 강황을 곁들인 노란 골든라떼 잔에 하트 모양 우유 거품이 올라간 모습",
+      "ai_photo": true,
+      "ai_photo_note": "AI로 만든 연출 사진입니다.",
+      "lead": "할리우드 배우들이 즐겨 마신다는 골든라떼를 집에서 따뜻하게 만들어 마시는 겨울 루틴이에요. 한 잔 마시면 내가 나를 대접하는 느낌이 들어 행복해져요. 우유를 60℃ 정도로 데운 뒤 커큐민과 도라지청을 넣고 블렌더로 부드럽게 갈아요.",
+      "ingredients": [
+        {
+          "text": "우유 1L"
+        },
+        {
+          "text": "엔트리 헬스 서포트 커큐민C3 맥스 한 포(2g)"
+        },
+        {
+          "text": "도라지청"
+        }
+      ],
+      "steps": [
+        "우유를 오일스킬렛에서 60℃ 정도로 따뜻하게 데워요. (1L 기준 약 10분)",
+        "엔트리 헬스 서포트 커큐민C3 맥스와 도라지청을 넣어요.",
+        "핸드블렌더로 약 1분 정도 갈아 부드러운 거품을 만들어요.",
+        "따뜻한 컵에 덜어 천천히 즐겨요."
+      ],
+      "tool": {
+        "name": "마마르떼 오일스킬렛",
+        "url": "https://naver.me/xJG6OiBl",
+        "cta": "스마트스토어에서 보기",
+        "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
+        "label": "제가 판매",
+        "store": "스마트스토어"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "img/goldenlatte-curcumin.webp",
+          "caption": "엔트리 헬스 서포트 커큐민C3 맥스 한 포(2g)"
+        },
+        {
+          "type": "image",
+          "src": "img/goldenlatte-blend.webp",
+          "caption": "핸드블렌더로 약 1분, 부드럽게 갈기"
+        },
+        {
+          "type": "image",
+          "src": "img/goldenlatte-done.webp",
+          "caption": "완성된 골든라떼"
+        }
+      ],
+      "media_note": "커큐민 한 포와 직접 만드는 과정에서 찍은 사진이에요."
     }
   ],
   "books": [

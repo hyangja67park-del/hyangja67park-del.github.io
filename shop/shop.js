@@ -151,15 +151,18 @@
       return "<li>" + (p ? '<a href="#p-' + esc(p.id) + '">' + esc(i.text) + "</a>" : esc(i.text)) + "</li>";
     }).join("");
     var steps = (r.steps || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var alt = r.image_alt || (r.title + " 재료가 놓인 아침 식탁");
     return '<article class="recipe' + (idx % 2 ? " recipe--flip" : "") + '" id="r-' + esc(r.id) + '">' +
-      (img ? '<figure class="recipe-photo"><img src="' + img + '" alt="' + esc(r.title) + ' 재료가 놓인 아침 식탁" loading="lazy">' +
-        (r.ai_photo ? "<figcaption>실제 제품 사진을 바탕으로 AI로 다듬은 연출 사진입니다.</figcaption>" : "") + "</figure>" : "") +
+      (img ? '<figure class="recipe-photo"><img src="' + img + '" alt="' + esc(alt) + '" loading="lazy">' +
+        (r.ai_photo ? "<figcaption>" + esc(r.ai_photo_note || "실제 제품 사진을 바탕으로 AI로 다듬은 연출 사진입니다.") + "</figcaption>" : "") + "</figure>" : "") +
       '<div class="recipe-body">' +
         '<p class="recipe-when"><span class="recipe-no">' + (idx + 1 < 10 ? "0" + (idx + 1) : idx + 1) + "</span>" + esc(r.when) + "</p>" +
         "<h3>" + esc(r.title) + "</h3>" +
+        (r.lead ? '<p class="recipe-lead">' + esc(r.lead) + "</p>" : "") +
         '<p class="recipe-label">재료</p><ul class="recipe-ing">' + ing + "</ul>" +
         (steps ? '<p class="recipe-label">만드는 법</p><ol class="recipe-steps">' + steps + "</ol>" : "") +
         mediaStrip(r) +
+        toolBox(r.tool) +
         '<p class="fine">재료를 누르면 아래에서 그 제품 이야기가 펼쳐집니다.</p>' +
       "</div></article>";
   }

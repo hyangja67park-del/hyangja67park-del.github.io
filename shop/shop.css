@@ -224,6 +224,7 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; font-weight
 .recipe-body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 6px; }
 .recipe-when { margin: 0; font-size: 16px; font-weight: 700; color: var(--teal); }
 .recipe h3 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 900; letter-spacing: -.02em; }
+.recipe-lead { margin: 0 0 4px; font-size: 17px; line-height: 1.75; color: var(--ink); word-break: keep-all; }
 .recipe-label { margin: 10px 0 2px; font-size: 15px; font-weight: 800; color: var(--coral-ink); }
 .recipe-ing, .recipe-steps { margin: 0; padding-left: 1.3em; font-size: 18px; line-height: 1.75; }
 .recipe-ing a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
