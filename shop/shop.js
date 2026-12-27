@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json";
+  var DATA_URL = "../assets/data/products.json?v=20261227c";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -101,6 +101,7 @@
         (p.review_no ? '<p class="review">의료기기 광고 심의필 ' + esc(p.review_no) + "</p>" : "") +
         (url && !p.no_buy ? '<a class="go" href="' + url + '" target="_blank" rel="noopener sponsored">' + esc(p.store) + "에서 보기</a>"
              : (rec ? '<a class="go go--recipe" href="#r-' + esc(rec.id) + '">' + esc(rec.title) + " 따라 하기</a>" : "")) +
+        (url && !p.no_buy && p.buy_note ? '<p class="fine buy-note">' + esc(p.buy_note) + "</p>" : "") +
         (fine ? '<p class="fine">' + fine + "</p>" : "") +
         bookBox(BOOKS[p.book]) +
         '<button class="next" type="button">다음 이야기</button>' +
