@@ -66,6 +66,12 @@ window.SUPERAGER_BOOK = {
           title: "일주일, 숫자는 거의 그대로였습니다",
           status: "다듬는 중",
           url: "./book/part2-fasting/"
+        },
+        {
+          title: "80세의 나에게 사랑을 보내는 하루 — 걷기, 식사, 오후 3시의 요거트",
+          status: "쓰는 중",
+          url: "./book/part2-daily/",
+          note: "걷기 · 의식하고 먹는 식사 · 오후 3시 수제 그릭요거트 · 동파육 식탁 · 빈칸 채우는 중"
         }
       ]
     },
