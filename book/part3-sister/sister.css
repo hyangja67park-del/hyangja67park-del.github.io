@@ -1,0 +1,68 @@
+/* ==========================================================================
+   3부 관계 · 언니와 함께 걷는 삶 — 「받은 마음을 건네는 법」
+   이 장에서만 쓰는 사진 틀. 공통 껍데기(book.css)는 건드리지 않습니다.
+   ========================================================================== */
+
+/* ── 사진 한 장 (정사각형 · 원래 비율 그대로, 얼굴 잘림 없음) ─────────── */
+.s-fig {
+  margin: 1.7em auto 1.9em;
+  width: min(100%, 22rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9);
+}
+.s-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--night-2);
+}
+.s-fig figcaption {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  font-size: .72em;
+  line-height: 1.65;
+  color: var(--ivory-52);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ── 사진 세 장 갤러리 — 모바일 1열, 넓은 화면 3열 ───────────────────── */
+.s-gallery-note {
+  margin: .2em 0 1.4em;
+  font-size: .84em;
+  line-height: 1.85;
+  color: var(--ivory-72);
+}
+
+.s-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 2em;
+  align-items: start;
+}
+.s-gallery .s-fig {
+  margin: 0;
+  width: 100%;
+}
+.s-gallery figcaption {
+  padding: 10px 12px 12px;
+  font-size: .7em;
+  line-height: 1.62;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .s-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .s-fig { width: min(100%, 18rem); }
+  .s-gallery .s-fig { width: 100%; }
+}

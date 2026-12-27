@@ -49,6 +49,16 @@
   object-fit: cover;
 }
 
+/* ── 가로로 긴 가족사진 — 잘림 없이 원래 비율 그대로 ────────────────── */
+.m-fig--wide.m-fig--pano {
+  width: min(100%, 36rem);
+}
+.m-fig--wide.m-fig--pano img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: initial;
+}
+
 /* ── 짧은 영상 ───────────────────────────────────────────────────────── */
 .m-video {
   margin: 1.7em auto 1.9em;
