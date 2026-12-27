@@ -374,6 +374,41 @@
       }
     },
     {
+      "id": "haenam-sweetpotato",
+      "show": true,
+      "name": "해남 화산농협 꿀고구마 1.5kg",
+      "slot": "day",
+      "store": "쿠팡",
+      "label": "수익 링크",
+      "note": "겨울이면 오일스킬렛에 종이호일을 깔고 210°C에서 구워 먹는 군고구마입니다. 1.5kg 한 박스로 와요.",
+      "url": "https://link.coupang.com/a/jOTQgFlark",
+      "image": "img/sweet-potato.webp",
+      "seen_in": [
+        {
+          "text": "겨울 오후 집 부엌"
+        }
+      ],
+      "todo": "쿠팡 파트너스 개별 링크(지니님 Dec 27). 링크가 쿠팡 '해남 화산농협 꿀고구마, 1.5kg, 1박스'(상품 294802126 · 옵션 929980226)로 연결되는 것을 확인. 실물 사진 4장·영상 1개를 WebP·MP4(540×960, 약 1MB)로 최적화, ai_photo 아님. 효능 표현 없이 겨울 간식 기록으로만 적음",
+      "story": {
+        "hook": "겨울 부엌의 달콤한 시간",
+        "why": [
+          "추운 겨울이면 부엌에서 군고구마를 구워요. 오일스킬렛에 종이호일을 한 장 깔고 고구마를 올린 다음, 온도 210°C에 시간은 1시간 10분으로 맞추면 돼요.",
+          "해남 화산농협 꿀고구마는 1.5kg 한 박스로 와요. 고구마 크기에 따라 굽는 시간이 달라서, 50분에서 70분 사이로 다르게 맞춰요.",
+          "한 입 베어 물면 노란 속살이 꿀처럼 달콤해요. 추운 겨울날 부엌에 군고구마 굽는 냄새가 퍼지면 그날이 조금 더 따뜻하게 느껴져요."
+        ],
+        "how": "오일스킬렛에 종이호일 깔고 고구마 올려 210°C, 1시간 10분 (크기에 따라 50~70분)",
+        "blank": "",
+        "tool": {
+          "name": "마마르떼 오일스킬렛",
+          "url": "https://naver.me/xJG6OiBl",
+          "cta": "스마트스토어에서 보기",
+          "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
+          "label": "제가 판매",
+          "store": "스마트스토어"
+        }
+      }
+    },
+    {
       "id": "rapha402vip",
       "show": false,
       "name": "라파402VIP · 하이리빙",
@@ -506,6 +541,48 @@
         "엔트리 식물성 프로틴 파우더에 MCT 오일 한 스푼과 MSM 2스쿱을 넣습니다.",
         "아침 대신 한 잔으로 마십니다."
       ]
+    },
+    {
+      "id": "sweetpotato",
+      "show": true,
+      "title": "겨울 군고구마 만들기",
+      "when": "추운 겨울, 집 부엌에서",
+      "slot": "day",
+      "image": "img/recipe-sweetpotato.webp",
+      "ingredients": [
+        {
+          "text": "고구마",
+          "product": "haenam-sweetpotato"
+        },
+        {
+          "text": "종이호일 한 장"
+        }
+      ],
+      "steps": [
+        "오일스킬렛에 종이호일을 한 장 깝니다.",
+        "고구마를 올립니다.",
+        "온도는 210°C, 시간은 1시간 10분으로 세팅합니다.",
+        "고구마 크기에 따라 시간은 50분에서 70분 사이로 다르게 세팅합니다."
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "img/sweetpotato-raw.webp",
+          "caption": "오일스킬렛에 종이호일 깔고 생고구마 올리기"
+        },
+        {
+          "type": "video",
+          "src": "img/sweetpotato-setting.mp4",
+          "poster": "img/sweetpotato-setting-poster.webp",
+          "caption": "온도 210°C, 시간 1시간 10분 세팅"
+        },
+        {
+          "type": "image",
+          "src": "img/sweetpotato-baked.webp",
+          "caption": "다 구워진 군고구마"
+        }
+      ],
+      "media_note": "제가 직접 찍은 사진과 영상이에요."
     }
   ],
   "books": [
