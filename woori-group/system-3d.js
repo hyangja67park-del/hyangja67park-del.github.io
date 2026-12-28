@@ -31,7 +31,7 @@ const PANEL = {
     <ul class="w3d-list">${li('core', '혼자 하는 성장 (1~4)', CORES.slice(0, 4).map((c, i) => `${i + 1} ${c}`).join(' · '))}${li('core', '상대가 있어야 하는 성장 (5~8)', CORES.slice(4).map((c, i) => `${i + 5} ${c}`).join(' · '))}</ul>`,
   n5: `<h3>주력 라인 한 사람에게 내 시간의 절반을 씁니다</h3>
     <p>선이 굵을수록 시간을 많이 쓰는 곳입니다. 세 라인을 세우고, 후원은 5단계까지 내려갑니다. 선 끝의 작은 계단은 파트너가 똑같이 세운 자기 시스템입니다.</p>
-    <ul class="w3d-list">${li('net', '5 · 주력 라인 1명', '내 시간과 노력의 50%')}${li('net', '3 · 나머지 라인 2명', '두 사람에게 나누어 30%')}${li('net', '2 · 새 소비자와 신규 소개', '새 사람을 만나는 일에 20%')}${li('net', '3 · 3라인 찾아주기', '주력 파트너에게도 세 라인이 서도록 돕습니다.')}${li('net', '5 · 5단계 후원', '5단계까지 내려가 나보다 큰 파트너를 만납니다.')}</ul>`
+    <ul class="w3d-list">${li('net', '5 · 주력 라인 1명', '내 시간과 노력의 50%')}${li('net', '3 · 나머지 라인', '나머지 라인에게 30% 투자')}${li('net', '2 · 새 소비자와 신규 소개', '새 사람을 만나는 일에 20%')}${li('net', '3 · 3라인 찾아주기', '주력 파트너에게도 세 라인이 서도록 돕습니다.')}${li('net', '5 · 5단계 후원', '5단계까지 내려가 나보다 큰 파트너를 만납니다.')}</ul>`
 };
 
 function start(root) {
@@ -166,7 +166,7 @@ async function boot(root, stage, app) {
   CORES.forEach((c, i) => label(['c8'], `${i + 1}<span class="nm">. ${c}</span>`, () => N['CORE_' + (i + 1)].getWorldPosition(tmp).clone(), 'core', { dim: i < 4, lift: 26 }));
   label(['n5'], '나', home.clone().add(V(0, 0, 1.9)), 'net');
   label(['n5'], '주력 라인 50%<small>한 사람에게 집중</small>', at('L1_N3').add(V(-.9, -1.2, -.9)), 'net');
-  label(['n5'], '나머지 라인 30%<small>두 사람에게 나누어</small>', at('L2_N3').add(V(.6, 1, 1.5)), 'net');
+  label(['n5'], '나머지 라인 30%<small>나머지 라인에게 투자</small>', at('L2_N3').add(V(.6, 1, 1.5)), 'net');
   label(['n5'], '새 사람 20%<small>새 소비자 · 신규 소개</small>', at('NEW_6').add(V(0, 0, 1)), 'step');
   label(['n5'], '5단계까지 후원', at('MINI_1').add(V(.2, -1.2, -.3)), 'net', { dim: true });
 

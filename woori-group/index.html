@@ -376,77 +376,42 @@
   .chip-mine{color:#B23E08;background:rgba(232,93,26,.22);border:1px solid rgba(232,93,26,.5)}
 
   /* ============ blueprint (skeleton) ============ */
-  .bp-grid{display:grid;gap:16px}
+  .bp-grid{display:grid;gap:12px}
   @media (min-width:820px){.bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .bp{
     position:relative;min-width:0;
+    display:flex;flex-direction:column;gap:10px;
     background:var(--white);border:1px solid var(--line);border-radius:var(--r);
-    padding:20px 20px 18px;box-shadow:var(--shadow-s);
+    padding:16px 18px 15px;box-shadow:var(--shadow-s);
     background-image:
       linear-gradient(rgba(13,53,41,.028) 1px,transparent 1px),
       linear-gradient(90deg,rgba(13,53,41,.028) 1px,transparent 1px);
     background-size:22px 22px;
   }
-  .bp-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-  .bp-head .n{font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.08em;padding-top:2px}
-  .bp-head h3{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.02em;flex:1;min-width:0}
-  .bp-head .chip{flex:none;margin-top:2px}
-  .bp-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
-  .slots3{display:grid;gap:7px}
-  .slots3 li{
-    display:flex;align-items:center;gap:10px;
-    border:1px dashed var(--line-strong);border-radius:9px;
-    padding:9px 11px;font-size:12.5px;color:var(--muted-2);
+  .bp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .bp-head .n{font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+  .bp-head h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.02em;flex:1;min-width:0}
+  .bp-meta{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+  .bp-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:auto;padding-top:2px}
+  .bp-go{
+    display:inline-flex;align-items:center;gap:5px;
+    border:1px solid rgba(232,93,26,.5);border-radius:999px;padding:7px 14px;
+    font-size:12.5px;font-weight:700;color:#B23E08;background:rgba(232,93,26,.08);
+    transition:background .2s,color .2s,border-color .2s;
   }
-  .slots3 li b{font-family:var(--serif);font-size:11px;color:var(--gold);font-weight:600;flex:none}
-  .core8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  @media (min-width:480px){.core8{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .core8 li{
-    border:1px dashed var(--line-strong);border-radius:9px;
-    aspect-ratio:1/.92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    font-size:10.5px;color:var(--muted-2);text-align:center;padding:4px;
+  .bp-go:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .bp-alt{
+    display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;
+    color:var(--muted);border-bottom:1px solid var(--gold-dim);padding-bottom:1px;
   }
-  .core8 li b{font-family:var(--serif);font-size:14px;color:rgba(232,93,26,.7);font-weight:600;line-height:1}
-  .core8 li.is-on{
-    border-style:solid;border-color:rgba(232,93,26,.45);background:rgba(232,93,26,.07);
-    color:var(--ink-soft);font-weight:600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;
+  .bp-alt:hover{color:#B23E08;border-color:var(--orange-deep)}
+  @media (max-width:560px){
+    .bp-grid{gap:9px}
+    .bp{padding:13px 15px 12px;gap:6px}
+    .bp-head h3{font-size:16px}
+    .bp-links{gap:6px 10px;padding-top:4px}
+    .bp-go{padding:6px 12px}
   }
-  .core8 li.is-on b{color:var(--gold);font-size:16px;margin-bottom:2px}
-  @media (max-width:479px){
-    .core8 li{aspect-ratio:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:10px;font-size:11.5px;text-align:left;line-height:1.35}
-    .core8 li b{font-size:13px;margin:0}
-  }
-  .steps8{display:grid;gap:0;counter-reset:s8}
-  .steps8 li{
-    display:flex;align-items:center;gap:9px;
-    padding:5px 0;font-size:12px;color:var(--muted-2);
-  }
-  .steps8 li + li{border-top:1px dashed rgba(13,53,41,.1)}
-  .steps8 .dot8{
-    width:20px;height:20px;border-radius:50%;border:1px solid var(--gold-dim);
-    display:grid;place-items:center;font-size:10px;font-family:var(--serif);color:var(--gold);flex:none;
-  }
-  .steps8 li.is-on{color:var(--ink-soft)}
-  .steps8 li.is-on .dot8{border-color:var(--gold);background:rgba(232,93,26,.1)}
-  .steps8 li .tt{min-width:0;word-break:keep-all;line-height:1.5}
-  .steps8 li .tt b{display:inline;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
-  .steps8 li .tt em{display:inline;font-style:normal;font-size:11.5px;color:var(--muted-2);margin-left:6px}
-  .rule3{display:grid;gap:0}
-  .rule3 li{display:flex;gap:10px;padding:9px 0}
-  .rule3 li + li{border-top:1px dashed rgba(13,53,41,.1)}
-  .rule3 .rn{
-    width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);
-    background:rgba(232,93,26,.1);display:grid;place-items:center;
-    font-family:var(--serif);font-size:10px;color:var(--gold);flex:none;margin-top:1px;
-  }
-  .rule3 .tt{min-width:0;word-break:keep-all;line-height:1.55}
-  .rule3 .tt b{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
-  .rule3 .tt em{display:block;font-style:normal;font-size:11.5px;color:var(--muted-2);margin-top:3px;line-height:1.62}
-  .bp-foot{
-    margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
-    font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all;
-  }
-  .bp-foot a{color:#C84B10;font-weight:600;border-bottom:1px solid var(--gold-dim);display:inline-block;margin-top:4px}
   .bp-note{
     margin-top:16px;display:flex;gap:11px;align-items:flex-start;
     border-left:2px solid var(--gold);padding:2px 0 2px 14px;
@@ -1418,10 +1383,10 @@
 
   /* ============ 딥그린 + 주황 : 밝은 바탕 작은 글자 대비 보정 ============ */
   .brand .tx em,.kicker,.start-h,.sub-h .tagline,.bp-head .n,.step .n,
-  .core8 li.is-on b,.steps8 .dot8,.rule3 .rn,.tabs button small,.fact span,
+  .bp-go,.tabs button small,.fact span,
   td.wk span,.h3 small,.meals i,.sup b,.pcard .stage-no,.path-arrow span,
   .ftag,.chan .go,details.acc summary .k{color:var(--orange-deep)}
-  .step .n,.steps8 .dot8,.rule3 .rn{border-color:rgba(200,75,16,.42)}
+  .step .n{border-color:rgba(200,75,16,.42)}
   .tez-price .badge{background:var(--orange-deep);color:#fff}
 
   /* ============ 떼즈블랑 원본 케어 카드 ============ */
@@ -1637,7 +1602,7 @@
         <h2 id="h-system">성공 시스템</h2>
         <p class="lede">
           우리그룹의 뼈대입니다. <b>성공의 3원칙 → 성공의 8단계 → 8-CORE → 초기 3개월 → 1년 행사</b> 순서로
-          이어집니다. <b>성공의 3원칙</b>·<b>성공의 8단계</b>·<b>8-CORE</b> 세 카드에서
+          이어집니다. 위 3D에서 전체를 둘러보고, 아래 카드에서 <b>3원칙</b>·<b>8단계</b>·<b>8-CORE</b>
           강의 영상으로 바로 이어집니다.
         </p>
       </div>
@@ -1667,61 +1632,36 @@
           <div class="bp-head">
             <span class="n">01</span>
             <h3>성공의 3원칙</h3>
-            <span class="chip chip-got">강의 영상 · PMP 정지호</span>
           </div>
-          <p class="bp-desc">매일 지키는 세 가지 — <b>제품 애용 · 미팅 참석 · 추천과 후원</b>. 판매 기술이 아니라 습관이고, 원칙은 도전이 아니라 변화입니다.</p>
-          <ol class="rule3">
-            <li><span class="rn">01</span><span class="tt"><b>100% 제품 애용</b><em>내가 사서 써 봐야 본질(판매가 아니라 구매)이 보이고, 설명이 세일즈가 아닌 경험담이 됩니다.</em></span></li>
-            <li><span class="rn">02</span><span class="tt"><b>미팅 참석</b><em>함께 함 · 마케팅 이해 · 동기부여 · 인간관계 연습이 한자리에서 됩니다. 세미나는 절대 원칙.</em></span></li>
-            <li><span class="rn">03</span><span class="tt"><b>추천 및 후원</b><em>열정 · 현실 점검(궁즉통) · 당당함으로 추천하고, 계산 없이 한없이 베푸는 이타이기로 후원합니다.</em></span></li>
-          </ol>
-          <p class="bp-foot">PMP 정지호 성공의 3원칙 강의 · 2024. 12. 6. · 53분<br>“원칙은 도전이 아니라 변화입니다 — 흐르는 물처럼.”<br><a href="https://youtu.be/tJimU67DjWg" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
+          <p class="bp-meta">PMP 정지호 · 53분</p>
+          <div class="bp-links">
+            <a class="bp-go" href="https://youtu.be/tJimU67DjWg" target="_blank" rel="noopener">강의 보기 <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article class="bp">
           <div class="bp-head">
             <span class="n">02</span>
             <h3>성공의 8단계</h3>
-            <span class="chip chip-got">강의 영상</span>
           </div>
-          <p class="bp-desc">꿈을 정하는 데서 시작해 <b>복제</b>로 끝나는 여덟 단계. 순서대로 하나씩 해내는 것이 시스템입니다.</p>
-          <ol class="steps8">
-            <li class="is-on"><span class="dot8">1</span><span class="tt"><b>꿈과 목표</b><em>원하는 것을 명확히</em></span></li>
-            <li class="is-on"><span class="dot8">2</span><span class="tt"><b>열정의 결단</b><em>시스템에 시간을</em></span></li>
-            <li class="is-on"><span class="dot8">3</span><span class="tt"><b>명단 작성</b><em>종이에 100명</em></span></li>
-            <li class="is-on"><span class="dot8">4</span><span class="tt"><b>만남 · 초청</b><em>꿈을 드라이버로</em></span></li>
-            <li class="is-on"><span class="dot8">5</span><span class="tt"><b>사업설명</b><em>열정 · 믿음 · 확신</em></span></li>
-            <li class="is-on"><span class="dot8">6</span><span class="tt"><b>후속조치</b><em>설명 직후 바로</em></span></li>
-            <li class="is-on"><span class="dot8">7</span><span class="tt"><b>상담</b><em>스폰서와 함께</em></span></li>
-            <li class="is-on"><span class="dot8">8</span><span class="tt"><b>복제</b><em>내가 먼저 해내고</em></span></li>
-          </ol>
-          <p class="bp-foot">정복영 사장님 성공의 8단계 · 2022. 7. 17. · 14분<br><a href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">강의로 확인하기 ↗</a><br><a href="#stp">5단계 ‘사업설명’ STP 5편 ↗</a></p>
+          <p class="bp-meta">정복영 사장님 · 14분</p>
+          <div class="bp-links">
+            <a class="bp-go" href="https://youtu.be/SwAkbSCSLuc" target="_blank" rel="noopener">강의 보기 <span aria-hidden="true">↗</span></a>
+            <a class="bp-alt" href="#stp">5단계 STP 5편 <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
+
         <article class="bp">
           <div class="bp-head">
             <span class="n">03</span>
             <h3>8-CORE</h3>
-            <span class="chip chip-got">강의 영상</span>
           </div>
-          <p class="bp-desc">매일 해야 하는 여덟 가지 습관. 1~4번은 <b>혼자 하는 내적 성장</b>, 5~8번은 <b>상대가 있어야 하는 성장</b>이고, 여덟 개를 다 해야 8코어가 됩니다.</p>
-          <ul class="core8">
-            <li class="is-on"><b>1</b>책 읽기</li>
-            <li class="is-on"><b>2</b>미디어 듣기</li>
-            <li class="is-on"><b>3</b>미팅 참석</li>
-            <li class="is-on"><b>4</b>제품 100% 애용</li>
-            <li class="is-on"><b>5</b>사업설명</li>
-            <li class="is-on"><b>6</b>소비자 관리</li>
-            <li class="is-on"><b>7</b>상담</li>
-            <li class="is-on"><b>8</b>신뢰 쌓기</li>
-          </ul>
-          <p class="bp-foot">김민주 사장님 8코어 강의 · 2021. 9. 29. · 13분<br><a href="https://youtu.be/dYSCjNaCrt4" target="_blank" rel="noopener">강의로 확인하기 ↗</a></p>
+          <p class="bp-meta">김민주 사장님 · 13분</p>
+          <div class="bp-links">
+            <a class="bp-go" href="https://youtu.be/dYSCjNaCrt4" target="_blank" rel="noopener">강의 보기 <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
-
-      <p class="bp-note">
-        <span aria-hidden="true">◇</span>
-        <span><b>세 카드의 내용은 모두 실제 강의에서 나왔습니다.</b> 자세한 설명은 각 카드의 강의 영상에서 볼 수 있습니다.</span>
-      </p>
 
       <!-- 53235 -->
       <div class="block">
@@ -1754,14 +1694,14 @@
           <div class="sys-body">
             <div class="sys-col">
               <p class="sys-cap">시간 배분 · 내 노력의 몫</p>
-              <div class="split" role="img" aria-label="주력 라인 1명에게 50퍼센트, 나머지 라인 2명에게 30퍼센트, 새 소비자와 신규 소개에 20퍼센트">
+              <div class="split" role="img" aria-label="주력 라인 1명에게 50퍼센트, 나머지 라인에게 30퍼센트, 새 소비자와 신규 소개에 20퍼센트">
                 <div class="s s50"><b>5</b><i>50%</i></div>
                 <div class="s s30"><b>3</b><i>30%</i></div>
                 <div class="s s20"><b>2</b><i>20%</i></div>
               </div>
               <ul class="sys-rows">
                 <li><span class="n">5</span><span class="t"><b>주력 라인 1명</b><em>내 시간·노력의 <span class="nw"><b>50%</b>를</span> 이 한 사람에게 집중</em></span></li>
-                <li><span class="n">3</span><span class="t"><b>나머지 라인 2명</b><em>두 사람에게 <span class="nw"><b>30%</b>를</span> 나누어 투자</em></span></li>
+                <li><span class="n">3</span><span class="t"><b>나머지 라인</b><em>나머지 라인에게 <span class="nw"><b>30%</b> 투자</span></em></span></li>
                 <li><span class="n">2</span><span class="t"><b>새 소비자 · 신규 소개</b><em>새 사람을 만나고 소개하는 일에 <b>20%</b></em></span></li>
               </ul>
             </div>
@@ -1809,7 +1749,7 @@
             </div>
             <p class="sys-hint">
               이름은 <b>53235</b>이지만 실제 배분은 <b>50 · 30 · 20</b>입니다. 숫자를 외우기보다
-              “한 사람에게 절반을 쓰고, 둘에게 3할, 새 사람에게 2할”로 기억하세요.
+              “한 사람에게 절반을 쓰고, 나머지 라인에 3할, 새 사람에게 2할”로 기억하세요.
             </p>
             <div class="sys-cta">
               <a class="btn-line" href="https://youtu.be/mo6tD_1wvfs" target="_blank" rel="noopener">53235 특강 영상 보기 <span aria-hidden="true">↗</span></a>
@@ -3823,6 +3763,6 @@
 })();
 </script>
 <script src="pwa-install.js?v=3" defer></script>
-<script type="module" src="system-3d.js?v=4"></script>
+<script type="module" src="system-3d.js?v=5"></script>
 </body>
 </html>
