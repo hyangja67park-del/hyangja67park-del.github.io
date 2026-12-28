@@ -1,6 +1,6 @@
 # 웹책 편집용 마크다운 원고 (`book/manuscripts/`)
 
-《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 19개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
+《80세 슈퍼에이저 프로젝트》 웹책(`/book/`) 20개 챕터를 노트북에서 바로 열어 이어 쓸 수 있도록
 **표준 5단 구조**로 정리한 마크다운 원고입니다. 웹페이지(`book/<챕터>/index.html`)의 본문·사진·영상·출처를 그대로 옮겼습니다.
 
 | 파일 | 챕터 | 라이브 |
@@ -8,6 +8,7 @@
 | `00-prologue.md` | 프롤로그 · 2046년, 80세의 나를 먼저 만나다 | https://superagers80.com/book/prologue/ |
 | `01-part1-wakamiya.md` | 1부 뇌 · 60세에 컴퓨터를 배우고 81세에 앱을 만든 여자 | https://superagers80.com/book/part1-wakamiya/ |
 | `02-part1-martha.md` | 1부 뇌 · 마사 스튜어트의 책과 나의 앱 사이에 있는 것 | https://superagers80.com/book/part1-martha/ |
+| `19-part1-brain-7days.md` | 1부 뇌 · 60세, 내 뇌를 위한 7일을 시작합니다 — 책을 읽고 식탁을 바꾸는 이유 | https://superagers80.com/book/part1-brain-7days/ |
 | `03-part2-fasting.md` | 2부 몸 · 일주일, 숫자는 거의 그대로였습니다 | https://superagers80.com/book/part2-fasting/ |
 | `16-part2-daily.md` | 2부 몸 · 80세의 나에게 사랑을 보내는 하루 — 걷기, 식사, 오후 3시의 요거트 | https://superagers80.com/book/part2-daily/ |
 | `18-part2-walk-together.md` | 2부 몸 · 친구들과 끝까지 함께 걷고 싶어서 | https://superagers80.com/book/part2-walk-together/ |
@@ -30,6 +31,8 @@
 > 2026-12-27 2부 몸 2번째 장 추가: 「80세의 나에게 사랑을 보내는 하루 — 걷기, 식사, 오후 3시의 요거트」(`16-part2-daily.md`)를 새로 세웠습니다. 읽는 순서는 `part2-fasting` → `part2-daily` → `part3-relation`이며, `part2-fasting` 다음 장 카드·목차, `part3-relation` 이전 장 링크, `book/index.html` 2부 몸 목록, `chapters.js`에 함께 연결했습니다. 이 장은 처음부터 1인칭(`나 / 나는 / 나의 / 내가`) 시점이며, 가족의 건강 이야기와 지인 가정의 돌봄 사연은 당사자 동의와 익명 처리를 확인한 뒤로 미뤄 노란 점선 빈칸으로 두었습니다.
 >
 > 2026-12-28 2부 몸 세 번째 장 추가: 「친구들과 끝까지 함께 걷고 싶어서」(`18-part2-walk-together.md`)를 2부 몸의 세 번째 장으로 세웠습니다. 2026년 10월 20일 춘천 소양강댐 나들이에서 남긴 포토에세이를 원문 그대로 담았고, 소양강댐 풍경 2장과 붕어빵 모양 아이스크림 1장의 실제 사진을 WebP로 최적화해 실었습니다. 읽는 순서는 `part2-daily` → `part2-walk-together` → `part3-relation`이며, `part2-daily` 다음 장 카드·목차, `part3-relation` 이전 장 링크, `book/index.html` 2부 몸 목록, `chapters.js`에 함께 연결했습니다.
+>
+> 2026-12-28 1부 뇌 세 번째 장 추가: 「60세, 내 뇌를 위한 7일을 시작합니다」(`19-part1-brain-7days.md`)를 1부 뇌의 세 번째 장으로 세웠습니다. 2026-12-28 겨울철 뇌 건강 프로젝트 롱폼 대본을 원문의 균형 잡힌 톤과 건강 안내 문구 그대로 담았고, 정약용도서관 외관과 사회과학 300 서가·열람실 사진 두 장을 WebP로 최적화해 실었습니다. 읽는 순서는 `part1-martha` → `part1-brain-7days` → `part2-fasting`이며, `part1-martha` 다음 장 카드·목차, `part2-fasting` 이전 장 링크, `book/index.html` 1부 뇌 목록, `chapters.js`에 함께 연결했습니다.
 >
 > 2026-12-28 3부 관계 이달의 챕터 추가: 「사랑은 명사가 아니라 동사다 — 감정이 식은 자리에, 평생 나무를 가꾸듯 ‘사랑하다’를 놓는 연습」(`17-part3-love-verb.md`)을 3부 관계의 여덟 번째 장으로 세웠습니다. 『세상에서 가장 긴 행복 탐구 보고서』 제7장 302·306·310·313쪽 밑줄과 「오래된 루틴에서 벗어나자」 절 밑줄을 바탕으로, 통합 에세이·그래프 요약·7일 실험·독자가 쓰는 칸을 담았습니다. 읽는 순서는 `part3-sister` → `part3-love-verb` → `part4-ai-app`이며, `part3-sister` 다음 장 카드·목차, `part4-ai-app` 이전 장 링크, `book/index.html` 3부 관계 목록(`이달의 챕터` 표기), `chapters.js`, 대문 `이달의 지니 소식`에 함께 연결했습니다.
 
