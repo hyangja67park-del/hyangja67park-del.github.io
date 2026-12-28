@@ -635,23 +635,47 @@
   .yr-rail b{display:block;font-size:13px;font-weight:600;margin-top:4px;line-height:1.45;word-break:keep-all}
   .yr-rail em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.6;word-break:keep-all}
 
-  /* ============ tabs ============ */
-  .tabs{
-    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
-    border-bottom:1px solid var(--line);
+  /* ============ 아카데미 선택 버튼 (모바일 2×2 · 데스크톱 4열) ============ */
+  .acad-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
     min-width:0;margin-bottom:clamp(20px,3vw,28px);
-    -webkit-overflow-scrolling:touch;
   }
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button{
-    flex:none;white-space:nowrap;position:relative;
-    padding:12px 14px 13px;font-size:13.5px;font-weight:600;color:var(--muted);
-    border-bottom:2px solid transparent;margin-bottom:-1px;
-    transition:color .2s,border-color .2s;
+  @media (min-width:721px){
+    .acad-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   }
-  .tabs button small{font-size:10.5px;letter-spacing:.1em;color:var(--gold);margin-right:6px;font-weight:700}
-  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
-  .tabs button:hover{color:var(--ink)}
+  .acad-tabs button{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
+    width:100%;min-width:0;min-height:58px;padding:12px 14px;
+    text-align:left;white-space:normal;font-family:inherit;
+    font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);
+    background:var(--white);border:1.5px solid #C2B79E;border-radius:14px;
+    box-shadow:0 1px 2px rgba(13,53,41,.06);cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .acad-tabs button small{
+    display:block;font-size:11px;line-height:1;letter-spacing:.12em;font-weight:800;
+    color:var(--orange-deep);margin:0;
+  }
+  @media (hover:hover){
+    .acad-tabs button:hover{background:var(--orange-soft);border-color:var(--gold);color:var(--navy)}
+  }
+  .acad-tabs button:active{transform:translateY(1px) scale(.985)}
+  .acad-tabs button[aria-selected="true"]{
+    background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800;
+    box-shadow:0 12px 24px -14px rgba(13,53,41,.7),0 2px 4px rgba(13,53,41,.18);
+  }
+  .acad-tabs button[aria-selected="true"] small{color:var(--gold-light)}
+  @media (hover:hover){
+    .acad-tabs button[aria-selected="true"]:hover{background:var(--navy-soft);border-color:var(--navy-soft);color:#fff}
+  }
+  @media (max-width:720px){
+    .acad-tabs button{min-height:64px;padding:11px 12px;font-size:13.5px;border-radius:13px}
+  }
+  @media (max-width:360px){
+    .acad-tabs{gap:8px}
+    .acad-tabs button{padding:10px 10px;font-size:12.5px}
+  }
   .panel[hidden]{display:none}
   .panel-in{animation:fade .4s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1383,7 +1407,7 @@
 
   /* ============ 딥그린 + 주황 : 밝은 바탕 작은 글자 대비 보정 ============ */
   .brand .tx em,.kicker,.start-h,.sub-h .tagline,.bp-head .n,.step .n,
-  .bp-go,.tabs button small,.fact span,
+  .bp-go,.acad-tabs button small,.fact span,
   td.wk span,.h3 small,.meals i,.sup b,.pcard .stage-no,.path-arrow span,
   .ftag,.chan .go,details.acc summary .k{color:var(--orange-deep)}
   .step .n{border-color:rgba(200,75,16,.42)}
@@ -1950,12 +1974,12 @@
         <h2 id="h-academy">아카데미 · 프로그램 · 제품</h2>
         <p class="lede">
           지금 실제로 돌아가는 네 가지입니다. <b>엔트리 아카데미 7주</b>, <b>셀톡스온 28일 프로그램</b>,
-          <b>떼즈블랑 NEW 풀패키지</b>, <b>마마르떼 냄비</b>를 아래 탭에서 골라 보세요.
+          <b>떼즈블랑 NEW 풀패키지</b>, <b>마마르떼 냄비</b>를 아래 버튼을 눌러 골라 보세요.
         </p>
       </div>
 
       <div class="reveal">
-        <div class="tabs" role="tablist" aria-label="아카데미와 제품 선택">
+        <div class="acad-tabs" role="tablist" aria-label="아카데미와 제품 선택">
           <button type="button" role="tab" id="tab-entry" aria-controls="p-entry" aria-selected="true"><small>01</small>엔트리 아카데미</button>
           <button type="button" role="tab" id="tab-cell" aria-controls="p-cell" aria-selected="false"><small>02</small>셀톡스온 28일</button>
           <button type="button" role="tab" id="tab-tez" aria-controls="p-tez" aria-selected="false"><small>03</small>떼즈블랑 풀패키지</button>
@@ -3492,7 +3516,7 @@
       });
     });
   }
-  var mainTabs = d.querySelector('.tabs');
+  var mainTabs = d.querySelector('.acad-tabs');
   if(mainTabs) wireTabs(mainTabs);
   var st = d.querySelector('.stage-tabs');
   if(st){
