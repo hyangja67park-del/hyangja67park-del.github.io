@@ -1,0 +1,85 @@
+/* 우리그룹 성공시스템 3D — 색 약속: 남색=3원칙 · 주황=8단계 · 빨강=8-CORE · 초록=53235 */
+.w3d{
+  --c-base:#2D4D8B; --c-step:#C84B10; --c-core:#C00000; --c-net:#16493A;
+  margin:0 0 clamp(26px,5vw,40px);
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-m);
+}
+.w3d-stage{
+  position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:radial-gradient(120% 90% at 42% 40%,#FFFDF8 0%,#FBF8F1 55%,#F1EADB 100%);
+}
+.w3d-stage img.w3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.w3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab;outline-offset:-3px}
+.w3d-stage canvas:active{cursor:grabbing}
+.w3d.is-live .w3d-poster{opacity:0}
+.w3d.is-live canvas{opacity:1}
+
+.w3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w3d-l{
+  position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .25s;
+  font-size:12.5px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff;
+  padding:6px 10px;border-radius:8px;background:var(--lc,var(--navy));will-change:transform;
+}
+.w3d-l small{display:block;font-size:11px;font-weight:500;opacity:.86;margin-top:2px;letter-spacing:0}
+.w3d-l.on{opacity:1}
+.w3d-l.dim{background:#fff;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.w3d-hint{
+  position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--muted);
+  background:rgba(255,255,255,.82);border-radius:999px;padding:5px 11px;pointer-events:none;transition:opacity .4s;
+}
+.w3d-stage.touched .w3d-hint{opacity:0}
+
+.w3d-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.w3d-tabs button{
+  appearance:none;background:none;border:0;border-right:1px solid var(--line);cursor:pointer;
+  padding:13px 8px 12px;min-height:56px;font:inherit;color:var(--muted);line-height:1.3;
+  box-shadow:inset 0 3px 0 transparent;transition:color .2s,box-shadow .2s,background .2s;
+}
+.w3d-tabs button:last-child{border-right:0}
+.w3d-tabs b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.w3d-tabs span{display:block;font-size:12px;margin-top:2px;word-break:keep-all}
+.w3d-tabs button:hover{background:var(--ivory)}
+.w3d-tabs button[aria-selected=true]{background:var(--ivory);box-shadow:inset 0 3px 0 var(--tc,var(--navy))}
+.w3d-tabs button[aria-selected=true] b{color:var(--tc,var(--navy))}
+.w3d button:focus-visible,.w3d canvas:focus-visible{outline:3px solid var(--c-base);outline-offset:-3px}
+
+.w3d-panel{padding:clamp(18px,3vw,26px) clamp(16px,3vw,28px) clamp(20px,3vw,28px);min-height:214px}
+.w3d-panel h3{font-family:var(--serif);font-size:clamp(18px,2.4vw,22px);font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;word-break:keep-all}
+.w3d-panel > p{font-size:14px;line-height:1.75;color:var(--ink-soft);margin-top:7px;max-width:68ch;word-break:keep-all}
+.w3d-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-top:16px;padding:0;list-style:none}
+.w3d-list li{font-size:13px;line-height:1.6;color:var(--muted);padding-left:12px;border-left:3px solid var(--lc,var(--navy));word-break:keep-all}
+.w3d-list b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+
+.w3d-steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:16px}
+.w3d-steps button{
+  appearance:none;font:inherit;cursor:pointer;border:1px solid var(--line-strong);background:#fff;color:var(--muted);
+  border-radius:10px;padding:9px 4px;min-height:52px;font-size:12.5px;font-weight:600;line-height:1.3;word-break:keep-all;
+}
+.w3d-steps button i{display:block;font-style:normal;font-size:15px;font-weight:700}
+.w3d-steps button.done{background:var(--c-step);border-color:var(--c-step);color:#fff}
+.w3d-steps button.next{border:2px solid var(--c-step);color:var(--c-step)}
+.w3d-steps button.no{animation:w3dno .32s}
+@keyframes w3dno{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.w3d-say{min-height:46px;margin-top:12px;font-size:14px;line-height:1.65;color:var(--ink-soft);word-break:keep-all}
+.w3d-say b{color:var(--c-step)}
+.w3d-reset{appearance:none;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--c-step);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;min-height:40px}
+
+@media (max-width:720px){
+  .w3d-stage{aspect-ratio:1/1.08}
+  .w3d-tabs button{padding:11px 2px 10px}
+  .w3d-tabs b{font-size:12.5px}
+  .w3d-tabs span{font-size:11px}
+  .w3d-l{font-size:11.5px;padding:5px 8px}
+  .w3d-l small{font-size:10.5px}
+  .w3d-steps{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:560px){
+  .w3d-l small,.w3d-l .nm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .w3d-stage canvas,.w3d-stage img.w3d-poster,.w3d-l{transition:none}
+  .w3d-steps button.no{animation:none}
+}
+/* 3D가 켜지지 않은 기기에서는 돌려 보기 안내를 숨김 */
+.w3d:not(.is-live) .w3d-hint{display:none}
