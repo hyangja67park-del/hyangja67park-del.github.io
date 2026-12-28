@@ -1582,7 +1582,7 @@
         </div>
         <div class="smart-bar">
           <p class="smart-cap">28초 영상 · 페이지에 들어오면 바로 재생됩니다</p>
-          <button type="button" class="smart-sound" id="smartSound" aria-pressed="false">🔊 소리 켜기</button>
+          <button type="button" class="smart-sound" id="smartSound" aria-pressed="false">🔇 소리 꺼짐 · 켜기</button>
         </div>
       </figure>
     </div>
@@ -3484,7 +3484,7 @@
   var sBtn = d.getElementById('smartSound');
   if(sVideo && sBtn){
     var syncSound = function(){
-      sBtn.textContent = sVideo.muted ? '🔊 소리 켜기' : '🔇 소리 끄기';
+      sBtn.textContent = sVideo.muted ? '🔇 소리 꺼짐 · 켜기' : '🔊 소리 켜짐 · 끄기';
       sBtn.setAttribute('aria-pressed', sVideo.muted ? 'false' : 'true');
     };
     sBtn.addEventListener('click', function(){
