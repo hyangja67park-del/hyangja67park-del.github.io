@@ -72,6 +72,12 @@ window.SUPERAGER_BOOK = {
           status: "쓰는 중",
           url: "./book/part2-daily/",
           note: "걷기 · 의식하고 먹는 식사 · 오후 3시 수제 그릭요거트 · 동파육 식탁 · 빈칸 채우는 중"
+        },
+        {
+          title: "친구들과 끝까지 함께 걷고 싶어서",
+          status: "쓰는 중",
+          url: "./book/part2-walk-together/",
+          note: "2026년 10월 20일 춘천 소양강댐 · 벤치에서 들은 두 분의 대화 · 포토에세이 · 다리와 호흡을 깨우는 7일 걷기 실험"
         }
       ]
     },
