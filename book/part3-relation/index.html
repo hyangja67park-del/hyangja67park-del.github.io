@@ -19,11 +19,12 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/book.css?v=5">
+<link rel="stylesheet" href="../shared/book.css?v=6">
 <link rel="stylesheet" href="relation.css?v=4">
 <script src="../shared/book.js?v=5" defer></script>
 <script src="../shared/record.js?v=1" defer></script>
 <script src="relation.js?v=7" defer></script>
+<script src="../shared/change.js?v=1" defer></script>
 <noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
 </head>
 
@@ -339,14 +340,28 @@
     <div class="sheet">
       <p class="eyebrow">⑤ 변화 기록</p>
       <h2 class="step-title">7일 뒤에 달라진 것</h2>
-      <p class="lead">이 자리는 내가 직접 채웁니다. 오늘은 비워 두고, 일주일 뒤에 돌아와 적습니다. 잘된 것만이 아니라 그대로인 것도 함께 적습니다.</p>
+      <p class="lead">오늘은 비워 두고, 일주일 뒤에 돌아와 적습니다. 잘된 것만이 아니라 그대로인 것도 함께 적습니다.</p>
 
       <div class="slot slot--plain">
-        <p class="slot-kicker">나의 자리 · 채울 자리</p>
+        <p class="slot-kicker">나의 자리 · 다음 기록</p>
         <ul class="ruled" aria-hidden="true">
-          <li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li>
         </ul>
-        <p class="slot-note">7일 동안 먼저 건넨 연락 뒤에, 내 관계망에서 달라진 자리와 아직 비어 있는 자리를 서너 줄로 적습니다. 이 장의 마지막 빈칸입니다.</p>
+        <p class="slot-note">이 기록은 계속 이어집니다. 일주일 뒤의 변화는 다음 기록으로 채워집니다.</p>
+      </div>
+
+      <div class="change-form" data-change-form>
+        <p class="change-kicker">YOUR CHANGE · 나의 변화 기록</p>
+        <h3 class="change-title">일주일 뒤, 나에게 달라진 것</h3>
+        <p class="change-lead">이 장의 7일 실험을 마치고 일주일 뒤에 돌아와 적어 보세요. 적은 글은 다른 사람에게 보내지지 않습니다.</p>
+        <div class="field">
+          <label for="changeRecord">7일 동안 먼저 건넨 연락 뒤에, 내 관계망에서 달라진 자리와 아직 비어 있는 자리는 어디인가요?</label>
+          <textarea id="changeRecord" data-change-input rows="5" placeholder="일주일 뒤에 다시 와서 적어 보세요"></textarea>
+        </div>
+        <p class="save-line" data-change-save-line>
+          <span class="save-dot" aria-hidden="true"></span>
+          <span data-change-status aria-live="polite">이 브라우저에 저장됩니다</span>
+        </p>
       </div>
 
       <div class="closing">

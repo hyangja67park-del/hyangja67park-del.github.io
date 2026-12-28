@@ -19,9 +19,10 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/book.css?v=5">
+<link rel="stylesheet" href="../shared/book.css?v=6">
 <script src="../shared/book.js?v=5" defer></script>
 <script src="../shared/record.js?v=1" defer></script>
+<script src="../shared/change.js?v=1" defer></script>
 <noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
 <style>
   /* 이 장에서만 쓰는 작은 상자들 — 공통 껍데기(book.css)는 건드리지 않습니다. */
@@ -543,18 +544,32 @@
     <div class="sheet">
       <p class="eyebrow">⑤ 변화 기록</p>
       <h2 class="step-title">한 사람에게 보여준 뒤, 달라진 것</h2>
-      <p class="lead">이 자리는 내가 직접 채웁니다. 오늘은 비워 두고, 일주일 뒤에 돌아와 적습니다. 잘된 것만이 아니라 그대로인 것도 함께 적습니다.</p>
+      <p class="lead">오늘은 비워 두고, 일주일 뒤에 돌아와 적습니다. 잘된 것만이 아니라 그대로인 것도 함께 적습니다.</p>
 
       <div class="slot slot--plain">
-        <p class="slot-kicker">나의 자리 · 채울 자리</p>
+        <p class="slot-kicker">나의 자리 · 다음 기록</p>
         <ul class="ruled" aria-hidden="true">
-          <li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li>
         </ul>
-        <p class="slot-note">한 사람에게 경험을 보여주고 들은 반응과, 내가 다시 해보고 싶어진 것을 서너 줄로 적습니다. 이 장의 마지막 빈칸입니다.</p>
+        <p class="slot-note">이 기록은 계속 이어집니다. 일주일 뒤의 변화는 다음 기록으로 채워집니다.</p>
+      </div>
+
+      <div class="change-form" data-change-form>
+        <p class="change-kicker">YOUR CHANGE · 나의 변화 기록</p>
+        <h3 class="change-title">일주일 뒤, 나에게 달라진 것</h3>
+        <p class="change-lead">이 장의 7일 실험을 마치고 일주일 뒤에 돌아와 적어 보세요. 적은 글은 다른 사람에게 보내지지 않습니다.</p>
+        <div class="field">
+          <label for="changeRecord">한 사람에게 경험을 보여주고 들은 반응, 그리고 내가 다시 해보고 싶어진 것은 무엇인가요?</label>
+          <textarea id="changeRecord" data-change-input rows="5" placeholder="일주일 뒤에 다시 와서 적어 보세요"></textarea>
+        </div>
+        <p class="save-line" data-change-save-line>
+          <span class="save-dot" aria-hidden="true"></span>
+          <span data-change-status aria-live="polite">이 브라우저에 저장됩니다</span>
+        </p>
       </div>
 
       <div class="closing">
-        <p>여기까지가 1부 뇌 · 마사 스튜어트 편입니다. 이 장의 빈칸은 채워지는 대로 이 페이지에서 달라집니다.</p>
+        <p>여기까지가 1부 뇌 · 마사 스튜어트 편입니다. 이 기록은 계속 이어집니다.</p>
         <div class="actions">
           <a class="btn btn--gold" href="../">웹책 대문으로</a>
           <a class="btn" href="../../">대표 홈페이지</a>

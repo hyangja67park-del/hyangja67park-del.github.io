@@ -19,9 +19,10 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/book.css?v=5">
+<link rel="stylesheet" href="../shared/book.css?v=6">
 <script src="../shared/book.js?v=5" defer></script>
 <script src="music.js?v=1" defer></script>
+<script src="../shared/change.js?v=1" defer></script>
 <noscript><style>.step{display:block !important}.wb-nav,.wb-fonts,.wb-toc{display:none}</style></noscript>
 <style>
   /* 이 장에서만 쓰는 사진·표시 상자들 — 공통 껍데기(book.css)는 건드리지 않습니다. */
@@ -115,7 +116,7 @@
         <b>그런 제가 지금은 직접 만든 노래를 들으며 길을 걷습니다.</b>
       </p>
 
-      <p class="cover-meta">4부 삶과 일 · 견본 챕터 · 나의 기록 ①~④와 7일 실험 수록</p>
+      <p class="cover-meta">4부 삶과 일 · 나의 기록 ①~④와 7일 실험 수록</p>
 
       <a class="cover-start" href="#step-2" data-goto="1">읽기 시작 <span aria-hidden="true">→</span></a>
     </div>
@@ -342,7 +343,7 @@
   <!-- 12. ⑤ 변화 기록 · 저도 아직 정답을 모릅니다 -->
   <section class="step" data-step-id="12" data-title="⑤ 변화 기록 · 저도 아직 정답을 모릅니다">
     <div class="sheet">
-      <p class="eyebrow">⑤ 변화 기록 · 진행 중</p>
+      <p class="eyebrow">⑤ 변화 기록</p>
       <h2 class="step-title">저도 아직 정답을 모릅니다</h2>
 
       <figure class="b-fig">
@@ -357,7 +358,21 @@
         <p>다음 장에서는 이렇게 다시 시작한 일이 누구에게 닿는지, 5부 「의미」로 이어집니다.</p>
       </div>
 
-      <p class="b-note">견본 챕터입니다. 본문은 「와카미야 마사코」 편 영상에서 직접 말씀하신 내용을 책 문장으로 다듬었습니다. 인물의 나이와 연도는 책을 낼 때 다시 확인합니다.</p>
+      <div class="change-form" data-change-form>
+        <p class="change-kicker">YOUR CHANGE · 나의 변화 기록</p>
+        <h3 class="change-title">일주일 뒤, 나에게 달라진 것</h3>
+        <p class="change-lead">이 장의 7일 실험을 마치고 일주일 뒤에 돌아와 적어 보세요. 적은 글은 다른 사람에게 보내지지 않습니다.</p>
+        <div class="field">
+          <label for="changeRecord">AI와 함께 다시 시작한 일 뒤에, 무엇이 달라졌고 무엇이 어려웠나요?</label>
+          <textarea id="changeRecord" data-change-input rows="5" placeholder="일주일 뒤에 다시 와서 적어 보세요"></textarea>
+        </div>
+        <p class="save-line" data-change-save-line>
+          <span class="save-dot" aria-hidden="true"></span>
+          <span data-change-status aria-live="polite">이 브라우저에 저장됩니다</span>
+        </p>
+      </div>
+
+      <p class="b-note">본문은 「와카미야 마사코」 편 영상에서 직접 말씀하신 내용을 책 문장으로 다듬었습니다.</p>
 
       <div class="actions">
         <a class="btn btn--gold" href="../">웹책 대문으로</a>
@@ -376,7 +391,7 @@
 
       <p class="colophon">
         《80세 슈퍼에이저 프로젝트》 4부 삶과 일 · 「음치에 박치인 내가, 노래를 만듭니다」.<br>
-        견본 챕터입니다. 사진 가운데 일부는 아티팩트에 있던 AI로 만든 이미지이며, 그대로 ‘AI로 만든 이미지’라고 밝혀 두었습니다.<br>
+        사진 가운데 일부는 AI로 만든 이미지이며, 그대로 ‘AI로 만든 이미지’라고 밝혀 두었습니다.<br>
         이 페이지의 글은 지니(박향자)가 쓰고 있습니다. 적은 기록은 이 기기의 브라우저에만 남습니다.
       </p>
     </div>
@@ -408,7 +423,7 @@
     <ol class="wb-toc-list" id="wbTocList"></ol>
 
     <p class="wb-panel-foot">
-      《80세 슈퍼에이저 프로젝트》 4부 삶과 일 · 견본 챕터<br>
+      《80세 슈퍼에이저 프로젝트》 4부 삶과 일 · 「음치에 박치인 내가, 노래를 만듭니다」<br>
       <a href="../part4-ongiweb/">← 4부 삶과 일 · 「온기웹의 시작 — 사랑하는 사람에게 해줄 수 있는 것」</a><br>
       <a href="../part5-neighbors/">→ 5부 의미 · 「샛별조명에서 시작된 일 — 작은 기술로 이웃을 살리다」</a><br>
       <a href="../">← 웹책 대문</a> · <a href="../../">대표 홈페이지</a>
