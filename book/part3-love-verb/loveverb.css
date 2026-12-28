@@ -1,0 +1,250 @@
+/* ==========================================================================
+   3부 관계 · 「사랑은 명사가 아니라 동사다 — 감정이 식은 자리에, 평생 나무를 가꾸듯 ‘사랑하다’를 놓는 연습」
+   이 장에서만 쓰는 배지·질문·그래프 요약·7일 실험 상자들. 공통 껍데기(book.css)는 건드리지 않습니다.
+   ========================================================================== */
+
+/* ── 표지의 이달의 챕터 배지 ─────────────────────────────────────────── */
+.lv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  margin: .25em 0 0;
+  padding: 5px 13px 5px 11px;
+  border: 1px solid rgba(226, 184, 87, .55);
+  border-radius: 999px;
+  background: rgba(226, 184, 87, .1);
+  font-family: var(--sans);
+  font-size: .72em;
+  letter-spacing: .12em;
+  font-weight: 600;
+  color: var(--gold-soft);
+  word-break: keep-all;
+}
+.lv-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(226, 184, 87, .8);
+  flex: none;
+}
+
+/* ── 인용 출처 ──────────────────────────────────────────────────────── */
+.lv-src {
+  margin: .55em 0 0;
+  font-family: var(--sans);
+  font-size: .68em;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  color: var(--ivory-52);
+  text-align: right;
+  word-break: keep-all;
+}
+
+/* ── 독자에게 건네는 질문 ─────────────────────────────────────────────── */
+.lv-ask {
+  margin: 1.6em 0 1.8em;
+  padding: clamp(16px, 3vw, 20px) clamp(18px, 3.4vw, 24px);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(226, 184, 87, .09), transparent 82%);
+}
+.lv-ask-k {
+  font-size: .68em;
+  letter-spacing: .2em;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 0 0 .55em;
+}
+.lv-ask p:last-child {
+  font-family: var(--serif);
+  font-size: .98em;
+  line-height: 1.85;
+  color: var(--gold-soft);
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* ── 306쪽 그래프 요약 카드 ──────────────────────────────────────────── */
+.lv-graph {
+  margin: 1.6em 0 1.8em;
+  padding: clamp(18px, 3.4vw, 26px) clamp(16px, 3.2vw, 24px);
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 22px 44px -30px rgba(0, 0, 0, .9);
+}
+.lv-graph-k {
+  margin: 0 0 .6em;
+  font-size: .66em;
+  letter-spacing: .2em;
+  font-weight: 600;
+  color: var(--gold);
+}
+.lv-graph-title {
+  margin: 0 0 1em;
+  font-family: var(--serif);
+  font-size: 1.02em;
+  line-height: 1.6;
+  color: var(--gold-soft);
+  word-break: keep-all;
+}
+.lv-graph-dl {
+  display: grid;
+  grid-template-columns: minmax(4.8em, auto) minmax(0, 1fr);
+  margin: 0 0 1em;
+  border-top: 1px solid var(--line);
+}
+.lv-graph-dl dt,
+.lv-graph-dl dd {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .84em;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.lv-graph-dl dt {
+  color: var(--gold);
+  font-weight: 600;
+  padding-right: 12px;
+}
+.lv-graph-dl dd { color: var(--ivory-88); }
+
+.lv-graph-points {
+  margin: 0;
+  font-size: .9em;
+  line-height: 1.85;
+  color: var(--ivory-88);
+  word-break: keep-all;
+}
+
+.lv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: .95em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lv-chips li {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  font-size: .72em;
+  line-height: 1.5;
+  color: var(--ivory-72);
+  word-break: keep-all;
+}
+.lv-chips li.is-key {
+  border-color: rgba(226, 184, 87, .45);
+  background: rgba(226, 184, 87, .08);
+  color: var(--gold-soft);
+}
+
+.lv-insight {
+  margin: 1.1em 0 0;
+  padding: 13px 15px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, rgba(226, 184, 87, .09), transparent 82%);
+  font-family: var(--serif);
+  font-size: .92em;
+  line-height: 1.8;
+  color: var(--gold-soft);
+  word-break: keep-all;
+}
+.lv-note {
+  margin: 1em 0 0;
+  font-size: .74em;
+  line-height: 1.8;
+  color: var(--ivory-52);
+  word-break: keep-all;
+}
+
+/* ── 7일 실험 · 책에서 밑줄 그은 ‘오래된 루틴에서 벗어나자’ ───────────── */
+.lv-routine {
+  margin: 1.5em 0 1.7em;
+  padding: clamp(16px, 3.2vw, 22px) clamp(16px, 3.2vw, 22px);
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  background: rgba(226, 184, 87, .05);
+}
+.lv-routine-k {
+  margin: 0 0 .45em;
+  font-size: .66em;
+  letter-spacing: .2em;
+  font-weight: 600;
+  color: var(--gold);
+}
+.lv-routine-title {
+  margin: 0 0 .2em;
+  font-family: var(--serif);
+  font-size: 1.06em;
+  line-height: 1.55;
+  color: var(--gold-soft);
+  word-break: keep-all;
+}
+.lv-routine blockquote {
+  margin: .85em 0 0;
+  padding: .1em 0 .1em 14px;
+  border-left: 2px solid var(--gold);
+}
+.lv-routine blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: .92em;
+  line-height: 1.85;
+  color: var(--ivory);
+  word-break: keep-all;
+}
+.lv-routine-mid {
+  margin: .8em 0 0;
+  font-size: .84em;
+  line-height: 1.8;
+  color: var(--ivory-72);
+  word-break: keep-all;
+}
+.lv-routine-src {
+  margin: 1em 0 0;
+  font-size: .68em;
+  line-height: 1.6;
+  color: var(--ivory-52);
+  word-break: keep-all;
+}
+
+/* ── 7일 실험 제안 목록 ─────────────────────────────────────────────── */
+.lv-guide {
+  margin: 1.2em 0 1.6em;
+  padding: 0;
+  list-style: none;
+  counter-reset: lvday;
+}
+.lv-guide li {
+  position: relative;
+  padding: 10px 0 10px 3.6em;
+  border-bottom: 1px solid var(--line);
+  font-size: .9em;
+  line-height: 1.75;
+  color: var(--ivory-88);
+  word-break: keep-all;
+}
+.lv-guide li::before {
+  counter-increment: lvday;
+  content: "DAY " counter(lvday);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-size: .68em;
+  letter-spacing: .08em;
+  color: var(--gold);
+}
+.lv-guide li:first-child { border-top: 1px solid var(--line); }
+
+@media (max-width: 480px) {
+  .lv-guide li { padding-left: 3.1em; font-size: .88em; }
+  .lv-graph-dl { grid-template-columns: minmax(4.1em, auto) minmax(0, 1fr); }
+  .lv-graph-dl dt, .lv-graph-dl dd { font-size: .82em; }
+}

@@ -120,6 +120,13 @@ window.SUPERAGER_BOOK = {
           status: "쓰는 중",
           url: "./book/part3-sister/",
           note: "엄마 같은 언니 · 이성과 감성의 팀플 · 별내 클럽 · 청평 파크골프 · 속초의 바다 · 빈칸 채우는 중"
+        },
+        {
+          title: "사랑은 명사가 아니라 동사다",
+          status: "이달의 챕터",
+          tone: "gold",
+          url: "./book/part3-love-verb/",
+          note: "2026년 12월 · 『세상에서 가장 긴 행복 탐구 보고서』 제7장 독서 노트 · 통합 에세이 · 7일 실험"
         }
       ]
     },
