@@ -338,6 +338,8 @@
         "media_note": "제가 직접 찍은 사진과 영상이에요.",
         "tool": {
           "name": "마마르떼 오일스킬렛",
+          "guide": "skillet/#d-yogurt",
+          "guide_text": "온도와 시간 보기",
           "url": "https://naver.me/xJG6OiBl",
           "cta": "스마트스토어에서 보기",
           "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
@@ -400,6 +402,8 @@
         "blank": "",
         "tool": {
           "name": "마마르떼 오일스킬렛",
+          "guide": "skillet/#d-sweetpotato",
+          "guide_text": "온도와 시간 보기",
           "url": "https://naver.me/xJG6OiBl",
           "cta": "스마트스토어에서 보기",
           "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
@@ -642,6 +646,8 @@
       ],
       "tool": {
         "name": "마마르떼 오일스킬렛",
+        "guide": "skillet/#d-goldenlatte",
+        "guide_text": "온도와 시간 보기",
         "url": "https://naver.me/xJG6OiBl",
         "cta": "스마트스토어에서 보기",
         "fine": "제 스마트스토어에서 직접 판매하는 제품입니다.",
