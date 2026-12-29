@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json?v=20261228b";
+  var DATA_URL = "../assets/data/products.json?v=20261230";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -38,9 +38,10 @@
 
   function toolBox(t) {
     if (!t || !t.name) return "";
-    var url = link(t.url);
+    var url = link(t.url), guide = /^skillet\/(#d-[a-z]+)?$/.test(t.guide || "") ? esc(t.guide) : "";
     return '<div class="tool"><p class="story-label">같이 쓰는 도구</p><h4>' + esc(t.name) + "</h4>" +
       (t.label ? '<em class="tag ' + (t.label === "제가 판매" ? "tag--own" : "tag--partner") + '">' + esc(t.label) + "</em>" : "") +
+      (guide ? '<a class="tool-guide" href="' + guide + '">' + esc(t.guide_text || "온도와 시간 보기") + "</a>" : "") +
       (url ? '<a class="go go--small go--line" href="' + url + '" target="_blank" rel="noopener sponsored">' + esc(t.cta || "보러 가기") + "</a>" +
              (t.fine ? '<p class="fine">' + esc(t.fine) + "</p>" : "")
            : '<span class="go go--small go--wait">링크 준비 중</span>') + "</div>";
