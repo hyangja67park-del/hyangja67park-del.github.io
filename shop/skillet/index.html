@@ -40,7 +40,7 @@
 .sk-chips [aria-pressed="true"], .sk-more [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* 조절기: 실제 제품의 은색 판과 빨간 숫자 */
-.sk-prompt { margin: auto 0 -6px; }
+.sk-prompt { margin: auto 0 -6px; scroll-margin-top: 110px; }
 .sk-prompt span { display: block; font-size: 16px; font-weight: 600; color: #136B68; }
 .sk-prompt b { font-size: clamp(24px, 2.5vw, 31px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
 .js .sk-set { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -387,9 +387,17 @@
     });
   });
   /* 릴스나 글에서 #d-yogurt 처럼 걸면 그 요리가 바로 열립니다 */
+  // 릴스에서 요리 주소로 바로 들어오면 사진보다 온도와 시간이 먼저 보이게 합니다.
+  var moved = false;
+  ["wheel", "touchstart", "keydown"].forEach(function (e) { window.addEventListener(e, function () { moved = true; }, { once: true, passive: true }); });
+  function toSet() {
+    var side = document.querySelector(".sk-in").getBoundingClientRect().width < document.querySelector(".sk-board").getBoundingClientRect().width * .8;
+    (side ? document.querySelector(".sk-board") : $("prompt")).scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  window.addEventListener("load", function () { if (/^#d-/.test(location.hash) && !moved) setTimeout(toSet, 0); });
   function fromHash() {
     var m = /^#d-([a-z]+)$/.exec(location.hash), d = m && $("d-" + m[1]);
-    if (d) { show(d, false); document.querySelector(".sk-board").scrollIntoView({ block: "start" }); }
+    if (d) { show(d, false); toSet(); }
     return !!d;
   }
   document.documentElement.classList.add("js");
