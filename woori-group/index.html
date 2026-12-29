@@ -1482,6 +1482,579 @@
     .hero-media img{transition:opacity .4s}
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important}
   }
+
+  /* ============================================================
+     60+ 눈높이 · 큰글씨 · 간결한 카드 · 누르기 쉬운 버튼 (2026-12-29)
+     우리그룹 허브: 글씨를 키우고, 카드는 1~2줄로 줄이고,
+     작은 밑줄 링크는 큰 알약 버튼으로 바꿉니다.
+     ============================================================ */
+  body{font-size:17px;line-height:1.62}
+  .kicker{font-size:12px;letter-spacing:.18em}
+  .sec h2{font-weight:700}
+  .sub-h{font-weight:700}
+  .lede{font-size:16px;line-height:1.7}
+  .hero-sub{font-size:16px;line-height:1.7}
+  .hero-badge{font-size:11.5px}
+  .btn{font-size:15.5px}
+  .bp-note{font-size:14px;line-height:1.7}
+
+  /* ── 카드 제목·설명 ── */
+  .mini-top b{font-size:18px;font-weight:700}
+  .mini p{font-size:15.5px;line-height:1.62}
+  .bp-head h3{font-size:19px;font-weight:700}
+  .bp-meta{font-size:14px}
+  .bp-links{gap:8px 10px}
+  .bp-go{min-height:44px;padding:0 18px;font-size:14.5px;justify-content:center}
+  .bp-alt{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:44px;padding:0 16px;font-size:14px;font-weight:700;
+    color:var(--navy);background:var(--white);
+    border:1.5px solid rgba(13,53,41,.42);border-radius:999px;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .bp-alt:hover{color:#B23E08;border-color:var(--gold);background:var(--orange-soft)}
+
+  .pcard h3{font-weight:700}
+  .pcard .stage-no{font-size:12px}
+  .pcard .who{font-size:13.5px}
+  .pcard .keyline{font-size:14px}
+  .pcard .pf span{font-size:11px}
+  .pcard .pf b{font-size:14px}
+  .pcard .outcome{font-size:14px}
+  .pcard .outcome .k{font-size:11px}
+  .pcard .pcard-foot{font-size:13.5px}
+  .pcard li{font-size:14.5px}
+  .pcard .abbr{font-size:12px}
+  .pcard .pcard-foot a{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 16px;margin-top:8px;
+    border:1.5px solid var(--gold);border-radius:999px;
+    background:var(--orange-soft);color:#B23E08;font-size:14.5px;font-weight:700;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .pcard .pcard-foot a:hover{background:var(--gold);color:#fff}
+  .yr-rail .d{font-size:13px}
+  .yr-rail b{font-size:15px}
+  .yr-rail em{font-size:13px}
+
+  /* ── 53235 · 시스템 ── */
+  .sys-kicker{font-size:12px}
+  .sys-sub{font-size:15px;line-height:1.7}
+  .sys-cap{font-size:12px}
+  .split .s i{font-size:12px}
+  .sys-rows .t > b{font-size:15px}
+  .sys-rows .t em{font-size:14px}
+  .flow .fb > b{font-size:15px}
+  .flow .fb em{font-size:14px}
+  .sys-extra .x .t > b{font-size:14.5px}
+  .sys-extra .x .t em{font-size:13.5px}
+  .picks b{font-size:14.5px}
+  .picks span{font-size:13.5px}
+  .sys-hint{font-size:14px}
+  .sys-cta .meta{font-size:12.5px}
+  a.btn-line{min-height:46px;padding:0 20px;font-size:14.5px}
+
+  /* ── 아카데미 탭 · 패널 ── */
+  .acad-tabs button{font-size:15.5px}
+  .acad-tabs button small{font-size:11.5px}
+  .fact span{font-size:11.5px}
+  .fact b{font-size:15.5px}
+  .fact em{font-size:13px}
+  .rule b{font-size:15px}
+  .rule span{font-size:13.5px;line-height:1.6}
+  .h3{font-weight:700}
+  .h3 small{font-size:11.5px}
+  table{font-size:14.5px}
+  thead th{font-size:11px}
+  td.topic em{font-size:13px}
+  td.person,td.day{font-size:13.5px}
+  .appbar .t b{font-size:16px}
+  .appbar .t span{font-size:13.5px}
+  .appbar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-size:14px}
+  .stage-tabs button{font-size:14px;padding:10px 16px}
+  .stage-tabs button small{font-size:11px}
+  .ct-days{font-size:13px}
+  .ct-fs{font-size:12.5px}
+  .ct-stage h4{font-weight:700}
+  .ct-stage .sub{font-size:14px}
+  .meals li{font-size:15px}
+  .meals i{font-size:12.5px}
+  .ct-tip{font-size:14px}
+  .sup > div{font-size:14px}
+  .sup b{font-size:13px}
+  .food-box h4{font-size:15px}
+  .food-box dt{font-size:12.5px}
+  .food-box dd{font-size:14px}
+  details.acc summary{font-size:15px}
+  details.acc summary .k{font-size:12.5px}
+  details.acc summary .tg{font-size:12px}
+  .acc-body .lead{font-size:14px}
+  .warn-list li{font-size:14px}
+  .tez-intro{font-size:14px}
+  .tez-hero .t span{font-size:14px}
+  .tez-price .per{font-size:14px}
+  .tez-price .hd b{font-size:16.5px}
+  .tez-price .save{font-size:13.5px}
+  .tez-price .note{font-size:12.5px}
+  .kit-list .b b{font-size:15px}
+  .kit-list .b em{font-size:12.5px}
+  .tez-card .cap b{font-size:15px}
+  .tez-card .cap em{font-size:12.5px}
+  .tez-hint{font-size:13px}
+  .mm-desc{font-size:14.5px}
+  .ck-desc{font-size:14.5px}
+  .ck-note{font-size:13px}
+  .ck-hint{font-size:12.5px}
+  .promo-note{font-size:13px}
+  .ftag{font-size:11.5px}
+
+  /* ── 영상 카드 · 채널 ── */
+  .vtag{font-size:12px}
+  .vmeta{font-size:12.5px}
+  .vtx b{font-size:16.5px;font-weight:700}
+  .vtx em{font-size:14px;display:block;-webkit-line-clamp:unset;overflow:visible}
+  .vbtn-lead .vtx b{font-size:17px}
+  .stp-meta{font-size:13px}
+  .chan .tx b{font-size:16.5px;font-weight:700}
+  .chan .tx span{font-size:13.5px;line-height:1.6}
+  .chan .go{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 14px;border-radius:999px;
+    border:1.5px solid rgba(232,93,26,.55);background:var(--orange-soft);
+    color:#B23E08;font-size:13.5px;font-weight:700;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .chan .go:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+  /* ── AI 도구함 ── */
+  .tool h3{font-size:18px;font-weight:700}
+  .tool p{font-size:14.5px;line-height:1.65}
+  .tool .open{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:44px;padding:0 18px;border-radius:999px;
+    background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;
+    transition:background .2s;
+  }
+  .tool .open:hover{background:var(--navy-soft)}
+  .tool:hover .open{color:#fff}
+  .tool .open::after{font-size:1em}
+  .tools > .tool:last-child:nth-child(odd) .open{padding-right:18px;margin-right:62px}
+  .tool .stamp{font-size:11px}
+
+  /* ── 2027 연간 일정 ── */
+  .stand span{font-size:11px}
+  .stand b{font-size:15.5px}
+  .stand em{font-size:13px}
+  .filters button{font-size:13.5px;padding:9px 16px}
+  .mg-t{font-size:16px}
+  .mg-t span{font-size:11px}
+  .ev-d b{font-size:15.5px}
+  .ev-d i{font-size:11.5px}
+  .ev-b b{font-size:15px}
+  .ev-b em{font-size:13px}
+  .ev-b .co{font-size:12.5px}
+  .ev-tag{font-size:11.5px;padding:3px 9px}
+  .cal-note{font-size:13.5px}
+  .cal-sub{font-size:13px}
+  .sem12-hd span,.cal-split-hd span,.edu7-hd span{font-size:11px}
+  .sem12-hd b,.cal-split-hd b,.edu7-hd b{font-size:16px}
+  .sem12-hd i,.cal-split-hd i,.edu7-hd i{font-size:12px}
+  .sm-top b{font-size:15.5px}
+  .sm-top i{font-size:10px}
+  .sm-badge{font-size:10.5px}
+  .sm-date{font-size:13.5px}
+  .sm-tt{font-size:12.5px}
+  .sm-sub{font-size:12px}
+  .cal-split-list li{font-size:13.5px}
+  .cal-split-list .dd{font-size:14px}
+  .cal-split-list .dn{font-size:13px}
+  .cal-split-note{font-size:12.5px}
+  .e7-n{font-size:14px}
+  .e7-b b{font-size:15px}
+  .e7-d{font-size:13px}
+  .e7-step{font-size:11.5px}
+  .edu7-note{font-size:12.5px}
+  .md-hd-tx > span{font-size:11px}
+  .md-sub{font-size:14px}
+  .md-open span{font-size:11px}
+  .md-open b{font-size:16px}
+  .md-open em{font-size:13px}
+  .md-facts span{font-size:11px}
+  .md-facts b{font-size:14.5px}
+  .md-facts em{font-size:13px}
+  .md-sh{font-size:16px}
+  .md-sh > span{font-size:11px}
+  .md-sh > i{font-size:12px}
+  .md-when b{font-size:15px}
+  .md-when i{font-size:12px}
+  .md-who span{font-size:11px}
+  .md-who b{font-size:14.5px}
+  .md-lect p{font-size:13.5px}
+  .md-lect p span{font-size:12px}
+  .md-invite{font-size:14px}
+  .md-shot .md-cap b{font-size:14px}
+  .md-shot .md-cap em{font-size:12.5px}
+  .md-shot .md-zoom{font-size:11.5px}
+
+  /* ── 푸터 · PWA 안내 ── */
+  .foot .fbrand b{font-size:17px}
+  .foot .fbrand em{font-size:12px}
+  .foot ul.finfo{font-size:13px}
+  .foot .lock{font-size:12.5px;padding:7px 14px}
+  .foot-note{font-size:13px;line-height:1.7;margin-top:10px;max-width:40ch}
+  .pwa-foot .pfa-tx b{font-size:16px}
+  .pwa-foot .pfa-tx p{font-size:13px}
+  .pwa-foot .pfa-btn{min-height:44px;font-size:14px;color:#0B2A20}
+  .pwa-pill-go{font-size:15px}
+
+  /* ── 카드 누르기 버튼 (큰 알약 모양) ── */
+  .mini-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .mini-links a{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:0 20px;border-radius:999px;
+    font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
+    background:var(--navy);color:#fff;border:1.5px solid var(--navy);
+    text-decoration:none;text-align:center;
+    transition:background .2s,border-color .2s,color .2s,transform .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mini-links a:active{transform:translateY(1px)}
+  .mini-links a .ar{font-size:1.05em;line-height:1;color:var(--gold-light);opacity:1}
+  .mini-links a.mini-alt{background:var(--white);color:var(--navy);border-color:rgba(13,53,41,.5)}
+  .mini-links a.mini-alt .ar{color:var(--orange-deep)}
+  @media (hover:hover){
+    .mini-links a:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
+    .mini-links a.mini-alt:hover{background:var(--orange-soft);border-color:var(--gold);color:#B23E08}
+  }
+
+  /* 스마트 정기구독 안내 링크 알약 */
+  .smart-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:46px;padding:0 18px;border-radius:999px;
+    border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.07);
+    color:#fff;font-size:13.5px;font-weight:700;
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .smart-link:hover{color:var(--gold-light);border-color:var(--gold);background:rgba(232,93,26,.12)}
+
+  /* 섹션 안 강의 링크 칩 */
+  a.chip{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:0 16px;border-radius:999px;
+    font-size:12.5px;font-weight:700;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  a.chip.chip-got:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ══════════════ 휴대폰 (<=720px) · 60대 눈높이 ══════════════ */
+  @media (max-width:720px){
+    body{font-size:17px;line-height:1.62}
+    .menu a{font-size:14px;padding:8px 12px}
+    .sec h2{font-size:clamp(27px,7.4vw,34px);line-height:1.28}
+    .kicker{font-size:12.5px;letter-spacing:.14em}
+    .lede{font-size:17px;line-height:1.62}
+    .sub-h{font-size:21px}
+    .sub-h .tagline{font-size:12px}
+    .chip{font-size:13px;padding:4px 11px}
+    a.chip{min-height:46px;padding:0 18px;font-size:13.5px}
+    .bp-note{font-size:15.5px;line-height:1.65}
+
+    /* 히어로 · 스마트 정기구독 */
+    .hero-badge{font-size:12px;padding:7px 14px 7px 12px}
+    .hero h1{font-size:clamp(32px,8.2vw,44px);line-height:1.3}
+    .hero-sub{font-size:17px;line-height:1.65}
+    .btn{font-size:16px;min-height:52px;padding:0 22px}
+    .slide-cap{font-size:13px;line-height:1.5}
+    .smart-spot h2{font-size:26px}
+    .smart-spot .lede{font-size:16.5px;line-height:1.62}
+    .smart-points li{font-size:14px;padding:6px 13px}
+    .smart-points b{font-size:15px}
+    .smart-cta .btn{min-height:48px;font-size:15.5px}
+    .smart-link{min-height:48px;padding:0 18px;font-size:15px}
+    .smart-cap{font-size:13px}
+    .smart-sound{min-height:44px;font-size:14.5px;padding:0 16px}
+
+    /* 처음 오셨다면 3단계 */
+    .start-h{font-size:13px;gap:8px}
+    .start-h b{font-size:19px}
+    .step .n{width:36px;height:36px;font-size:15px}
+    .step .t b{font-size:17.5px}
+    .step .t em{font-size:15.5px;line-height:1.6}
+
+    /* 성공 시스템 카드 */
+    .bp{padding:18px 18px 16px;gap:8px}
+    .bp-head h3{font-size:20px}
+    .bp-meta{font-size:15px}
+    .bp-go{min-height:48px;padding:0 22px;font-size:15.5px}
+    .bp-alt{min-height:48px;padding:0 18px;font-size:15px}
+    .w3d-tabs b{font-size:13.5px}
+    .w3d-tabs span{font-size:11.5px}
+    .w3d-panel > p{font-size:16px}
+    .w3d-list li{font-size:15px}
+    .w3d-list b{font-size:16px}
+    .w3d-say{font-size:15.5px}
+    .w3d-steps button{font-size:14px;min-height:56px}
+    .w3d-hint{font-size:13px}
+
+    /* 로드맵 · 연간 행사 · 공식 영상 카드 */
+    .mini{padding:20px 18px 18px;border-radius:18px}
+    .mini-top{gap:8px;margin-bottom:8px}
+    .mini-top b{font-size:20px;line-height:1.35}
+    .mini p{font-size:17px;line-height:1.58}
+    .mini-links{gap:10px;margin-top:14px}
+    .mini-links a{flex:1 1 100%;min-height:52px;font-size:16px;padding:0 20px}
+
+    /* 53235 */
+    .sys{padding:24px 18px}
+    .sys-kicker{font-size:12px}
+    .sys h3{font-size:24px}
+    .sys-sub{font-size:16.5px;line-height:1.62}
+    .sys-cap{font-size:12.5px}
+    .split .s i{font-size:12px}
+    .split .s b{font-size:26px}
+    .sys-rows .n{width:30px;height:30px;font-size:14px}
+    .sys-rows .t > b{font-size:17px}
+    .sys-rows .t em{font-size:15.5px;line-height:1.6}
+    .flow .fn{width:30px;height:30px;font-size:14px}
+    .flow .fb > b{font-size:17px}
+    .flow .fb em{font-size:15.5px;line-height:1.62}
+    .sys-extra .x{padding:14px 14px;gap:12px}
+    .sys-extra .x .n{font-size:18px}
+    .sys-extra .x .t > b{font-size:17px}
+    .sys-extra .x .t em{font-size:15px;line-height:1.6}
+    .picks > div{padding:14px 15px}
+    .picks b{font-size:17px}
+    .picks span{font-size:15px;line-height:1.6}
+    .sys-hint{font-size:15.5px;line-height:1.65}
+    .sys-cta{gap:12px}
+    a.btn-line{min-height:48px;padding:0 20px;font-size:15.5px}
+    .sys-cta .meta{font-size:13px}
+
+    /* 성장 트랙 카드 */
+    .path-arrow span{font-size:12.5px}
+    .pcard{padding:20px 18px 18px}
+    .pcard .stage-no{font-size:12.5px}
+    .pcard h3{font-size:24px}
+    .pcard .who{font-size:15px}
+    .pcard .abbr{font-size:12.5px;padding:3px 9px}
+    .pcard .keyline{font-size:15.5px;padding:12px 14px}
+    .pcard .pf{padding:10px 12px}
+    .pcard .pf span{font-size:11px}
+    .pcard .pf b{font-size:16px}
+    .pcard .outcome{font-size:15.5px;padding:12px 14px}
+    .pcard .outcome .k{font-size:11.5px}
+    .pcard .pcard-foot{font-size:14.5px}
+    .pcard .pcard-foot a{min-height:48px;font-size:15.5px;padding:0 18px;margin-top:8px}
+    .pcard li{font-size:15.5px}
+    .yr-rail li{padding:14px 15px}
+    .yr-rail .d{font-size:13px}
+    .yr-rail b{font-size:16px}
+    .yr-rail em{font-size:14px}
+
+    /* 아카데미 2×2 버튼 · 패널 */
+    .acad-tabs{gap:10px}
+    .acad-tabs button{min-height:76px;padding:12px 12px;font-size:17px;gap:6px;border-radius:15px}
+    .acad-tabs button small{font-size:12px}
+    .acad-facts{gap:12px}
+    .fact{padding:14px 16px}
+    .fact span{font-size:12px}
+    .fact b{font-size:18px}
+    .fact em{font-size:15px}
+    table{font-size:14.5px}
+    thead th{padding:10px 8px;font-size:11.5px;letter-spacing:.04em}
+    tbody td{padding:12px 8px}
+    td.wk{width:44px}
+    td.wk span{font-size:13px}
+    td.topic em{font-size:12.5px}
+    td.person{font-size:13px}
+    td.day{font-size:13px}
+    .rule{padding:14px 15px}
+    .rule b{font-size:16.5px}
+    .rule span{font-size:15px}
+    .h3{font-size:20px;margin:28px 0 12px}
+    .h3 small{font-size:12px}
+    .appbar{padding:16px}
+    .appbar .t b{font-size:18px}
+    .appbar .t span{font-size:14px}
+    .appbar a{min-height:46px;padding:0 18px;font-size:14.5px}
+    .stage-tabs button{font-size:14.5px;padding:10px 16px;min-height:44px}
+    .stage-tabs button small{font-size:11px}
+    .ct-stage{padding:18px 16px}
+    .ct-days{font-size:13px;padding:4px 12px}
+    .ct-fs{font-size:12.5px;padding:4px 11px}
+    .ct-stage h4{font-size:20px}
+    .ct-stage .sub{font-size:15px}
+    .meals li{font-size:15.5px;grid-template-columns:48px minmax(0,1fr)}
+    .meals i{font-size:13px}
+    .ct-tip{font-size:15px;padding:12px 14px}
+    .sup{padding:4px 14px}
+    .sup > div{grid-template-columns:78px minmax(0,1fr);font-size:15px;gap:10px}
+    .sup b{font-size:14px}
+    .sup .first{margin:0 -14px;padding:12px 14px}
+    .food-box{padding:18px 16px}
+    .food-box h4{font-size:17px}
+    .food-box dt{font-size:13px}
+    .food-box dd{font-size:15px;line-height:1.65}
+    .price{padding:20px 18px}
+    .price .lbl{font-size:12px}
+    .price .old{font-size:14px}
+    .price .now span{font-size:14.5px}
+    .price .hp{font-size:13.5px}
+    .price .save{font-size:14.5px}
+    .price .note{font-size:12.5px}
+    .tbl-wrap.small table{font-size:14px}
+    .tbl-wrap.small tbody td{padding:10px 8px}
+    .tbl-wrap.small thead th{padding:10px 8px}
+    .tez-hero{padding:20px 18px}
+    .tez-hero .t b{font-size:22px}
+    .tez-hero .t span{font-size:15px;line-height:1.62}
+    .tez-price{padding:2px 16px 16px}
+    .tez-price .hd b{font-size:17px}
+    .tez-price .hd span{font-size:12.5px}
+    .tez-price .per{font-size:15px}
+    .tez-price .badge{font-size:11.5px}
+    .tez-price .amt small{font-size:13px}
+    .tez-price .save{font-size:14px}
+    .tez-price .note{font-size:12.5px}
+    .tez-poster figcaption{font-size:12.5px}
+    .kit-list .n{font-size:12px}
+    .kit-list .b b{font-size:16.5px}
+    .kit-list .b em{font-size:14px}
+    .kit-list .q{font-size:12px;padding:2px 9px}
+    details.acc summary{font-size:16.5px;padding:16px 15px;min-height:52px}
+    details.acc summary .k{font-size:13px;min-width:38px}
+    details.acc summary .tg{font-size:12px}
+    .acc-body{padding:14px 15px 18px}
+    .acc-body .lead{font-size:15px}
+    .warn-list{padding:16px}
+    .warn-list li{font-size:15.5px;line-height:1.65}
+    .tez-intro{font-size:15.5px}
+    .tez-card .cap .k{font-size:11.5px;padding:3px 10px}
+    .tez-card .cap b{font-size:16.5px}
+    .tez-card .cap em{font-size:14px}
+    .tez-card .zoom,.ck-shot .ck-zoom{font-size:12px}
+    .tez-hint{font-size:13.5px}
+    .ftag{font-size:12.5px}
+    .mm-tx h3{font-size:22px}
+    .mm-desc{font-size:16px;line-height:1.65}
+    .mm-facts span{font-size:14px;padding:5px 12px}
+    .ck{padding:16px 14px 18px}
+    .ck-body h4{font-size:22px}
+    .ck-desc{font-size:16px;line-height:1.65}
+    .ck-badge{font-size:14px;padding:5px 12px}
+    .ck-badge i{font-size:11px}
+    .ck-note{font-size:14.5px}
+    .ck-hint{font-size:13px}
+
+    /* 영상 카드 · 채널 */
+    .vbtn{gap:11px;padding:15px 14px}
+    .vbtn .vno{min-width:40px;height:40px;font-size:14px}
+    .vtag{font-size:12px;padding:3px 9px}
+    .vmeta{font-size:13px}
+    .vtx b{font-size:17px}
+    .vtx em{font-size:15px;line-height:1.6}
+    .vbtn-lead .vtx b{font-size:17.5px}
+    .vplay{width:38px;height:38px}
+    .promo-note{font-size:14px}
+    .chans{gap:12px}
+    .chan{padding:15px 14px;gap:12px}
+    .chan .av{width:46px;height:46px;font-size:17px}
+    .chan .tx b{font-size:17px}
+    .chan .tx span{font-size:14.5px;line-height:1.55}
+    .chan .go{min-height:46px;padding:0 14px;font-size:14px}
+    .stp-meta{font-size:14px}
+
+    /* AI 도구함 */
+    .tool{padding:20px 18px 18px;gap:12px}
+    .tool .ico{width:46px;height:46px;border-radius:13px}
+    .tool .ico svg{width:23px;height:23px}
+    .tool h3{font-size:20px}
+    .tool p{font-size:16px;line-height:1.6}
+    .tool .open{min-height:48px;padding:0 20px;font-size:16px}
+    .tool .stamp{font-size:11.5px;padding:3px 10px}
+
+    /* 2027 연간 일정 */
+    .stand > div{padding:15px 16px}
+    .stand span{font-size:12px}
+    .stand b{font-size:17px}
+    .stand em{font-size:14.5px;line-height:1.6}
+    .filters{gap:8px}
+    .filters button{font-size:14px;padding:9px 16px;min-height:42px}
+    .mg-t{font-size:18px}
+    .mg-t span{font-size:11px}
+    .ev{padding:13px 0}
+    .ev-d b{font-size:17px}
+    .ev-d i{font-size:12px}
+    .ev-b b{font-size:16.5px}
+    .ev-b em{font-size:14.5px;line-height:1.6}
+    .ev-b .co{font-size:13px;padding:3px 9px;line-height:1.55}
+    .ev-tag{font-size:12px;padding:3px 10px}
+    .cal-note{font-size:14.5px;line-height:1.7}
+    .cal-sub{font-size:13.5px}
+    .sem12{padding:14px 13px}
+    .sem12-hd span,.cal-split-hd span,.edu7-hd span{font-size:11.5px}
+    .sem12-hd b,.cal-split-hd b,.edu7-hd b{font-size:17.5px}
+    .sem12-hd i,.cal-split-hd i,.edu7-hd i{font-size:12px}
+    .sem12-grid{gap:8px}
+    .sm{padding:10px 10px 11px}
+    .sm-top b{font-size:17px}
+    .sm-top i{font-size:10px}
+    .sm-badge{font-size:11px;padding:2px 8px;top:9px;right:7px}
+    .sm-date{font-size:14.5px}
+    .sm-tt{font-size:13.5px}
+    .sm-sub{font-size:12.5px}
+    .cal-split-col{padding:14px 14px}
+    .cal-split-list li{grid-template-columns:66px minmax(0,1fr);font-size:14.5px}
+    .cal-split-list .dd{font-size:14.5px}
+    .cal-split-list .dn{font-size:14px}
+    .cal-split-note{font-size:13px}
+    .edu7{padding:14px 14px}
+    .edu7-list li{grid-template-columns:38px minmax(0,1fr);padding:12px 0}
+    .e7-n{font-size:14.5px}
+    .e7-b b{font-size:16.5px}
+    .e7-d{font-size:14.5px;line-height:1.6}
+    .e7-step{font-size:12.5px;padding:5px 12px;margin-top:7px}
+    .edu7-note{font-size:13.5px}
+    .md{padding:16px 14px 18px}
+    .md-hd-tx > span{font-size:11.5px}
+    .md-hd-tx h3{font-size:24px}
+    .md-sub{font-size:14.5px}
+    .md-open{padding:13px 14px}
+    .md-open span{font-size:11.5px}
+    .md-open b{font-size:18px}
+    .md-open em{font-size:14px}
+    .md-facts > div{padding:12px 13px}
+    .md-facts span{font-size:11.5px}
+    .md-facts b{font-size:16px}
+    .md-facts em{font-size:14px}
+    .md-sh{font-size:18px;margin:22px 0 8px}
+    .md-sh > span{font-size:11.5px}
+    .md-sh > i{font-size:12.5px}
+    .md-when b{font-size:17px}
+    .md-when i{font-size:12.5px}
+    .md-who span{font-size:11.5px;padding:2px 8px}
+    .md-who b{font-size:16px}
+    .md-lect p{font-size:15.5px;line-height:1.55}
+    .md-lect p span{font-size:12.5px}
+    .md-invite{font-size:15px}
+    .md-shot .md-cap b{font-size:15px}
+    .md-shot .md-cap em{font-size:13px}
+    .md-shot .md-zoom{font-size:12px}
+
+    /* 푸터 · PWA */
+    .foot .fbrand b{font-size:18px}
+    .foot .fbrand em{font-size:12.5px}
+    .foot ul.finfo{font-size:14px}
+    .foot .lock{font-size:13.5px}
+    .foot-note{font-size:14px}
+    .pwa-foot .pfa-tx b{font-size:17px}
+    .pwa-foot .pfa-tx p{font-size:13.5px}
+    .pwa-foot .pfa-btn{min-height:46px;font-size:15px}
+    .pwa-pill-go{font-size:15.5px}
+  }
+  @media (max-width:380px){
+    .acad-tabs button{font-size:15.5px;padding:11px 10px}
+  }
 </style>
 </head>
 <body>
@@ -1525,8 +2098,8 @@
         <span class="hero-badge"><i aria-hidden="true"></i>하이리빙 최대 모그룹 · 그룹원 전용</span>
         <h1>성공은 좋은 시스템을<br><span class="gold">만나는 순간</span> 시작됩니다</h1>
         <p class="hero-sub">
-          우리그룹 공식 시스템 허브입니다. <b>53235 후원시스템</b>부터 성장 트랙, 아카데미와 제품,
-          영상실, 2027 연간 일정까지 — 처음 시작하는 사업자도 이 한 페이지에서 길을 찾습니다.
+          우리그룹 공식 시스템 허브입니다. <b>53235 후원시스템</b>부터 성장 트랙·아카데미·영상실·2027 일정까지 —
+          처음 시작하는 사업자도 이 한 페이지에서 길을 찾습니다.
         </p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#system">53235 · 성공 시스템 보기 <span class="ar" aria-hidden="true">→</span></a>
@@ -1559,8 +2132,8 @@
         <p class="kicker">Spotlight · Smart Subscription</p>
         <h2 id="h-smart">매달 오는 꾸러미,<br><span>하이리빙 스마트 정기구독</span></h2>
         <p class="lede">
-          어차피 쓰는 생활용품을 <b>월 30,000원 꾸러미</b>로 받아보는 하이리빙 스마트 정기구독입니다.
-          <b>가입비 0원</b>, <b>해지 언제든</b> — 28초 영상으로 먼저 만나 보세요.
+          어차피 쓰는 생활용품을 <b>월 30,000원 꾸러미</b>로 받아보는 스마트 정기구독.
+          <b>가입비 0원 · 해지 언제든</b> — 28초 영상으로 먼저 만나 보세요.
         </p>
         <ul class="smart-points">
           <li><b>월 30,000원</b><span>매달 오는 꾸러미</span></li>
@@ -1625,9 +2198,8 @@
         <p class="kicker">System 01</p>
         <h2 id="h-system">성공 시스템</h2>
         <p class="lede">
-          우리그룹의 뼈대입니다. <b>성공의 3원칙 → 성공의 8단계 → 8-CORE → 초기 3개월 → 1년 행사</b> 순서로
-          이어집니다. 위 3D에서 전체를 둘러보고, 아래 카드에서 <b>3원칙</b>·<b>8단계</b>·<b>8-CORE</b>
-          강의 영상으로 바로 이어집니다.
+          우리그룹의 뼈대입니다. <b>3원칙 → 8단계 → 8-CORE → 초기 3개월 → 1년 행사</b> 순서입니다.
+          위 3D에서 전체를 둘러보고, 아래 카드에서 강의 영상으로 이어집니다.
         </p>
       </div>
 
@@ -1693,7 +2265,7 @@
           <div>
             <h3 class="sub-h"><span class="tagline">System Core</span> 53235 후원시스템</h3>
             <p class="lede" style="margin-top:8px">
-              내 시간을 어떻게 나누고(<b>5·3·2</b>), 주력 파트너를 어떻게 키우고(<b>3</b>),
+              시간을 어떻게 나누고(<b>5·3·2</b>), 주력 파트너를 어떻게 키우고(<b>3</b>),
               후원을 어디까지 내려갈지(<b>5</b>) 정한 우리그룹 후원 시스템입니다.
             </p>
           </div>
@@ -1712,7 +2284,7 @@
           </div>
           <p class="sys-sub">
             <b>50·30·20</b>은 중요도 순서가 아니라 <b>시간 배분 방법</b>입니다.
-            가장 중요한 일은 주력 파트너를 찾는 것 — 1라인을 온 힘으로 성공시킨 노하우가 2·3라인을 훨씬 쉽게 만듭니다.
+            가장 중요한 일은 주력 파트너 찾기 — 1라인을 온 힘으로 성공시킨 노하우가 2·3라인을 훨씬 쉽게 만듭니다.
           </p>
 
           <div class="sys-body">
@@ -1739,7 +2311,7 @@
                 </li>
                 <li>
                   <span class="fn">2</span>
-                  <span class="fb"><b>3라인이 나올 때까지 반복</b><em>관심을 보이는 분은 바로 다음 주에 또 소개합니다. 그동안 설명을 수십 번 보며 배웁니다.</em></span>
+                  <span class="fb"><b>3라인이 나올 때까지 반복</b><em>관심을 보이는 분은 다음 주에 또 소개합니다. 그동안 설명을 수십 번 보며 배웁니다.</em></span>
                 </li>
                 <li>
                   <span class="fn">3</span>
@@ -1756,11 +2328,11 @@
           <div class="sys-extra sys-extra-row">
             <div class="x">
               <span class="n">3</span>
-              <span class="t"><b>3라인 찾아주기</b><em>주력 파트너에게 <span class="nw"><b>3라인(A1·A2·A3)</b>이</span> 서도록 도와줍니다 — 내가 만든 3라인이 다음 사람의 출발점이 됩니다</em></span>
+              <span class="t"><b>3라인 찾아주기</b><em>주력 파트너에게 <span class="nw"><b>3라인(A1·A2·A3)</b>이</span> 서도록 돕습니다. 내 3라인이 다음 사람의 출발점이 됩니다</em></span>
             </div>
             <div class="x">
               <span class="n">5</span>
-              <span class="t"><b>5단계 후원</b><em>후원은 <b>5단계까지</b> 내려가 나보다 큰 파트너를 만납니다 — 위로만 보지 않고 아래로 내려가며 멤버십을 확장합니다</em></span>
+              <span class="t"><b>5단계 후원</b><em>후원은 <b>5단계까지</b> 내려가 나보다 큰 파트너를 만납니다. 아래로 내려가며 멤버십을 넓힙니다</em></span>
             </div>
           </div>
 
@@ -1785,26 +2357,28 @@
         <div class="reveal" style="margin-top:18px">
           <div class="mini">
             <div class="mini-top"><b>초기 3개월 로드맵 · PMP 정은영</b><span class="chip chip-got">강의 영상</span></div>
-            <p>
-              <b>1개월</b> 명단 작성과 홈미팅 · <b>2개월</b> 성공자의 습관으로 주력 파트너 3명 ·
-              <b>3개월</b> 스폰서에게서 벗어나는 홀로서기. 첫 3개월은 위 53235대로 주 5명 소개를 반복하며
-              3라인을 세우는 기간입니다.
-            </p>
-            <a href="https://youtu.be/BmfNMaCiqRU" target="_blank" rel="noopener">정은영 초기 3개월 강의 보기 ↗</a>
-            <a href="#system" style="margin-left:12px">시스템 다시 보기 ↑</a>
+            <p><b>1개월</b> 명단·홈미팅 · <b>2개월</b> 성공 습관·주력 3명 · <b>3개월</b> 홀로서기</p>
+            <div class="mini-links">
+              <a href="https://youtu.be/BmfNMaCiqRU" target="_blank" rel="noopener">정은영 초기 3개월 강의 보기 <span class="ar" aria-hidden="true">↗</span></a>
+              <a class="mini-alt" href="#system">시스템 다시 보기 <span class="ar" aria-hidden="true">↑</span></a>
+            </div>
           </div>
         </div>
 
         <div class="duo reveal" style="margin-top:14px">
           <div class="mini">
             <div class="mini-top"><b>1년 연간 행사 캘린더</b><span class="chip chip-got">2027년</span></div>
-            <p>2027년 우리그룹 연간 일정입니다. <b>2월부터</b> 매주 금요일 금요미팅, 매월 스폰서미팅, 해외 3대 일정까지 한 표에 있습니다.</p>
-            <a href="#calendar">2027 일정표 보기 ↓</a>
+            <p><b>2027년 2월부터</b> 금요미팅 · 스폰서미팅 · 해외 3대 일정 한눈에 보기</p>
+            <div class="mini-links">
+              <a href="#calendar">2027 일정표 보기 <span class="ar" aria-hidden="true">↓</span></a>
+            </div>
           </div>
           <div class="mini">
             <div class="mini-top"><b>우리그룹 공식 영상</b><span class="chip chip-got">영상 3편</span></div>
-            <p>30주년 기념 영상, 2026 비전세미나 푸꾸옥, 2026 라인리더 세미나 이스탄불 — 하이리빙 공식 채널 영상입니다.</p>
-            <a href="#films">영상실 가기 ↓</a>
+            <p>30주년 · 2026 푸꾸옥 · 이스탄불 — 하이리빙 공식 영상 3편</p>
+            <div class="mini-links">
+              <a href="#films">영상실 가기 <span class="ar" aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1818,9 +2392,9 @@
         <p class="kicker">먼저 볼 것 · STP</p>
         <h2 id="h-stp">STP(사업설명) 재생목록</h2>
         <p class="lede">
-          새 식구를 만나면 가장 먼저 함께 보는 것이 <b>사업설명(STP)</b>입니다.
-          대표님 채널(<b>이성구의두번째인생</b>)의 「<b>2024 STP</b>」 재생목록에서 바로 볼 수 있습니다.
-          <b>다섯 편 · 3시간 2분</b> — 생활비·노후·터닝 포인트·꿈·귀인 초대까지, 다섯 분의 이야기로 같은 결론에 닿습니다.
+          새 식구를 만나면 가장 먼저 함께 보는 <b>사업설명(STP)</b>입니다.
+          대표님 채널(<b>이성구의두번째인생</b>)의 「<b>2024 STP</b>」 재생목록 — <b>다섯 편 · 3시간 2분</b>.
+          생활비·노후·터닝 포인트·꿈·귀인 초대까지, 다섯 분의 이야기입니다.
         </p>
       </div>
 
@@ -1916,7 +2490,7 @@
 
           <div class="outcome">
             <span class="k">이 과정을 이수하면</span>
-            시스템을 활용해서 <b>하이마스타</b>까지는 갑니다. 처음 시작한 사업자가 우리그룹 시스템 위에 서는 첫 단계입니다.
+            시스템을 활용해 <b>하이마스타</b>까지 갑니다. 처음 시작한 사업자가 우리그룹 시스템 위에 서는 첫 단계입니다.
           </div>
 
           <p class="pcard-foot">2027년 — <b>3/21(일) 개강</b> · 오후 4시 · 6주 과정 · 김남예</p>
@@ -1960,8 +2534,8 @@
       <p class="bp-note reveal">
         <span aria-hidden="true">◇</span>
         <span><b>두 과정은 이어집니다.</b> HMS에서 시스템을 익혀 <b>하이마스타</b>까지 가고,
-        여름 비전과정에서 <b>성공의 8단계</b>대로 사업을 돌리는 법과 <b>8-CORE</b> 습관을 붙여 사업자로 거듭납니다.
-        위 <a href="#system">성공 시스템</a>의 3원칙 · 8단계 · 8-CORE 카드와 같은 뼈대입니다.</span>
+        여름 <b>비전과정</b>에서 8단계·8-CORE를 몸에 붙여 사업자로 거듭납니다.
+        위 <a href="#system">성공 시스템</a>과 같은 뼈대입니다.</span>
       </p>
     </div>
   </section>
@@ -1973,8 +2547,8 @@
         <p class="kicker">System 03</p>
         <h2 id="h-academy">아카데미 · 프로그램 · 제품</h2>
         <p class="lede">
-          지금 실제로 돌아가는 네 가지입니다. <b>엔트리 아카데미 7주</b>, <b>셀톡스온 28일 프로그램</b>,
-          <b>떼즈블랑 NEW 풀패키지</b>, <b>마마르떼 냄비</b>를 아래 버튼을 눌러 골라 보세요.
+          지금 실제로 돌아가는 네 가지입니다. <b>엔트리 아카데미 7주</b> · <b>셀톡스온 28일</b> ·
+          <b>떼즈블랑 NEW 풀패키지</b> · <b>마마르떼 냄비</b> — 아래 버튼을 눌러 골라 보세요.
         </p>
       </div>
 
@@ -2230,7 +2804,7 @@
             <div class="tez-hero">
               <div class="t">
                 <b>떼즈블랑 NEW 풀패키지</b>
-                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트입니다. 구성 8종과 필링 후 케어 순서를 아래에서 볼 수 있습니다.</span>
+                <span>스피큘 필링으로 피부를 정돈하고, 골드 테라피와 앰플로 탄력·톤을 올리는 뷰티 한 세트. 구성 8종과 필링 후 케어 순서는 아래에 있습니다.</span>
               </div>
               <div class="num" aria-hidden="true"><b>8</b><small>ITEMS</small></div>
             </div>
@@ -2385,9 +2959,9 @@
                 <span class="ftag">Product Lecture</span>
                 <h3>마마르떼, 압도적 가치</h3>
                 <p class="mm-desc">
-                  “생필품의 가격, <b>마마르떼 압도적 가치</b>” — 냄비 하나를 평생 쓸 수 있는 이유를
-                  소재·구조·조리법·사업 순서로 풀어 놓은 38분입니다. 우리그룹 식구들이 이미 쓰는
-                  <b>물 없이 익히는 무수분 조리</b>와 같은 결이라, 제품 설명 자리 전에 한 번 보여 주면 좋습니다.
+                  “생필품의 가격, <b>마마르떼 압도적 가치</b>” — 냄비 하나를 평생 쓰는 이유를
+                  소재·구조·조리법·사업 순서로 푼 38분입니다. 우리그룹이 이미 쓰는
+                  <b>물 없이 익히는 무수분 조리</b>와 같은 결이라, 제품 설명 전에 보여 주기 좋습니다.
                 </p>
                 <div class="mm-facts">
                   <span>316Ti 스테인리스</span>
@@ -2449,9 +3023,8 @@
                 <h4>마마르떼 드림데이 쿠킹클래스</h4>
                 <p class="ck-desc">
                   드림스퀘어에서 <b>보통 매월 3주차</b>에 열리는 오프라인 쿠킹클래스입니다.
-                  <b>박진주 강사</b>와 함께 냄비를 직접 쓰며 요리하는 시간,
-                  <b>“함께 만들어가는 행복한 쿠킹클래스”</b>입니다. 강의 영상으로만 보던 마마르떼 냄비를
-                  현장에서 직접 보는 자리라, 제품을 처음 안내할 때 같이 말씀하시면 좋습니다.
+                  <b>박진주 강사</b>와 함께 냄비를 직접 쓰며 요리하는
+                  <b>“함께 만들어가는 행복한 쿠킹클래스”</b> — 마마르떼 냄비를 현장에서 직접 보는 자리입니다.
                 </p>
                 <div class="ck-badges">
                   <span class="ck-badge"><i>언제</i>보통 매월 3주차</span>
@@ -2488,11 +3061,10 @@
         <p class="kicker">System 04</p>
         <h2 id="h-films">영상 · 강의실</h2>
         <p class="lede">
-          <b>시스템 강의 5편</b> — 초기 3개월 · 성공의 3원칙 · 성공의 8단계 · 8코어 · 목표설정 — 을 대표님 채널 영상으로 볼 수 있습니다.
-          사업설명(<b>STP</b>) 다섯 편은 위 <a href="#stp">STP 재생목록</a>에 따로 모아 두었습니다.
-          아래에는 하이리빙 공식 행사 영상 세 편과 <b>53235 특강</b>, 상담 현장에서 바로 보여줄 수 있는
-          <b>제품 홍보영상(라파402)</b>을 함께 모았습니다. 누르면 유튜브에서 바로 재생됩니다.
-          구독·마마르떼·면역엔 키뮨 영상은 바로 아래 <a href="#ai-committee">우리그룹 AI 전문위원회</a> 섹션에 모아 두었습니다.
+          <b>시스템 강의 5편</b>(초기 3개월 · 3원칙 · 8단계 · 8코어 · 목표설정)과
+          <b>하이리빙 공식 행사 영상 3편</b>, <b>53235 특강</b>, <b>제품 홍보영상(라파402)</b>입니다.
+          누르면 유튜브에서 바로 재생됩니다. 사업설명(<b>STP</b>) 5편은 위 <a href="#stp">STP 재생목록</a>에,
+          구독·마마르떼·면역엔 키뮨 영상은 아래 <a href="#ai-committee">AI 전문위원회</a>에 모아 두었습니다.
         </p>
       </div>
 
@@ -2651,8 +3223,8 @@
         <p class="kicker">System 05 · AI Committee</p>
         <h2 id="h-ai">우리그룹 AI 전문위원회</h2>
         <p class="lede">
-          사업 설명부터 제품 시연까지, 상담 자리에서 바로 꺼내 쓰는 <b>영상 네 편</b>입니다.
-          번호 순서대로 — <b>정기구독 → 마마르떼 → 오일스킬렛 → 면역엔 키뮨</b> — 넘기면서 보여 주세요.
+          상담 자리에서 바로 꺼내 쓰는 <b>영상 네 편</b>입니다.
+          번호 순서대로 — <b>정기구독 → 마마르떼 → 오일스킬렛 → 면역엔 키뮨</b> — 보여 주세요.
         </p>
       </div>
 
@@ -2723,7 +3295,7 @@
           </span>
           <span class="stamp">목표</span>
           <h3>2027 드림북 빌더</h3>
-          <p>연간 목표와 7레그, 레그도까지 한 번에 짜는 목표설정 앱. 목표설정은 이 앱에서, 꿈을 그림·영상으로 그리는 발표용 드림북은 아래 「드림북 시각화 앱」에서 합니다.</p>
+          <p>연간 목표와 7레그·레그도를 한 번에 짜는 목표설정 앱. 꿈을 그림·영상으로 그리는 발표용 드림북은 아래 「드림북 시각화 앱」에서 합니다.</p>
           <span class="open">열어보기</span>
         </a>
 
@@ -2733,7 +3305,7 @@
           </span>
           <span class="stamp">시각화</span>
           <h3>드림북 시각화 앱</h3>
-          <p>꿈 리스트부터 하나의 목표·시각화 그림·미래의 나 영상·다짐까지 채워 드림북을 만들고, 발표회 화면으로 띄우는 앱. 수강생은 휴대폰 번호로 가입해 쓰고, 목표 숫자와 7레그 설계는 위 「2027 드림북 빌더」에서 합니다.</p>
+          <p>꿈 리스트·목표·시각화 그림·미래의 나 영상·다짐까지 채워 드림북을 만들고 발표회 화면으로 띄우는 앱. 휴대폰 번호로 가입해 쓰고, 목표 숫자·7레그 설계는 위 「2027 드림북 빌더」에서 합니다.</p>
           <span class="open">열어보기</span>
         </a>
 
@@ -2777,11 +3349,9 @@
         <p class="kicker">System 07</p>
         <h2 id="h-cal">2027년 우리그룹 연간 일정</h2>
         <p class="lede">
-          우리그룹의 한 해 일정을 한눈에 볼 수 있습니다. <b>2027년 2월부터</b> 매주 금요일
-          <b>금요미팅</b>(20:30 · 1강만 진행 · 50분 성장톡), 매월 첫째 주 토요일 <b>스폰서미팅</b>(포커스데이 개편),
-          그리고 <b>1월부터 12월까지 세미나 일정</b>을 먼저 보세요.
-          <b>1·4·8·11월은 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달은 <b>줌</b>입니다.
-          해외여행과 국내 워크샵, <b>2027년 교육과정 7개</b>, <b>서울 드림스퀘어 메인데이 1월 일정</b>도 이 자리에 모았습니다.
+          2027년 한 해 일정을 한눈에 봅니다. <b>2월부터</b> 매주 금요일 <b>금요미팅</b>(20:30 · 1강 50분 성장톡),
+          매월 첫째 주 토요일 <b>스폰서미팅</b>. <b>세미나는 1·4·8·11월 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달은 <b>줌</b>입니다.
+          <b>세미나 12개월 · 해외여행 · 국내 워크샵 · 교육과정 7개 · 1월 메인데이</b> 일정이 아래에 있습니다.
         </p>
       </div>
 
@@ -3276,11 +3846,10 @@
       </div>
 
       <p class="cal-note reveal">
-        세미나는 <b>1·4·8·11월이 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달이 <b>줌</b>입니다.
-        HMS 6주는 <b>3/21 개강</b>, 자이언트캠프는 <b>9/20~22</b>, 셀프헬스케어 중급과정은 <b>9/19</b>입니다.
-        <b>2027년 2월부터</b> 매주 금요일 <b>금요미팅</b>(기존 19:30~21:00 스폰서미팅)은 <b>오후 8시 30분(20:30)</b>에 <b>1강만 진행(1강 50분 성장톡)</b>하고,
-        매월 첫째 주 토요일 <b>포커스데이</b>는 <b>스폰서미팅</b>으로 바뀝니다.
-        2월 스폰서미팅은 설 연휴로 한 주 늦춰 <b>2/13(토)</b>에 열립니다.
+        세미나는 <b>1·4·8·11월 대면</b>(드림스퀘어·천안·안산·천안), 나머지 달은 <b>줌</b>입니다.
+        HMS 6주 <b>3/21 개강</b> · 자이언트캠프 <b>9/20~22</b> · 셀프헬스케어 중급 <b>9/19</b>.
+        <b>2027년 2월부터</b> 매주 금요일 <b>금요미팅</b>(기존 19:30~21:00 스폰서미팅)은 <b>오후 8시 30분(20:30)</b>에 <b>1강만 진행(50분 성장톡)</b>하고,
+        매월 첫째 주 토요일 <b>포커스데이</b>는 <b>스폰서미팅</b>으로 바뀝니다. 2월 스폰서미팅은 설 연휴로 한 주 늦춰 <b>2/13(토)</b>입니다.
       </p>
     </div>
   </section>
@@ -3304,7 +3873,7 @@
     </div>
     <div>
       <span class="lock" aria-hidden="true">🔒 그룹원 전용 링크 · 검색 비공개</span>
-      <p style="font-size:11.5px;line-height:1.8;margin-top:10px;max-width:40ch">
+      <p class="foot-note">
         주소를 아는 그룹원만 볼 수 있습니다. 네이버·구글 검색에는 뜨지 않습니다.
       </p>
     </div>
