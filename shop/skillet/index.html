@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온도와 시간이 프롬프트입니다 — 지니의 오일스킬렛</title>
+<meta name="description" content="요리에 서툰 지니가 마마르떼 오일스킬렛으로 실제로 해 먹는 요리의 온도와 시간입니다. 요거트 40도 6시간, 군고구마 210도 1시간 10분. 제가 쓰고 판매도 하는 냄비의 부엌 기록입니다.">
+<meta name="theme-color" content="#FBF3E8">
+<link rel="canonical" href="https://superagers80.com/shop/skillet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="온도와 시간이 프롬프트입니다 — 지니의 오일스킬렛">
+<meta property="og:description" content="냉장고에 있는 재료를 누르면, 제가 맞추는 온도와 시간이 나옵니다.">
+<meta property="og:url" content="https://superagers80.com/shop/skillet/">
+<meta property="og:image" content="https://superagers80.com/shop/skillet/img/og.jpg">
+<meta property="og:site_name" content="슈퍼에이저 지니">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shop.css?v=20261228">
+<script src="../../assets/js/jini-roof.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"슈퍼에이저 지니","item":"https://superagers80.com/"},{"@type":"ListItem","position":2,"name":"지니숍","item":"https://superagers80.com/shop/"},{"@type":"ListItem","position":3,"name":"오일스킬렛","item":"https://superagers80.com/shop/skillet/"}]}</script>
+<style>
+/* 지니숍의 크림 바탕과 글꼴은 shop.css 에서 옵니다. 여기에는 이 화면에만 있는 것을 적습니다. */
+:root { --steel-1:#F1F2F3; --steel-2:#C6CACE; --led-bg:#160607; --led:#FF2F3F; }
+
+.sk-hero { padding-bottom: clamp(20px, 3vw, 32px); }
+.sk-from { margin: 0 0 18px; font-size: 17px; font-weight: 600; color: #136B68; }
+.sk-hero h1 { font-size: clamp(42px, 9vw, 104px); line-height: 1.04; letter-spacing: -.05em; }
+.sk-hero .lead { max-width: 33em; margin-bottom: 0; color: var(--ink); }
+.sk-aside { margin: 10px 0 0; font-size: 16px; color: var(--soft); }
+
+/* ── 입력 → 결과 ───────────────────────────────────── */
+.sk-machine { padding-top: 0; }
+.sk-board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--panel); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px rgba(120, 80, 40, .14); }
+.sk-in { padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px; background: #FFF9F1; border-right: 1px solid var(--line); }
+.sk-in h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+.sk-chips, .sk-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk-chips button, .sk-more button { font: 700 18px/1.2 var(--sans); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; min-height: 50px; padding: 0 19px; cursor: pointer; transition: background .15s, border-color .15s; }
+.sk-chips button:hover, .sk-more button:hover { border-color: var(--ink); }
+.sk-chips [aria-pressed="true"], .sk-more [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* 조절기: 실제 제품의 은색 판과 빨간 숫자 */
+.sk-prompt { margin: auto 0 -6px; }
+.sk-prompt span { display: block; font-size: 16px; font-weight: 600; color: #136B68; }
+.sk-prompt b { font-size: clamp(24px, 2.5vw, 31px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+.js .sk-set { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sk-panel { padding: 18px; border-radius: 20px; background: linear-gradient(168deg, var(--steel-1), var(--steel-2)); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(60, 66, 72, .28), 0 10px 22px rgba(80, 60, 40, .16); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sk-dial { min-width: 0; }
+.sk-dial svg { display: block; width: 100%; height: auto; background: var(--led-bg); border-radius: 9px; box-shadow: inset 0 0 0 2px #0a0203, inset 0 6px 14px #000; }
+.sk-dial span { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 16px; font-weight: 700; color: #3C4248; }
+.sk-dial i { width: 11px; height: 11px; border-radius: 50%; background: var(--led); }
+.on { fill: var(--led); } .off { fill: #35100F; }
+
+.sk-out { display: flex; flex-direction: column; min-width: 0; }
+.sk-more { padding: 18px clamp(20px, 3vw, 36px) 0; }
+.sk-more:empty { display: none; }
+.sk-more button { min-height: 44px; font-size: 17px; padding: 0 16px; }
+.sk-dish { position: relative; display: flex; flex-direction: column; flex: 1; }
+.sk-dish[hidden] { display: none; }
+.sk-photo { margin: 0; position: relative; background: var(--deep); }
+.sk-photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.sk-photo figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(46, 36, 30, .72); padding: 4px 11px; border-radius: 999px; }
+.sk-more + * { margin-top: 0; }
+.sk-more:not(:empty) ~ .sk-dish .sk-photo { margin-top: 18px; }
+.sk-text { padding: 22px clamp(20px, 3vw, 36px) 28px; }
+.sk-text h3 { margin: 0 0 8px; font-size: clamp(27px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.sk-set { display: flex; gap: 14px; margin: 4px 0 12px !important; font-size: 20px !important; color: var(--coral-ink); }
+.sk-text p { margin: 0 0 6px; font-size: 18px; line-height: 1.7; }
+.sk-items { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 17px; }
+.sk-ing { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-underline-offset: 4px; text-decoration-color: var(--coral); }
+.sk-ing em { font-style: normal; font-size: 14px; padding: 2px 9px; border-radius: 999px; }
+.sk-fee { background: rgba(29, 138, 135, .12); color: #136B68; } .sk-own { background: rgba(255, 107, 87, .16); color: var(--coral-ink); }
+.sk-care { margin: 18px 4px 0; font-size: 16px; line-height: 1.7; color: var(--soft); }
+
+/* ── 손님상 이야기 ─────────────────────────────────── */
+.sk-table img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 28px; }
+.sk-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 5vw, 72px); margin-top: clamp(24px, 4vw, 44px); }
+.sk-h2 { margin: 0; font-size: clamp(32px, 4.8vw, 58px); line-height: 1.16; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.sk-story p { margin: 0 0 14px; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.8; max-width: 34em; }
+
+/* ── 이런 분이라면 ─────────────────────────────────── */
+.sk-who { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+.sk-who figure { margin: 0; }
+.sk-who video { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; object-position: 50% 82%; border-radius: 24px; background: var(--deep); }
+.sk-who figcaption { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--soft); }
+.sk-who ul { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.sk-who li { padding: 20px 0; border-bottom: 1px solid #D9BF9F; font-size: clamp(20px, 2.3vw, 26px); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+.sk-who li span { display: block; margin-top: 4px; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: 1.65; color: var(--soft); }
+
+/* ── 냄비 하나와 다시 채우는 재료 ───────────────────── */
+.sk-pot { background: var(--deep); border-top: 1px solid var(--line); }
+.sk-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 88px); margin-top: clamp(24px, 4vw, 44px); align-items: start; }
+.sk-two h3 { margin: 0 0 8px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 800; letter-spacing: -.02em; }
+.sk-two p { margin: 0 0 14px; font-size: 18px; line-height: 1.75; max-width: 34em; }
+.sk-link, .sk-wonder { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 1.5px; text-decoration-color: var(--coral); }
+.sk-link { font-size: 19px; }
+.sk-wonder { width: fit-content; font-size: 16px; font-weight: 600; color: #6A574A; margin-top: -8px; }
+.sk-link:hover, .sk-wonder:hover { color: var(--coral-ink); }
+.sk-two .fine { margin-top: 12px; font-size: 16px; }
+.sk-again { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.sk-again li { border-bottom: 1px solid #D9BF9F; }
+.sk-again a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 0; min-height: 60px; font-size: 18px; font-weight: 700; text-decoration: none; }
+.sk-again a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.sk-again small { grid-column: 1; font-size: 16px; font-weight: 400; color: #6A574A; }
+.sk-again em { grid-row: 1 / 3; grid-column: 2; font-style: normal; font-size: 14px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #fff; }
+.sk-again .sk-fee { color: #136B68; } .sk-again .sk-own { color: var(--coral-ink); }
+
+@media (max-width: 860px) {
+  .sk-board, .sk-story, .sk-two { grid-template-columns: minmax(0, 1fr); }
+  .sk-in { border-right: 0; border-bottom: 1px solid var(--line); gap: 18px; }
+  .sk-table img { aspect-ratio: 4 / 3; border-radius: 22px; }
+}
+@media (max-width: 640px) {
+  .sk-who { grid-template-columns: minmax(0, 1fr); }
+  .sk-who video { aspect-ratio: 1; object-position: 50% 100%; }
+  .sk-chips button { padding: 0 16px; }
+  .sk-panel { padding: 14px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .sk-chips button, .sk-more button { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<main id="main">
+
+  <section class="band sk-hero">
+    <div class="wrap">
+      <p class="sk-from">마마르떼 오일스킬렛으로 해 먹는 이야기. 제가 쓰고, 판매도 합니다.</p>
+      <h1>온도와 시간이<br>프롬프트입니다</h1>
+      <p class="lead">저는 요리를 못합니다. 그런데 이 냄비를 쓰면서 생각했어요. 요리에 AI를 붙인 거나 같구나. 재료를 넣고 숫자 두 개만 입력하면, 기다리는 동안 요리가 됩니다.</p>
+      <p class="sk-aside">AI 기능이 든 제품은 아니에요. 제가 그렇게 느꼈다는 비유입니다. 저는 '주방 이모'라고도 불러요.</p>
+    </div>
+  </section>
+
+  <section class="band sk-machine" aria-labelledby="h-in">
+    <div class="wrap">
+      <div class="sk-board">
+        <div class="sk-in">
+          <h2 id="h-in">냉장고에 뭐가 있나요?</h2>
+          <div class="sk-chips" id="chips" role="group" aria-label="재료 고르기"><button type="button" data-ing="milk" aria-pressed="false">우유</button><button type="button" data-ing="sweetpotato" aria-pressed="false">고구마</button><button type="button" data-ing="egg" aria-pressed="false">달걀</button><button type="button" data-ing="pork" aria-pressed="false">통삼겹살</button><button type="button" data-ing="chicken" aria-pressed="false">닭고기</button><button type="button" data-ing="ribs" aria-pressed="false">등갈비</button><button type="button" data-ing="noodle" aria-pressed="false">당면</button><button type="button" data-ing="veg" aria-pressed="false">채소</button></div>
+          <p class="sk-prompt" id="prompt" hidden><span>제가 넣는 프롬프트</span><b></b></p>
+          <div class="sk-panel" id="panel" aria-hidden="true" hidden>
+            <div class="sk-dial"><svg id="ledT" viewBox="0 0 250 104"></svg><span><i></i>온도</span></div>
+            <div class="sk-dial"><svg id="ledM" viewBox="0 0 250 104"></svg><span><i></i>시간</span></div>
+          </div>
+          <a class="sk-wonder" href="#pot">이 숫자가 달린 냄비가 궁금하시면</a>
+        </div>
+        <div class="sk-out" id="out">
+          <div class="sk-more" id="more" role="group" aria-label="이 재료로 하는 요리"></div>
+        <article class="sk-dish" id="d-yogurt" data-ing="milk" data-name="수제 요거트" data-temp="40" data-led="6:00" data-said="6시간">
+          <figure class="sk-photo"><img src="img/yogurt.webp" width="960" height="720" alt="수제 요거트에 블루베리를 듬뿍 올린 그릇" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>수제 요거트</h3>
+            <p class="sk-set"><b>40도</b> <b>6시간</b></p>
+            <p>우유 1리터에 불가리스를 섞어 16cm 냄비에 담고, 스킬렛 안에 넣어요.</p><p>다 되면 냉장고에 두었다가 면보에 눌러 물기를 빼요. 저는 일주일에 두 번 만들어요.</p>
+            <ul class="sk-items" aria-label="수제 요거트 재료"><li><a class="sk-ing" href="../#p-yogurt-kit">우유와 불가리스<em class="sk-fee">수익 링크</em></a></li><li><a class="sk-ing" href="../#p-organic-blueberry">블루베리<em class="sk-fee">수익 링크</em></a></li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-goldenlatte" data-ing="milk" data-name="골든라떼" data-temp="60" data-led="0:10" data-said="10분">
+          <figure class="sk-photo"><img src="img/goldenlatte.webp" width="960" height="720" alt="스킬렛 가득 노란 골든라떼를 국자로 뜨는 모습" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>골든라떼</h3>
+            <p class="sk-set"><b>60도</b> <b>10분</b></p>
+            <p>우유 1리터와 생강청 100ml를 데워요.</p><p>커큐민C3 맥스 3포를 넣고 핸드블렌더로 1분쯤 섞으면 거품이 올라와요.</p>
+            <ul class="sk-items" aria-label="골든라떼 재료"><li><a class="sk-ing" href="../#p-yogurt-kit">우유 1리터<em class="sk-fee">수익 링크</em></a></li><li>생강청 100ml</li><li><a class="sk-ing" href="../#p-curcumin-c3-max">커큐민C3 맥스 3포<em class="sk-own">제가 판매</em></a></li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-sweetpotato" data-ing="sweetpotato" data-name="군고구마" data-temp="210" data-led="1:10" data-said="1시간 10분">
+          <figure class="sk-photo"><img src="img/sweetpotato.webp" width="960" height="720" alt="껍질을 까서 노란 속살이 보이는 군고구마"></figure>
+          <div class="sk-text">
+            <h3>군고구마</h3>
+            <p class="sk-set"><b>210도</b> <b>1시간 10분</b></p>
+            <p>종이호일을 깔고 고구마를 올려요. 물은 넣지 않아요.</p><p>중간에 한 번 뒤집어요. 크기에 따라 50분에서 70분 사이로 맞춰요.</p>
+            <ul class="sk-items" aria-label="군고구마 재료"><li><a class="sk-ing" href="../#p-haenam-sweetpotato">고구마<em class="sk-fee">수익 링크</em></a></li><li>종이호일</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-egg" data-ing="egg" data-name="맥반석 계란" data-temp="160" data-led="6:00" data-said="6시간">
+          <figure class="sk-photo"><img src="img/egg.webp" width="960" height="720" alt="스킬렛 안에 계란판째 들어간 달걀" loading="lazy"><figcaption>AI 연출 사진</figcaption></figure>
+          <div class="sk-text">
+            <h3>맥반석 계란</h3>
+            <p class="sk-set"><b>160도</b> <b>6시간</b></p>
+            <p>달걀을 종이 계란판째 넣어요. 하나씩 꺼내지 않아요.</p><p>다 되면 꺼내서 식혀요. 찜질방에서 먹던 그 색이 나와요.</p>
+            <ul class="sk-items" aria-label="맥반석 계란 재료"><li>달걀 한 판</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-samgyeop" data-ing="pork" data-name="통삼겹 구이" data-temp="160" data-led="0:30" data-said="30분">
+          <figure class="sk-photo"><img src="img/samgyeop.webp" width="960" height="720" alt="스킬렛에 막 올린 통삼겹살" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>통삼겹 구이</h3>
+            <p class="sk-set"><b>160도</b> <b>30분</b></p>
+            <p>230도로 10분 예열하고 고기를 넣어요. 기름은 두르지 않아요.</p><p>증기 알림이 울리면 150도로 낮추고, 딱 한 번만 뒤집어요.</p>
+            <ul class="sk-items" aria-label="통삼겹 구이 재료"><li>통삼겹살</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-dongpa" data-ing="pork" data-name="동파육" data-temp="150" data-led="0:40" data-said="40분">
+          <figure class="sk-photo"><img src="img/dongpa.webp" width="960" height="720" alt="파채를 올린 동파육 한 접시" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>동파육</h3>
+            <p class="sk-set"><b>150도</b> <b>40분</b></p>
+            <p>230도에서 3분쯤 굽고, 소스와 떡볶이 떡을 넣어 150도로 졸여요.</p><p>마지막에 170도로 올리면 윤기가 나요. 떡볶이 떡은 고기보다 인기가 많을 때도 있어요.</p>
+            <ul class="sk-items" aria-label="동파육 재료"><li>통삼겹살 600g</li><li>떡볶이 떡</li><li>청경채</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-suyuk" data-ing="pork" data-name="무수분 수육" data-temp="140" data-led="0:50" data-said="50분">
+          <figure class="sk-photo"><img src="img/suyuk.webp" width="960" height="720" alt="접시에 둥글게 담은 수육" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>무수분 수육</h3>
+            <p class="sk-set"><b>140도</b> <b>50분</b></p>
+            <p>양파를 깔고, 고기를 올리고, 사과로 덮어요. 물은 한 방울도 넣지 않아요.</p><p>중간에 한 번 뒤집고, 꺼내서 5분 식힌 뒤 썰어요.</p>
+            <ul class="sk-items" aria-label="무수분 수육 재료"><li>통삼겹살 600g</li><li>양파</li><li>사과</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-dakbok" data-ing="chicken" data-name="닭볶음탕" data-temp="150" data-led="0:25" data-said="25분">
+          <figure class="sk-photo"><img src="img/dakbok.webp" width="960" height="720" alt="스킬렛에서 끓고 있는 닭볶음탕" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>닭볶음탕</h3>
+            <p class="sk-set"><b>150도</b> <b>25분</b></p>
+            <p>230도로 예열해서 닭을 껍질 쪽부터 노릇하게 구워요.</p><p>감자, 당근, 양파와 양념, 물 한 컵을 넣고 150도로 맞춰요.</p>
+            <ul class="sk-items" aria-label="닭볶음탕 재료"><li>닭 한 마리</li><li>감자</li><li>당근</li><li>양파</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-yuringi" data-ing="chicken" data-name="유린기" data-temp="230" data-led="0:20" data-said="20분">
+          <figure class="sk-photo"><img src="img/yuringi.webp" width="960" height="720" alt="채소 위에 구운 닭다리살을 올린 유린기" loading="lazy"><figcaption>AI 연출 사진</figcaption></figure>
+          <div class="sk-text">
+            <h3>유린기</h3>
+            <p class="sk-set"><b>230도</b> <b>20분</b></p>
+            <p>뜨겁게 예열한 뒤 기름 없이 닭다리살을 올려요.</p><p>10분 뒤에 한 번 뒤집어요. 양상추와 파채 위에 올려 소스를 뿌려요.</p>
+            <ul class="sk-items" aria-label="유린기 재료"><li>닭다리살 600g</li><li>양상추</li><li>대파</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-ribs" data-ing="ribs" data-name="등갈비" data-temp="160" data-led="0:20" data-said="20분">
+          <figure class="sk-photo"><img src="img/ribs.webp" width="960" height="720" alt="견과류를 뿌린 등갈비 한 접시" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>등갈비</h3>
+            <p class="sk-set"><b>160도</b> <b>20분</b></p>
+            <p>한 번 삶은 등갈비를 230도에서 앞뒤로 구워요.</p><p>소스를 붓고 190도에서 끓으면 160도로 낮춰 졸여요.</p>
+            <ul class="sk-items" aria-label="등갈비 재료"><li>등갈비 1kg</li><li>다진 견과류</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-japchae" data-ing="noodle" data-name="원팬 잡채" data-temp="130" data-led="0:10" data-said="10분">
+          <figure class="sk-photo"><img src="img/japchae.webp" width="960" height="720" alt="스킬렛에 잡채 재료를 층층이 담은 모습" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>원팬 잡채</h3>
+            <p class="sk-set"><b>130도</b> <b>10분</b></p>
+            <p>당면을 미지근한 물에 30분 불려요. 여기가 제일 중요해요.</p><p>양파부터 층층이 쌓고, 양념장을 끼얹고, 뚜껑을 덮어요.</p>
+            <ul class="sk-items" aria-label="원팬 잡채 재료"><li>당면 200g</li><li>불고기용 소고기</li><li>버섯과 채소</li></ul>
+          </div>
+        </article>
+        <article class="sk-dish" id="d-lasagna" data-ing="veg" data-name="떠먹는 라자냐" data-temp="145" data-led="0:25" data-said="25분">
+          <figure class="sk-photo"><img src="img/lasagna.webp" width="960" height="720" alt="스킬렛에 치즈를 덮은 채소 라자냐" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>떠먹는 라자냐</h3>
+            <p class="sk-set"><b>145도</b> <b>25분</b></p>
+            <p>라자냐 면을 찬물에 1시간 불려요.</p><p>채 썬 채소, 토마토소스, 면, 치즈 순서로 쌓고 뚜껑을 덮어요. 물은 넣지 않아요.</p>
+            <ul class="sk-items" aria-label="떠먹는 라자냐 재료"><li>양파, 당근, 단호박</li><li>토마토소스</li><li>모짜렐라 치즈</li></ul>
+          </div>
+        </article>
+        </div>
+      </div>
+      <p class="skip" id="say" role="status"></p>
+      <p class="sk-care">제 부엌에서 쓰는 숫자입니다. 재료의 크기와 두께에 따라 시간이 달라지니, 고기는 속까지 익었는지 보고 드세요. 요거트는 그릇을 깨끗이 해서 만들고 냉장 보관합니다.</p>
+    </div>
+  </section>
+
+  <section class="band sk-table" aria-labelledby="h-table">
+    <div class="wrap">
+      <img src="img/table.webp" width="1456" height="730" loading="lazy" alt="동파육 두 접시와 리스 샐러드를 차린 손님상, 오른쪽 위에 스킬렛이 놓여 있다">
+      <div class="sk-story">
+        <h2 class="sk-h2" id="h-table">"내가 다 준비할 테니<br>몸만 와"</h2>
+        <div>
+          <p>크리스마스 이브, 산정호수 콘도에서 지인들과 모이기로 한 날이었어요. 요리에 젬병인 제가 그렇게 큰소리를 쳐 버렸습니다. 믿는 구석이 있었거든요.</p>
+          <p>점심, 간식, 저녁, 술안주, 다음 날 아침까지 혼자서 해냈습니다. 냄비는 식탁 가운데 놓고, 저는 옆에 앉아 차를 마시며 기다렸어요.</p>
+          <p>다들 물었습니다. "이렇게 맛있는 게, 이렇게 쉽게 돼?"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-who">
+    <div class="wrap sk-who">
+      <figure>
+        <video src="../img/sweetpotato-setting.mp4" poster="../img/sweetpotato-setting-poster.webp" muted loop playsinline preload="none" aria-label="스킬렛에 고구마를 넣고 뚜껑을 덮은 뒤 조절기에서 온도를 맞추는 모습"></video>
+        <figcaption>고구마를 넣고, 뚜껑을 덮고, 온도와 시간을 맞춰요. 중간에 한 번 뒤집는 것 말고는 이게 다예요.</figcaption>
+      </figure>
+      <div>
+        <h2 class="sk-h2" id="h-who">이런 분이라면 저와 비슷해요</h2>
+        <ul>
+          <li>"적당히 넣어"라는 말 앞에서 멈추는 분<span>몇 도에 몇 분, 숫자만 보면 됩니다.</span></li>
+          <li>손님이 오면 부엌에서 못 나오는 분<span>기다리는 요리를 올려 두고, 같이 앉아서 이야기해요.</span></li>
+          <li>저녁이면 더 고를 힘이 없는 분<span>다 넣고, 기다리고, 먹습니다. 제 평일 저녁이 그래요.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sk-pot" id="pot" aria-labelledby="h-pot">
+    <div class="wrap">
+      <h2 class="sk-h2" id="h-pot">제 부엌에 늘 있는 것</h2>
+      <div class="sk-two">
+        <div>
+          <h3>냄비 하나</h3>
+          <p>제가 '주방 이모'라고 부르는 마마르떼 오일스킬렛이에요. 요거트도 군고구마도 동파육도 다 여기서 나왔습니다. 지금은 제 스마트스토어에서 판매도 하고 있어요.</p>
+          <p><a class="sk-link" href="https://naver.me/xJG6OiBl" target="_blank" rel="noopener sponsored">어떤 냄비인지 보기</a></p>
+        </div>
+        <div>
+          <h3>떨어지면 다시 채우는 재료</h3>
+          <ul class="sk-again">
+            <li><a href="../#p-yogurt-kit"><b>우유와 불가리스</b><small>요거트, 일주일에 두 번</small><em class="sk-fee">수익 링크</em></a></li>
+            <li><a href="../#p-haenam-sweetpotato"><b>해남 꿀고구마</b><small>겨울 군고구마</small><em class="sk-fee">수익 링크</em></a></li>
+            <li><a href="../#p-curcumin-c3-max"><b>커큐민C3 맥스</b><small>골든라떼에 3포</small><em class="sk-own">제가 판매</em></a></li>
+            <li><a href="../#p-organic-blueberry"><b>냉동 블루베리</b><small>요거트에 듬뿍</small><em class="sk-fee">수익 링크</em></a></li>
+          </ul>
+          <p class="fine">누르면 지니숍의 그 재료 이야기로 갑니다. '수익 링크'는 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받는 링크입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>여기 적은 온도와 시간은 제 책 『요리는 프롬프트다』와 제 부엌 기록에서 옮겼습니다.</p>
+    <p class="copy">© 2026 슈퍼에이저 지니</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var dishes = [].slice.call(document.querySelectorAll(".sk-dish"));
+  var chips = [].slice.call($("chips").children);
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 일곱 토막 숫자: 실제 조절기처럼 꺼진 토막도 옅게 보입니다 */
+  var SEG = { a: "6,0 38,0 32,7 12,7", b: "40,3 40,36 33,32 33,9", c: "40,40 40,73 33,67 33,44", d: "6,76 38,76 32,69 12,69", e: "4,40 11,44 11,67 4,73", f: "4,3 11,9 11,32 4,36", g: "7,38 12,34.5 32,34.5 37,38 32,41.5 12,41.5" };
+  var MAP = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", C: "afed", " ": "" };
+  function led(svg, text) {
+    var x = 0, out = "";
+    text.split("").forEach(function (ch) {
+      if (ch === ":") { out += '<g transform="translate(' + x + ',0)"><circle class="on" cx="6" cy="24" r="4.5"/><circle class="on" cx="6" cy="52" r="4.5"/></g>'; x += 14; return; }
+      out += '<g transform="translate(' + x + ',0)">' + Object.keys(SEG).map(function (s) {
+        return '<polygon class="' + ((MAP[ch] || "").indexOf(s) >= 0 ? "on" : "off") + '" points="' + SEG[s] + '"/>'; }).join("") + "</g>";
+      x += 52;
+    });
+    svg.innerHTML = '<g transform="translate(' + (125 - (x - 10) / 2) + ',14) skewX(-5)">' + out + "</g>";
+  }
+  function pad(n) { n = String(n); while (n.length < 3) n = " " + n; return n + "C"; }
+
+  var shownTemp = 20, timer = 0;
+  function setTemp(to) {
+    clearInterval(timer);
+    if (still) { shownTemp = to; led($("ledT"), pad(to)); return; }
+    var from = shownTemp, n = 0, steps = 12;
+    timer = setInterval(function () {
+      n += 1;
+      shownTemp = n >= steps ? to : Math.round((from + (to - from) * n / steps) / 10) * 10;
+      led($("ledT"), pad(shownTemp));
+      if (n >= steps) clearInterval(timer);
+    }, 40);
+  }
+
+  function show(d, talk) {
+    dishes.forEach(function (x) { x.hidden = x !== d; });
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.ing === d.dataset.ing)); });
+    var same = dishes.filter(function (x) { return x.dataset.ing === d.dataset.ing; });
+    $("more").innerHTML = "";
+    if (same.length > 1) same.forEach(function (x) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = x.dataset.name;
+      b.setAttribute("aria-pressed", String(x === d));
+      b.addEventListener("click", function () {
+        show(x, true);
+        [].forEach.call($("more").children, function (k) { if (k.textContent === x.dataset.name) k.focus({ preventScroll: true }); });
+      });
+      $("more").appendChild(b);
+    });
+    $("prompt").lastChild.textContent = d.dataset.temp + "도, " + d.dataset.said;
+    setTemp(+d.dataset.temp);
+    led($("ledM"), d.dataset.led);
+    if (talk) $("say").textContent = d.dataset.name + ", " + d.dataset.temp + "도, " + d.dataset.said;
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      show(dishes.filter(function (x) { return x.dataset.ing === c.dataset.ing; })[0], true);
+    });
+  });
+  /* 릴스나 글에서 #d-yogurt 처럼 걸면 그 요리가 바로 열립니다 */
+  function fromHash() {
+    var m = /^#d-([a-z]+)$/.exec(location.hash), d = m && $("d-" + m[1]);
+    if (d) { show(d, false); document.querySelector(".sk-board").scrollIntoView({ block: "start" }); }
+    return !!d;
+  }
+  document.documentElement.classList.add("js");
+  $("panel").hidden = $("prompt").hidden = false;
+  if (!fromHash()) show($("d-sweetpotato"), false);
+  window.addEventListener("hashchange", fromHash);
+
+  var v = document.querySelector(".sk-who video");
+  if (still || !("IntersectionObserver" in window)) v.controls = true;
+  else new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: .4 }).observe(v);
+})();
+</script>
+</body>
+</html>
