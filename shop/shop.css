@@ -272,9 +272,12 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; font-weight
 .recipe-ing .ing-btn:hover::after { background: var(--coral); color: #fff; transform: translateX(2px); }
 .recipe-ing .ing-btn:active { transform: scale(.98); box-shadow: 0 1px 0 rgba(184, 57, 43, .14), 0 2px 6px rgba(120, 80, 40, .10); }
 .recipe-ing .ing-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.recipe-ing .ing-btn--out::after { content: "\2197"; font-size: 15px; padding-bottom: 0; }
+.recipe-ing .ing-tag { flex: 0 0 auto; font-style: normal; font-size: 13px; font-weight: 800; line-height: 1.4; padding: 2px 8px; border-radius: 999px; background: rgba(255, 107, 87, .16); color: var(--coral-ink); white-space: nowrap; }
 @media (max-width: 480px) {
   .recipe-ing { gap: 8px 10px; }
   .recipe-ing .ing-btn { min-height: 42px; font-size: 16px; padding: 7px 10px 7px 16px; }
+  .recipe-ing .ing-tag { font-size: 12px; padding: 2px 7px; }
 }
 .recipe .fine { margin-top: 12px; }
 @media (max-width: 860px) { .recipe, .recipe--flip { grid-template-columns: minmax(0, 1fr); } .recipe--flip .recipe-photo { order: 0; } }

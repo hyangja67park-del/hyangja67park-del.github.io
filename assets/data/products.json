@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28",
-  "about": "지니숍 페이지, 하루 마을 부엌 장면, 중간 광고 띠가 함께 읽는 제품 파일입니다. 링크가 바뀌면 여기 한 곳만 고칩니다. show 가 false 인 제품은 화면에 나오지 않습니다. label 은 '수익 링크' 또는 '제가 판매'. 쇼핑커넥트 상품은 connect 를 true 로 두면 쇼핑커넥트 문구가 따로 붙습니다. story 는 펼친 카드에 나오는 지니의 이야기이고, blank 는 지니님 한마디를 채울 자리입니다(채우면 blank 대신 why 에 넣기). book 은 books 의 id. no_buy 가 true 면 구매 버튼과 링크 표시 없이 이야기만 보입니다.",
+  "updated": "2026-12-30",
+  "about": "지니숍 페이지, 하루 마을 부엌 장면, 중간 광고 띠가 함께 읽는 제품 파일입니다. 링크가 바뀌면 여기 한 곳만 고칩니다. show 가 false 인 제품은 화면에 나오지 않습니다. label 은 '수익 링크' 또는 '제가 판매'. 쇼핑커넥트 상품은 connect 를 true 로 두면 쇼핑커넥트 문구가 따로 붙습니다. story 는 펼친 카드에 나오는 지니의 이야기이고, blank 는 지니님 한마디를 채울 자리입니다(채우면 blank 대신 why 에 넣기). book 은 books 의 id. no_buy 가 true 면 구매 버튼과 링크 표시 없이 이야기만 보입니다. 레시피 재료(ingredients)에 url 을 넣으면 그 판매처로 새 창에서 열립니다(label 은 선택).",
   "slots": [
     {
       "id": "morning",
@@ -634,7 +634,9 @@
           "text": "우유 1L"
         },
         {
-          "text": "알싸한 생강청 100ml"
+          "text": "알싸한 생강청 100ml",
+          "url": "http://m.hiliving.co.kr/SmartOrder?svc=D068EB5C117370A561F2DD852BDA1589",
+          "label": "제가 판매"
         },
         {
           "text": "엔트리 커큐민 C3맥스 3포",

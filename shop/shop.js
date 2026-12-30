@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json?v=20261230b";
+  var DATA_URL = "../assets/data/products.json?v=20261230c";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -16,6 +16,7 @@
     });
   }
   function link(u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; }
+  function outLink(u) { return /^https?:\/\//i.test(u || "") ? esc(u) : ""; }
   function imgSrc(u) { return /^(https:\/\/|[a-z0-9._\/-]+(\?[a-z0-9._=&-]*)?$)/i.test(u || "") ? esc(u) : ""; }
 
   var BOOKS = {}, RECIPE_OF = {};
@@ -163,9 +164,11 @@
     var img = imgSrc(r.image);
     var ing = (r.ingredients || []).map(function (i) {
       var p = i.product && byId[i.product];
-      return p
-        ? '<li class="ing-pill"><a class="ing-btn" href="#p-' + esc(p.id) + '">' + esc(i.text) + "</a></li>"
-        : "<li>" + esc(i.text) + "</li>";
+      if (p) return '<li class="ing-pill"><a class="ing-btn" href="#p-' + esc(p.id) + '">' + esc(i.text) + "</a></li>";
+      var ext = outLink(i.url);
+      if (ext) return '<li class="ing-pill"><a class="ing-btn ing-btn--out" href="' + ext + '" target="_blank" rel="noopener sponsored">' + esc(i.text) +
+        (i.label ? '<em class="ing-tag">' + esc(i.label) + "</em>" : "") + "</a></li>";
+      return "<li>" + esc(i.text) + "</li>";
     }).join("");
     var steps = (r.steps || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     var alt = r.image_alt || (r.title + " 재료가 놓인 아침 식탁");
@@ -180,7 +183,7 @@
         (steps ? '<p class="recipe-label">만드는 법</p><ol class="recipe-steps">' + steps + "</ol>" : "") +
         mediaStrip(r) +
         toolBox(r.tool) +
-        '<p class="fine">재료를 누르면 아래에서 그 제품 이야기가 펼쳐집니다.</p>' +
+        '<p class="fine">재료를 누르면 아래에서 그 제품 이야기가 펼쳐지고, 판매처 링크는 새 창에서 열립니다.</p>' +
       "</div></article>";
   }
 
