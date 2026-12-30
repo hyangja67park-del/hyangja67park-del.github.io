@@ -161,11 +161,14 @@ img, svg { max-width: 100%; }
   align-items: center;
   gap: 2px;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 
 .wb-back {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: .45em;
   padding: 8px 6px 8px 2px;
   border-radius: 8px;
@@ -183,6 +186,7 @@ img, svg { max-width: 100%; }
 .wb-home {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   padding: 8px 4px 8px 10px;
   margin-left: 2px;
   border-left: 1px solid rgba(226, 184, 87, .2);
@@ -194,15 +198,18 @@ img, svg { max-width: 100%; }
   transition: color .2s var(--ease);
 }
 .wb-home:hover, .wb-home:focus-visible { color: var(--gold-soft); }
+.wb-home-mini { display: none; }
 
 .wb-bar-right {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 8px;
 }
 
 .wb-fonts {
   display: flex;
+  flex: 0 0 auto;
   border: 1px solid var(--gold-line);
   border-radius: 999px;
   overflow: hidden;
@@ -211,6 +218,7 @@ img, svg { max-width: 100%; }
 .wb-fonts button {
   appearance: none;
   -webkit-appearance: none;
+  flex: 0 0 auto;
   background: transparent;
   border: 0;
   color: var(--ivory-52);
@@ -233,6 +241,7 @@ img, svg { max-width: 100%; }
 .wb-toc {
   appearance: none;
   -webkit-appearance: none;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: .45em;
@@ -1277,17 +1286,31 @@ blockquote.quote p { margin: 0; }
   }
 }
 
-@media (max-width: 420px) {
-  :root { --bar-h: 58px; --nav-h: 82px; }
-  .wb-back-long { display: none; }
-  .wb-back { font-size: .74em; gap: .3em; padding-right: 2px; }
+/* 좁은 화면 상단 바: '대표 홈페이지'를 '홈'으로 줄이고, 글자 크기를 키워도(크게) 서로 겹치지 않게 */
+@media (max-width: 520px) {
+  .wb-bar { gap: 6px; padding: 0 12px; }
+  .wb-back { font-size: .72em; gap: .3em; padding-right: 2px; }
   .wb-home { font-size: .68em; padding: 8px 2px 8px 7px; }
-  .wb-bar { gap: 4px; padding: 0 12px; }
-  .wb-bar-right { gap: 5px; }
+  .wb-home-full { display: none; }
+  .wb-home-mini { display: inline; }
   .wb-fonts button { padding: 7px 7px; }
   .wb-toc { padding: 7px 8px; gap: .3em; }
   .wb-toc-text { font-size: .95em; }
+}
+
+@media (max-width: 420px) {
+  :root { --bar-h: 58px; --nav-h: 82px; }
+  .wb-back-long { display: none; }
+  .wb-bar { gap: 4px; }
+  .wb-bar-right { gap: 5px; }
   .wb-btn { min-width: 82px; padding: 10px 14px; font-size: .8em; }
   .wb-count { font-size: .64em; }
   .sheet { padding-left: 18px; padding-right: 18px; }
+}
+
+@media (max-width: 350px) {
+  .wb-bar { padding: 0 8px; }
+  .wb-back { font-size: .68em; }
+  .wb-fonts button { padding: 7px 5px; font-size: .66em; }
+  .wb-toc { padding: 7px 6px; font-size: .68em; }
 }
