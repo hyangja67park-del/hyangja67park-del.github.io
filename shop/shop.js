@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json?v=20261230c";
+  var DATA_URL = "../assets/data/products.json?v=20261230d";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -39,7 +39,7 @@
 
   function toolBox(t) {
     if (!t || !t.name) return "";
-    var url = link(t.url), guide = /^skillet\/(#d-[a-z]+)?$/.test(t.guide || "") ? esc(t.guide) : "";
+    var url = link(t.url), guide = /^skillet\/(#d-[a-z-]+)?$/.test(t.guide || "") ? esc(t.guide) : "";
     return '<div class="tool"><p class="story-label">같이 쓰는 도구</p><h4>' + esc(t.name) + "</h4>" +
       (t.label ? '<em class="tag ' + (t.label === "제가 판매" ? "tag--own" : "tag--partner") + '">' + esc(t.label) + "</em>" : "") +
       (guide ? (t.guide_lead ? '<p class="tool-guide-lead">' + esc(t.guide_lead) + "</p>" : "") +

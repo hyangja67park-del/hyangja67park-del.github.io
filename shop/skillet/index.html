@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shop.css?v=20261230c">
+<link rel="stylesheet" href="../shop.css?v=20261230d">
 <script src="../../assets/js/jini-roof.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"슈퍼에이저 지니","item":"https://superagers80.com/"},{"@type":"ListItem","position":2,"name":"지니숍","item":"https://superagers80.com/shop/"},{"@type":"ListItem","position":3,"name":"오일스킬렛","item":"https://superagers80.com/shop/skillet/"}]}</script>
 <style>
@@ -212,6 +212,18 @@
             <ul class="sk-items" aria-label="무수분 수육 재료"><li>통삼겹살 600g</li><li>양파</li><li>사과</li></ul>
           </div>
         </article>
+        <article class="sk-dish" id="d-chicken-porridge" data-ing="chicken" data-name="녹두 찹쌀 닭죽" data-temp="120" data-led="0:50" data-said="50분">
+          <figure class="sk-photo"><img src="../img/chicken-porridge-1.webp" width="1200" height="1200" alt="국자로 뜬 녹두 찹쌀 닭죽과 깻잎을 올린 냄비" loading="lazy"></figure>
+          <div class="sk-text">
+            <h3>녹두 찹쌀 닭죽</h3>
+            <p class="sk-set"><b>120도</b> <b>50분</b></p>
+            <p>제가 닭고기 요리 중에 제일 좋아하는 메뉴예요. 온가족 보양식이자 환자 회복식으로 좋은 녹두 찹쌀 닭죽이에요.</p>
+            <p>230°C로 예열한 냄비에 대파를 볶아 파기름을 내고, 닭다리살을 껍질 쪽부터 앞뒤로 노릇하게 구워요. 닭을 삶지 않고 구우면 풍미가 훨씬 진해져요.</p>
+            <p>불린 쌀과 전날 불려 둔 녹두, 생강, 간장, 물을 넣고 뚜껑을 덮어 (R2) 코스로 눌러요. 완성되면 잘게 썬 깻잎과 통깨를 뿌려요.</p>
+            <p>어르신·환자분께는 물 4~5컵을 넉넉히 붓고 120°C에서 50분간 푹 끓여요. 230°C 파기름 → R2 코스 → 회복식 120°C 50분, 이 순서예요.</p>
+            <ul class="sk-items" aria-label="녹두 찹쌀 닭죽 재료"><li>닭다리살(정육) 7조각</li><li>쌀 1.5컵</li><li>불린 녹두 1컵</li><li>대파·생강·깻잎</li></ul>
+          </div>
+        </article>
         <article class="sk-dish" id="d-dakbok" data-ing="chicken" data-name="닭볶음탕" data-temp="150" data-led="0:25" data-said="25분">
           <figure class="sk-photo"><img src="img/dakbok.webp" width="960" height="720" alt="스킬렛에서 끓고 있는 닭볶음탕" loading="lazy"></figure>
           <div class="sk-text">
@@ -400,7 +412,7 @@
   }
   window.addEventListener("load", function () { if (/^#d-/.test(location.hash) && !moved) setTimeout(toSet, 0); });
   function fromHash() {
-    var m = /^#d-([a-z]+)$/.exec(location.hash), d = m && $("d-" + m[1]);
+    var m = /^#d-([a-z-]+)$/.exec(location.hash), d = m && $("d-" + m[1]);
     if (d) { show(d, false); toSet(); }
     return !!d;
   }
