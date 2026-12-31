@@ -103,13 +103,14 @@
         '<p class="story-label">왜 먹냐면</p>' + why + mediaStrip(st) +
         blankBox(st.blank) +
         (st.how ? '<p class="story-label">이렇게 먹어요</p><p class="how">' + esc(st.how) + "</p>" : "") +
-        toolBox(st.tool) +
-        (rec && !noLink ? '<p class="in-recipe">이 제품이 들어가는 레시피 · <a href="#r-' + esc(rec.id) + '">' + esc(rec.title) + "</a></p>" : "") +
-        (p.review_no ? '<p class="review">의료기기 광고 심의필 ' + esc(p.review_no) + "</p>" : "") +
+        /* 이 제품의 구매 버튼과 고지 문구 : 같이 쓰는 도구·레시피 안내보다 위에 */
         (url && !p.no_buy ? '<a class="go" href="' + url + '" target="_blank" rel="noopener sponsored">' + esc(p.store) + "에서 보기</a>"
              : (rec ? '<a class="go go--recipe" href="#r-' + esc(rec.id) + '">' + esc(rec.title) + " 따라 하기</a>" : "")) +
         (url && !p.no_buy && p.buy_note ? '<p class="fine buy-note">' + esc(p.buy_note) + "</p>" : "") +
         (fine ? '<p class="fine">' + fine + "</p>" : "") +
+        (p.review_no ? '<p class="review">의료기기 광고 심의필 ' + esc(p.review_no) + "</p>" : "") +
+        toolBox(st.tool) +
+        (rec && !noLink ? '<p class="in-recipe">이 제품이 들어가는 레시피 · <a href="#r-' + esc(rec.id) + '">' + esc(rec.title) + "</a></p>" : "") +
         bookBox(BOOKS[p.book]) +
         '<button class="next" type="button">다음 이야기</button>' +
       "</div>" +
