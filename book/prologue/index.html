@@ -27,8 +27,12 @@
   .b-fig { margin: 1.6em auto; max-width: 34rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .025); }
   .b-fig img { display: block; width: 100%; height: auto; background: var(--night-2); }
   .b-fig figcaption { padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: .72em; line-height: 1.65; color: var(--ivory-52); text-align: center; word-break: keep-all; }
+  .b-fig picture { display: block; }
   .b-fig--book { max-width: 21rem; }
+  .b-fig--photo { max-width: 27rem; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .9); }
   .b-fig figcaption .nw { white-space: nowrap; }
+  .b-fig figcaption a { color: var(--gold-soft); text-decoration: none; border-bottom: 1px solid rgba(226, 184, 87, .3); padding-bottom: 1px; }
+  .b-fig figcaption a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 
   /* ① 장면 — 왼쪽 북한강 5초 영상과 오른쪽 유튜브 영상을 같은 16:9 높이로 나란히 */
   .b-media-pair { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 1.9em 0 1.7em; align-items: stretch; }
@@ -332,11 +336,23 @@
     <div class="sheet">
       <p class="eyebrow">먼저 걸어간 사람 · 0번</p>
       <h2 class="step-title">에이미 멀린스</h2>
-      <p class="en-name">Amy Mullins</p>
+      <p class="en-name">Aimee Mullins</p>
 
       <div class="figure-card">
         <p>한계를 새로운 삶의 설계 출발점으로.</p>
       </div>
+
+      <figure class="b-fig b-fig--photo">
+        <picture>
+          <source srcset="img/aimee-mullins-h20-2007.webp" type="image/webp">
+          <img src="img/aimee-mullins-h20-2007.jpg" alt="2007년 MIT 미디어랩 h2.0 심포지엄에서 의족을 착용한 에이미 멀린스가 의족으로 암벽을 오르는 휴 허(Hugh Herr)를 지켜보고 있다. 벽면에 ‘h2.0 — new minds, new bodies, new identities’ 문구가 보인다." width="1000" height="1276" loading="lazy">
+        </picture>
+        <figcaption>
+          2007년 MIT 미디어랩 ‘h2.0’ 심포지엄. 의족을 착용한 에이미 멀린스가 역시 의족으로 암벽을 오르는 휴 허(Hugh Herr)를 지켜보고 있다.<br>
+          벽면 문구: “new minds, new bodies, new identities”<br>
+          사진: Jonathan Pfeiffer (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Wall_climbing_at_h2.0_(541889183).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)
+        </figcaption>
+      </figure>
 
       <div class="prose">
         <p>이 책에서 가장 먼저 만나는 사람입니다. 그녀를 0번에 둔 이유는 화려한 성취가 아니라, 한계를 삶의 끝으로 두지 않고 새로운 설계의 출발점으로 삼은 태도입니다.</p>
