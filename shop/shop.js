@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "../assets/data/products.json?v=20270101c";
+  var DATA_URL = "../assets/data/products.json?v=20270102a";
   var LINE_PARTNER = "이 링크로 구매하시면 쿠팡 파트너스 활동의 일환으로 제가 일정액의 수수료를 받습니다.";
   var LINE_CONNECT = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
 
@@ -172,7 +172,22 @@
       return "<li>" + esc(i.text) + "</li>";
     }).join("");
     var steps = (r.steps || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var sm = r.small;
+    var smallHtml = sm ? '<section class="recipe-small" aria-label="' + esc(sm.title || "소량 기준 레시피") + '">' +
+      "<h4>" + esc(sm.title) + "</h4>" +
+      (sm.intro ? '<p class="rs-intro">' + esc(sm.intro) + "</p>" : "") +
+      (sm.ingredients && sm.ingredients.length ? '<p class="recipe-label">준비 재료</p><ul>' + sm.ingredients.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      (sm.steps && sm.steps.length ? '<p class="recipe-label">조리 순서</p><ol>' + sm.steps.map(function (s) {
+        return "<li>" + (s && s.b ? "<b>" + esc(s.b) + ".</b> " : "") + esc(s && s.t ? s.t : s) + "</li>";
+      }).join("") + "</ol>" : "") +
+      (sm.tip ? '<p class="rs-tip"><b>마무리 팁</b> ' + esc(sm.tip) + "</p>" : "") +
+    "</section>" : "";
     var alt = r.image_alt || (r.title + " 재료가 놓인 아침 식탁");
+    var vols = r.volumes && r.volumes.length ? '<div class="recipe-vols" role="group" aria-label="용량별 온도 기준">' +
+      '<p class="rv-h">용량별 온도 기준</p><dl>' + r.volumes.map(function (v) {
+        return '<div><dt><b>' + esc(v.name) + '</b>' + (v.when ? '<span>' + esc(v.when) + '</span>' : '') + '</dt>' +
+          '<dd><strong>' + esc(v.temp) + '</strong>' + (v.how ? '<span>' + esc(v.how) + '</span>' : '') + '</dd></div>';
+      }).join("") + "</dl></div>" : "";
     return '<article class="recipe' + (idx % 2 ? " recipe--flip" : "") + '" id="r-' + esc(r.id) + '">' +
       (img ? '<figure class="recipe-photo"><img src="' + img + '" alt="' + esc(alt) + '" loading="lazy">' +
         (r.ai_photo ? "<figcaption>" + esc(r.ai_photo_note || "실제 제품 사진을 바탕으로 AI로 다듬은 연출 사진입니다.") + "</figcaption>" : "") + "</figure>" : "") +
@@ -180,8 +195,10 @@
         '<p class="recipe-when"><span class="recipe-no">' + (idx + 1 < 10 ? "0" + (idx + 1) : idx + 1) + "</span>" + esc(r.when) + "</p>" +
         "<h3>" + esc(r.title) + "</h3>" +
         (r.lead ? '<p class="recipe-lead">' + esc(r.lead) + "</p>" : "") +
+        vols +
         '<p class="recipe-label">재료</p><ul class="recipe-ing">' + ing + "</ul>" +
         (steps ? '<p class="recipe-label">만드는 법</p><ol class="recipe-steps">' + steps + "</ol>" : "") +
+        smallHtml +
         mediaStrip(r) +
         toolBox(r.tool) +
         '<p class="fine">재료를 누르면 아래에서 그 제품 이야기가 펼쳐지고, 판매처 링크는 새 창에서 열립니다.</p>' +

@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shop.css?v=20261230d">
+<link rel="stylesheet" href="../shop.css?v=20270102a">
 <script src="../../assets/js/jini-roof.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"슈퍼에이저 지니","item":"https://superagers80.com/"},{"@type":"ListItem","position":2,"name":"지니숍","item":"https://superagers80.com/shop/"},{"@type":"ListItem","position":3,"name":"오일스킬렛","item":"https://superagers80.com/shop/skillet/"}]}</script>
 <style>
@@ -72,7 +72,38 @@
 .sk-inline { color: var(--coral-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--coral); }
 .sk-inline:hover { color: #8E271C; }
 .sk-fee { background: rgba(29, 138, 135, .12); color: #136B68; } .sk-own { background: rgba(255, 107, 87, .16); color: var(--coral-ink); }
+/* 골든라떼 안에 덧붙이는 소량 기준 레시피 */
+.sk-vols { margin: 14px 0 4px; padding: 12px 16px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.sk-text .sk-vols .sk-vols-h { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--coral-ink); }
+.sk-vols dl { margin: 0; }
+.sk-vols dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.sk-vols dl > div:first-child { border-top: 0; padding-top: 0; }
+.sk-vols dl > div:last-child { padding-bottom: 0; }
+.sk-vols dt { font-size: 17px; font-weight: 800; }
+.sk-vols dt span { margin-left: 4px; font-size: 15px; font-weight: 600; color: var(--soft); }
+.sk-vols dd { margin: 0; font-size: 18px; font-weight: 800; color: #136B68; }
+.sk-small { margin: 16px 0 6px; padding: 16px 18px 18px; border-radius: 18px; background: #FFF9F1; border: 1px solid var(--line); border-left: 4px solid #136B68; }
+.sk-small h4 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.sk-small h4 span { margin-left: 4px; font-size: 16px; font-weight: 700; color: #136B68; }
+.sk-text .sk-small p { margin: 0 0 8px; font-size: 17px; line-height: 1.7; color: var(--soft); }
+.sk-text .sk-small .sk-small-label { margin: 12px 0 4px; font-size: 16px; font-weight: 800; color: var(--coral-ink); }
+.sk-small ul, .sk-small ol { margin: 0; font-size: 18px; line-height: 1.7; }
+.sk-small ul { list-style: none; padding: 0; }
+.sk-small ul li { position: relative; padding-left: 1.05em; margin-bottom: 2px; }
+.sk-small ul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+.sk-small ol { padding-left: 1.3em; }
+.sk-small ol li { margin-bottom: 4px; }
+.sk-small ol li::marker { color: var(--coral); font-weight: 800; }
+.sk-small ol b { color: var(--coral-ink); }
+.sk-text .sk-small .sk-small-tip { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 17.5px; color: var(--ink); }
+.sk-small .sk-small-tip b { color: #136B68; margin-right: 4px; }
 .sk-care { margin: 18px 4px 0; font-size: 16px; line-height: 1.7; color: var(--soft); }
+/* 골든라떼는 글이 길어져서, 데스크톱에서는 읽는 동안 왼쪽 온도·시간 조절기가 함께 따라옵니다 */
+@media (min-width: 861px) {
+  .sk-board:has(#d-goldenlatte:not([hidden])) { overflow: clip; background: #FFF9F1; }
+  .sk-board:has(#d-goldenlatte:not([hidden])) .sk-out { background: var(--panel); }
+  .sk-board:has(#d-goldenlatte:not([hidden])) .sk-in { position: sticky; top: 0; align-self: start; }
+}
 
 /* ── 손님상 이야기 ─────────────────────────────────── */
 .sk-table img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 28px; }
@@ -158,12 +189,40 @@
             <ul class="sk-items" aria-label="수제 요거트 재료"><li><a class="sk-ing" href="../#p-yogurt-kit">우유와 불가리스<em class="sk-fee">수익 링크</em></a></li><li><a class="sk-ing" href="../#p-organic-blueberry">블루베리<em class="sk-fee">수익 링크</em></a></li></ul>
           </div>
         </article>
-        <article class="sk-dish" id="d-goldenlatte" data-ing="milk" data-name="골든라떼" data-temp="60" data-led="0:10" data-said="10분">
+        <article class="sk-dish" id="d-goldenlatte" data-ing="milk" data-name="골든라떼" data-temp="110" data-led="--:--" data-said="저온가열로 은근하게">
           <figure class="sk-photo"><img src="img/goldenlatte.webp" width="960" height="720" alt="스킬렛 가득 노란 골든라떼를 국자로 뜨는 모습" loading="lazy"></figure>
           <div class="sk-text">
             <h3>골든라떼</h3>
-            <p class="sk-set"><b>60도</b> <b>10분</b></p>
-            <p>우유 1리터와 <a class="sk-inline" href="http://m.hiliving.co.kr/SmartOrder?svc=D068EB5C117370A561F2DD852BDA1589" target="_blank" rel="noopener sponsored">생강청 100ml</a>를 데워요.</p><p>커큐민 C3맥스 3포를 넣고 핸드블렌더로 1분쯤 섞으면 거품이 올라와요.</p>
+            <p class="sk-set"><b>110도</b> <b>저온가열</b></p>
+            <p>우유 1리터와 <a class="sk-inline" href="http://m.hiliving.co.kr/SmartOrder?svc=D068EB5C117370A561F2DD852BDA1589" target="_blank" rel="noopener sponsored">생강청 100ml</a>를 넣고 110도 낮은 온도로 설정해요. 우유가 팔팔 끓어 유막이 생기지 않도록 저온가열로 은근하게 데워요.</p><p>뚜껑을 열고 주걱으로 가볍게 저어가며 데워요(뜨겁지 않게). 우유의 찬 정도와 오일스킬렛이 데워지는 시간의 편차가 있어서, 시간은 그때그때 맞춰요. 우유 3L 대용량은 150도로 설정해요.</p><p>커큐민 C3맥스 3포를 넣고 핸드블렌더로 1분쯤 섞으면 거품이 올라와요.</p>
+            <div class="sk-vols" role="group" aria-label="용량별 온도 기준">
+              <p class="sk-vols-h">용량별 온도 기준</p>
+              <dl>
+                <div><dt>소량 <span>1~2잔 · 우유 250~300ml</span></dt><dd>90~110도 · 3~4분</dd></div>
+                <div><dt>기본 <span>우유 1L</span></dt><dd>110도 저온가열</dd></div>
+                <div><dt>대용량 <span>우유 3L</span></dt><dd>150도</dd></div>
+              </dl>
+            </div>
+            <div class="sk-small">
+              <h4>소량 기준 레시피 <span>1~2잔 분량</span></h4>
+              <p class="sk-small-intro">집에 있는 기본 향신료 가루를 활용해 한두 잔만 간편하게 만들고 싶을 때 적합한 비율입니다.</p>
+              <p class="sk-small-label">준비 재료</p>
+              <ul class="sk-small-ing">
+                <li>우유 또는 식물성 음료 250~300ml</li>
+                <li>강황 가루 1티스푼</li>
+                <li>생강 가루 1/2티스푼 (또는 생강청·다진 생강 약간)</li>
+                <li>계피(시나몬) 가루 1/4~1/2티스푼</li>
+                <li>후추 아주 작은 한 꼬집 (강황 속 커큐민과 함께 넣는 전통 조합)</li>
+                <li>꿀·메이플 시럽 또는 알룰로스 1티스푼 (기호에 따라 가감)</li>
+              </ul>
+              <p class="sk-small-label">조리 순서</p>
+              <ol class="sk-small-steps">
+                <li><b>재료 섞기.</b> 오일스킬렛에 우유와 향신료(강황, 생강, 계피, 후추)를 넣고 가루가 뭉치지 않게 거품기로 잘 저어 줍니다.</li>
+                <li><b>저온 가열.</b> 우유가 팔팔 끓어 유막이 생기지 않도록 90~110도 사이의 낮은 온도로 설정한 뒤, 뚜껑을 열고 주걱으로 가볍게 저어가며 3~4분간 은근하게 데워 줍니다.</li>
+                <li><b>마무리.</b> 전원을 끄고 꿀이나 시럽을 넣어 단맛을 맞춘 뒤, 거품기나 핸드 블렌더로 거품을 내어 컵에 담아냅니다.</li>
+              </ol>
+              <p class="sk-small-tip"><b>마무리 팁</b> 마지막 거품 위에 시나몬가루를 살짝 뿌리면 풍미가 살아납니다.</p>
+            </div>
             <ul class="sk-items" aria-label="골든라떼 재료"><li><a class="sk-ing" href="https://link.coupang.com/a/jXkC77PNU4" target="_blank" rel="noopener sponsored">우유 1리터<em class="sk-fee">수익 링크</em></a></li><li><a class="sk-ing" href="http://m.hiliving.co.kr/SmartOrder?svc=D068EB5C117370A561F2DD852BDA1589" target="_blank" rel="noopener sponsored">생강청 100ml<em class="sk-own">제가 판매</em></a></li><li><a class="sk-ing" href="../#p-curcumin-c3-max">엔트리 커큐민 C3맥스 3포<em class="sk-own">제가 판매</em></a></li></ul>
           </div>
         </article>
@@ -350,7 +409,7 @@
 
   /* 일곱 토막 숫자: 실제 조절기처럼 꺼진 토막도 옅게 보입니다 */
   var SEG = { a: "6,0 38,0 32,7 12,7", b: "40,3 40,36 33,32 33,9", c: "40,40 40,73 33,67 33,44", d: "6,76 38,76 32,69 12,69", e: "4,40 11,44 11,67 4,73", f: "4,3 11,9 11,32 4,36", g: "7,38 12,34.5 32,34.5 37,38 32,41.5 12,41.5" };
-  var MAP = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", C: "afed", " ": "" };
+  var MAP = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", C: "afed", "-": "g", " ": "" };
   function led(svg, text) {
     var x = 0, out = "";
     text.split("").forEach(function (ch) {

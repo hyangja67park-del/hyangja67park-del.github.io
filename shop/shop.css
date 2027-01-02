@@ -243,8 +243,32 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; font-weight
 .recipe-when { margin: 0; font-size: 16px; font-weight: 700; color: var(--teal); }
 .recipe h3 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 900; letter-spacing: -.02em; }
 .recipe-lead { margin: 0 0 4px; font-size: 17px; line-height: 1.75; color: var(--ink); word-break: keep-all; }
+/* 용량별 온도 기준 : 소량 · 기본 · 대용량을 한눈에 */
+.recipe-vols { margin: 10px 0 4px; padding: 12px 16px 14px; border-radius: 18px; border: 1px solid var(--line); background: #FFFDF8; }
+.recipe-vols .rv-h { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--coral-ink); }
+.recipe-vols dl { margin: 0; }
+.recipe-vols dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.recipe-vols dl > div:first-child { border-top: 0; padding-top: 0; }
+.recipe-vols dl > div:last-child { padding-bottom: 0; }
+.recipe-vols dt { font-size: 17px; }
+.recipe-vols dt b { font-weight: 900; color: var(--ink); margin-right: 6px; }
+.recipe-vols dt span { font-size: 15px; color: var(--soft); }
+.recipe-vols dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.recipe-vols dd strong { font-size: 19px; font-weight: 900; color: var(--coral-ink); }
+.recipe-vols dd span { font-size: 15px; color: var(--soft); }
 .recipe-label { margin: 10px 0 2px; font-size: 15px; font-weight: 800; color: var(--coral-ink); }
 .recipe-steps { margin: 0; padding-left: 1.3em; font-size: 18px; line-height: 1.75; }
+/* 소량 기준 레시피 : 레시피 안에 덧붙이는 작은 블록 */
+.recipe-small { margin-top: 16px; padding: 16px 18px 18px; border-radius: 20px; background: #FFF9F1; border: 1px solid var(--line); border-left: 4px solid var(--teal); }
+.recipe-small h4 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.35; }
+.recipe-small .rs-intro { margin: 0 0 4px; font-size: 16.5px; line-height: 1.7; color: var(--soft); }
+.recipe-small .recipe-label { margin: 12px 0 2px; }
+.recipe-small ul, .recipe-small ol { margin: 0; padding-left: 1.25em; font-size: 17px; line-height: 1.7; color: var(--ink); }
+.recipe-small ul li::marker { color: var(--teal); }
+.recipe-small ol li::marker { color: var(--coral); font-weight: 800; }
+.recipe-small ol b { color: var(--coral-ink); }
+.recipe-small .rs-tip { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 17px; line-height: 1.7; color: var(--ink); }
+.recipe-small .rs-tip b { color: var(--teal); font-weight: 800; margin-right: 4px; }
 /* 재료 : 제품으로 이어지는 재료만 반응형 알약 단추, 나머지는 보통 목록 글자 */
 .recipe-ing { margin: 4px 0 2px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-size: 18px; line-height: 1.5; }
 .recipe-ing li { max-width: 100%; }
